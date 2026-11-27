@@ -253,10 +253,37 @@ ul.plain b{color:var(--fg)}
 .inst{border:0;height:32px;padding:0 12px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:700}
 .brand h1{white-space:nowrap}
 @media (max-width:400px){.brand h1{font-size:22px}.seg button{padding:0 9px}}
+.btn-pri{border:0;height:46px;padding:0 18px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14.5px;transition:transform .12s var(--ease-out),opacity .15s}
+.btn-pri:active{transform:scale(.97)} .btn-pri[disabled]{opacity:.45}
+.btn-sec{border:1px solid var(--line);height:44px;padding:0 14px;border-radius:12px;background:var(--surface);font-weight:600;font-size:13.5px;flex-shrink:0}
+.shp-new{display:grid;gap:12px}
+.shp-poses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.shp-slot{position:relative;aspect-ratio:3/4;border:1.5px dashed var(--line);border-radius:12px;background:var(--bg);display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.shp-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shp-slot .plus{font:300 34px/1 var(--body);color:var(--faint)}
+.shp-slot .cap{position:absolute;left:6px;bottom:6px;font-size:11.5px;font-weight:700;background:var(--surface);color:var(--fg);border-radius:6px;padding:3px 7px}
+.shp-cmp-sel{display:flex;align-items:center;gap:8px}
+.shp-cmp-sel select{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:15px;padding:0 10px;color:var(--fg)}
+.shp-cmp-sel span{color:var(--muted);font-size:13px}
+.shp-cmp{display:grid;gap:12px;margin-top:10px}
+.shp-pair .cap2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.pair figure{margin:0;display:grid;gap:4px}
+.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;background:var(--sunken)}
+.pair .empty span{aspect-ratio:3/4;border-radius:12px;background:var(--sunken);display:grid;place-items:center;color:var(--faint);font-size:13px}
+.pair figcaption{font-size:12px;color:var(--muted)}
+.shp-out{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px}
+.shp-out:empty{display:none}
+.shp-out h4{margin:12px 0 4px;font-size:14.5px} .shp-out h4:first-of-type{margin-top:4px}
+.shp-out p{margin:0 0 6px;color:var(--fg)} .shp-out ul{margin:0 0 6px;padding-left:18px;display:grid;gap:4px}
+.shp-hist{display:grid;gap:8px}
+.shp-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px}
+.shp-row .thumbs{display:flex;gap:3px} .shp-row .thumbs img{width:34px;height:44px;object-fit:cover;border-radius:6px}
+
 /* Navegação inferior + timer */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .dock .wrap{display:grid;gap:8px;padding-block:8px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .tab{border:0;background:transparent;height:44px;border-radius:12px;font-size:13px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px;transition:background-color .18s var(--ease-out),color .18s var(--ease-out)}
 .tab svg{width:18px;height:18px;flex-shrink:0}
 .tab[aria-current="page"]{color:var(--fg);background:var(--sunken)}
@@ -328,6 +355,7 @@ main{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
     <nav class="tabs" aria-label="Seções">
       <button type="button" class="tab" data-view="treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span>Treino</span></button>
       <button type="button" class="tab" data-view="fases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>Fases</span></button>
+      <button type="button" class="tab" data-view="shape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>Shape</span></button>
       <button type="button" class="tab" data-view="nutricao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c4 3 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 2-7 6-10z"/></svg><span>Nutrição</span></button>
     </nav>
   </div>
@@ -511,7 +539,7 @@ const SCHED = {
 const S = {get(k,f){try{const v=localStorage.getItem('tt:'+k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem('tt:'+k,JSON.stringify(v))}catch(e){}}};
 const todayIdx = (new Date().getDay()+6)%7;
 let st = {week:S.get('week',1), day:todayIdx, mode:S.get('mode',5), view:'treino'};
-const hv = location.hash.slice(1); if(['treino','fases','nutricao'].includes(hv)) st.view=hv;
+const hv = location.hash.slice(1); if(['treino','fases','shape','nutricao'].includes(hv)) st.view=hv;
 
 function ph(w){
   const dl = w===4||w===8||w===12;
@@ -695,7 +723,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tInt)tick
 function render(){
   renderTop();
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.view===st.view?'page':'false'));
-  if(st.view==='treino') renderTreino(); else if(st.view==='fases') renderFases(); else renderNutri();
+  if(st.view==='treino') renderTreino(); else if(st.view==='fases') renderFases(); else if(st.view==='shape') renderShape(); else renderNutri();
 }
 document.addEventListener('pointerdown',()=>{ if(!actx){ try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){} } else if(actx.state==='suspended'){actx.resume()} },{passive:true});
 document.addEventListener('click',e=>{
@@ -726,7 +754,121 @@ document.addEventListener('input',e=>{
   if(t.dataset.kg!=null){const kk=key(st.week,st.day,+t.dataset.kg);const v=S.get(kk,{});v.kg=t.value;S.set(kk,v);}
   if(t.id==='peso'){S.set('peso',t.value);calc();}
 });
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['treino','fases','nutricao'].includes(h)&&h!==st.view){st.view=h;render();}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['treino','fases','shape','nutricao'].includes(h)&&h!==st.view){st.view=h;render();}});
+/* ---------- Shape: fotos no aparelho + análise do Claude ---------- */
+const ARTIFACT_URL='https://claude.ai/artifact/QjzSEfhb9WstcSDaK1EusG';
+const IDB={db:null,
+  open(){return this.db?Promise.resolve(this.db):new Promise((ok,no)=>{let r;try{r=indexedDB.open('trinca-shape',1)}catch(e){return no(e)}r.onupgradeneeded=()=>r.result.createObjectStore('checkins',{keyPath:'id'});r.onsuccess=()=>{this.db=r.result;ok(this.db)};r.onerror=()=>no(r.error);});},
+  async all(){const d=await this.open();return new Promise((ok,no)=>{const q=d.transaction('checkins').objectStore('checkins').getAll();q.onsuccess=()=>ok(q.result.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id-b.id));q.onerror=()=>no(q.error);});},
+  async put(v){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('checkins','readwrite');t.objectStore('checkins').put(v);t.oncomplete=()=>ok();t.onerror=()=>no(t.error);});},
+  async del(id){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('checkins','readwrite');t.objectStore('checkins').delete(id);t.oncomplete=()=>ok();t.onerror=()=>no(t.error);});}
+};
+const POSES=[['frente','Frente'],['lado','Lado'],['costas','Costas']];
+let sampleFn=null, sampleImgs=false, shapeState={draft:{}, a:null, b:null, busy:null, ctl:null}, urls=[];
+(async()=>{try{ if(window.claude&&claude.use){ const s=await claude.use('sample'); if(s){ sampleFn=s; const lim=await s.limits().catch(()=>null); sampleImgs=!!(lim&&lim.images); if(st.view==='shape') renderShape(); } } }catch(e){}})();
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function md(t){const lines=esc(t).split('\n');let h='',ul=false;for(let l of lines){l=l.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  if(/^#{1,4}\s/.test(l)){if(ul){h+='</ul>';ul=false}h+='<h4>'+l.replace(/^#+\s/,'')+'</h4>';}
+  else if(/^\s*[-*•]\s/.test(l)){if(!ul){h+='<ul>';ul=true}h+='<li>'+l.replace(/^\s*[-*•]\s/,'')+'</li>';}
+  else if(l.trim()){if(ul){h+='</ul>';ul=false}h+='<p>'+l+'</p>';}}
+  if(ul)h+='</ul>';return h;}
+async function shrink(file){
+  let bmp; try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){bmp=await createImageBitmap(file)}
+  const k=Math.min(1,1280/Math.max(bmp.width,bmp.height)); const c=document.createElement('canvas'); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height); return await new Promise(r=>c.toBlob(r,'image/jpeg',0.82));
+}
+const fmtDate=d=>{const [y,m,dd]=d.split('-');return `${dd}/${m}/${y}`;};
+const url=b=>{const u=URL.createObjectURL(b);urls.push(u);return u;};
+async function renderShape(){
+  urls.forEach(u=>URL.revokeObjectURL(u)); urls=[];
+  let list=[]; let dbOk=true; try{list=await IDB.all()}catch(e){dbOk=false}
+  if(st.view!=='shape') return;
+  const last=list[list.length-1], first=list[0];
+  const A=list.find(x=>x.id===shapeState.a)||first, B=list.find(x=>x.id===shapeState.b)||last;
+  const canAsk=sampleFn&&sampleImgs;
+  const today=new Date(); const iso=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const dr=shapeState.draft;
+  let h=`<div class="view"><section class="sec"><span class="eyebrow">Avaliação por foto</span><h2>Shape</h2>
+  <p>Tire as fotos sempre com a mesma luz, distância e pose, de manhã e em jejum. As fotos ficam só neste aparelho.</p>`;
+  if(!dbOk) h+=`<div class="alert">Este navegador não deixou guardar fotos (pode ser uma janela anônima). Abra em uma janela normal.</div>`;
+  h+=`<div class="card shp-new"><h3 style="margin:0 0 4px">Novo registro</h3>
+    <div class="shp-poses">${POSES.map(([k,l])=>`<label class="shp-slot" for="ph-${k}">${dr[k]?`<img src="${url(dr[k])}" alt="${l}">`:`<span class="plus">+</span>`}<span class="cap">${l}</span><input id="ph-${k}" type="file" accept="image/*" data-pose="${k}" hidden></label>`).join('')}</div>
+    <div class="calc-row" style="gap:8px"><label for="shp-date" style="font-size:13px">Data</label><input id="shp-date" type="date" value="${dr.date||iso}" style="width:auto;font-size:15px;height:44px">
+      <label for="shp-kg" style="font-size:13px">Peso</label><input id="shp-kg" type="number" inputmode="decimal" step="0.1" placeholder="kg" value="${dr.kg||''}" style="width:82px;font-size:16px;height:44px">
+      <label for="shp-cint" style="font-size:13px">Cintura</label><input id="shp-cint" type="number" inputmode="decimal" step="0.5" placeholder="cm" value="${dr.cint||''}" style="width:82px;font-size:16px;height:44px"></div>
+    <button type="button" class="btn-pri" id="shp-save" ${POSES.some(([k])=>dr[k])?'':'disabled'}>Salvar registro</button></div>`;
+  if(list.length){
+    const opt=sel=>list.map(x=>`<option value="${x.id}" ${x.id===sel.id?'selected':''}>${fmtDate(x.date)}${x.kg?` · ${esc(x.kg)} kg`:''}</option>`).join('');
+    h+=`<h3>Comparar</h3><div class="shp-cmp-sel"><select id="cmpA" aria-label="Registro da esquerda">${opt(A)}</select><span>vs</span><select id="cmpB" aria-label="Registro da direita">${opt(B)}</select></div>
+    <div class="shp-cmp">${POSES.filter(([k])=>A.photos[k]||B.photos[k]).map(([k,l])=>`<div class="shp-pair"><span class="cap2">${l}</span><div class="pair">${[A,B].map(x=>x.photos[k]?`<figure><img src="${url(x.photos[k])}" alt="${l}, ${fmtDate(x.date)}"><figcaption>${fmtDate(x.date)}</figcaption></figure>`:`<figure class="empty"><span>Sem foto</span><figcaption>${fmtDate(x.date)}</figcaption></figure>`).join('')}</div></div>`).join('')}</div>
+    ${(A.kg&&B.kg&&A.id!==B.id)?`<p class="subnote">Peso: ${esc(A.kg)} → ${esc(B.kg)} kg (${(B.kg-A.kg>0?'+':'')+(B.kg-A.kg).toFixed(1).replace('.',',')} kg)${A.cint&&B.cint?` · Cintura: ${esc(A.cint)} → ${esc(B.cint)} cm`:''}</p>`:''}`;
+    h+=`<h3>Análise do Claude</h3>`;
+    if(canAsk){
+      h+=`<p>O Claude olha as fotos de ${fmtDate(B.date)}${A.id!==B.id?` e compara com ${fmtDate(A.date)}`:''}, e diz onde você está evoluindo e onde focar no treino.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn-pri" id="shp-ask" ${shapeState.busy?'disabled':''}>${B.analysis?'Analisar de novo':'Analisar meu shape'}</button>${shapeState.busy?`<button type="button" class="btn-sec" id="shp-stop">Parar</button>`:''}</div>
+      <div class="shp-out" id="shp-out" aria-live="polite">${shapeState.busy?(shapeState.busy.text?md(shapeState.busy.text):'<p class="subnote">Analisando as fotos…</p>'):(B.analysis?`<div class="subnote">Análise de ${fmtDate(B.date)}</div>`+md(B.analysis):'')}</div>`;
+    } else {
+      h+=`<div class="note">A análise por foto funciona na versão do app dentro do Claude. Aqui você guarda e compara as fotos.${ARTIFACT_URL?` <a href="${ARTIFACT_URL}#shape" target="_blank" rel="noopener">Abrir no Claude</a>`:''}</div>${B.analysis?`<div class="shp-out"><div class="subnote">Análise de ${fmtDate(B.date)}</div>${md(B.analysis)}</div>`:''}`;
+    }
+    h+=`<h3>Histórico</h3><div class="shp-hist">${list.slice().reverse().map(x=>`<div class="shp-row"><div class="thumbs">${POSES.map(([k])=>x.photos[k]?`<img src="${url(x.photos[k])}" alt="">`:'').join('')}</div><div style="min-width:0"><b>${fmtDate(x.date)}</b><div class="subnote">${[x.kg?esc(x.kg)+' kg':'',x.cint?esc(x.cint)+' cm':'',x.analysis?'com análise':''].filter(Boolean).join(' · ')||'—'}</div></div><button type="button" class="btn-sec" data-del="${x.id}" aria-label="Apagar registro de ${fmtDate(x.date)}">Apagar</button></div>`).join('')}</div>`;
+  }
+  h+=`<p class="subnote" style="margin-top:14px">A análise é uma opinião de treino, não uma avaliação médica. Composição corporal de verdade se mede com bioimpedância ou DEXA.</p></section></div>`;
+  $('main').innerHTML=h;
+}
+function shapePrompt(A,B){
+  const items=[]; const imgs=[];
+  POSES.forEach(([k,l])=>{if(B.photos[k]){imgs.push(B.photos[k]);items.push(`Imagem ${imgs.length}: ${l}, registro atual (${fmtDate(B.date)})`);}});
+  if(A&&A.id!==B.id) POSES.forEach(([k,l])=>{if(A.photos[k]){imgs.push(A.photos[k]);items.push(`Imagem ${imgs.length}: ${l}, registro anterior (${fmtDate(A.date)})`);}});
+  const dados=[`Semana atual do plano: ${st.week} de 12 (${ph(st.week).name})`,
+    B.kg?`Peso atual: ${B.kg} kg`:'', B.cint?`Cintura atual: ${B.cint} cm`:'',
+    A&&A.id!==B.id&&A.kg?`Peso anterior: ${A.kg} kg`:'', A&&A.id!==B.id&&A.cint?`Cintura anterior: ${A.cint} cm`:''].filter(Boolean).join('\n');
+  const p=`Você é um treinador de musculação experiente. Avalie a evolução física do aluno pelas fotos. Ele segue um plano de 12 semanas para "trincar" (perder gordura mantendo músculo) com treinos Superior, Inferior (agachamento, leg press, extensora, stiff), Empurrar (peito, ombros, tríceps), Puxar (costas, bíceps) e Pernas (hack, leg press, búlgaro, extensora). Ele usa tirzepatida com acompanhamento médico.
+
+${items.join('\n')}
+
+${dados}
+
+Responda em português do Brasil, em tom direto e encorajador. Não julgue a aparência da pessoa, não faça diagnóstico médico e não estime percentual de gordura exato. Fale só do que dá para ver nas fotos e diga quando algo não dá para avaliar.
+Use exatamente estas seções, com títulos começando por "## " e itens curtos começando por "- ":
+## Onde você está evoluindo
+## Onde focar
+## Ajustes para as próximas semanas (ligue cada ajuste a um treino do plano)
+## Para a próxima foto
+${A&&A.id!==B.id?'Compare o registro atual com o anterior.':'É o primeiro registro: faça uma avaliação de ponto de partida.'} No máximo 250 palavras. Se alguma foto estiver escura, cortada ou de longe demais, diga o que refazer.`;
+  return {p,imgs};
+}
+async function askShape(){
+  const list=await IDB.all(); const A=list.find(x=>x.id===shapeState.a)||list[0]; const B=list.find(x=>x.id===shapeState.b)||list[list.length-1]; if(!B) return;
+  const {p,imgs}=shapePrompt(A,B); const ctl=new AbortController(); shapeState.ctl=ctl; shapeState.busy={text:''}; renderShape();
+  try{
+    const r=await sampleFn(p,{images:imgs.slice(0,6),signal:ctl.signal,cache:false,onText:({text})=>{shapeState.busy.text=text;const o=$('shp-out');if(o)o.innerHTML=md(text);}});
+    B.analysis=r.text; await IDB.put(B);
+  }catch(e){
+    const msg={not_granted:'Você não autorizou o uso do Claude nesta página.',rate_limited:'Muitas análises seguidas. Tente de novo daqui a pouco.',image_rejected:'Uma das fotos não foi aceita. Tente outra foto.',refused:'O Claude não analisou essas fotos. Tente fotos com roupa de treino, de frente, lado e costas.',session_expired:'Entre de novo na sua conta do Claude.',cancelled:''}[e&&e.code];
+    shapeState.busy=null; renderShape().then(()=>{const o=$('shp-out');if(o&&msg!=='')o.innerHTML=(e&&e.text?md(e.text):'')+`<p class="subnote">${msg??'Não deu para analisar agora. Tente de novo.'}</p>`;});
+    return;
+  }
+  shapeState.busy=null; renderShape();
+}
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.pose&&t.files&&t.files[0]){ try{shapeState.draft[t.dataset.pose]=await shrink(t.files[0]);}catch(x){} renderShape(); }
+  if(t.id==='cmpA'){shapeState.a=+t.value;renderShape();}
+  if(t.id==='cmpB'){shapeState.b=+t.value;renderShape();}
+  if(t.id==='shp-date') shapeState.draft.date=t.value;
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='shp-kg')shapeState.draft.kg=t.value;if(t.id==='shp-cint')shapeState.draft.cint=t.value;});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='shp-save'){const d=shapeState.draft;const photos={};POSES.forEach(([k])=>{if(d[k])photos[k]=d[k]});if(!Object.keys(photos).length)return;
+    const today=new Date();const iso=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    const rec={id:Date.now(),date:d.date||iso,kg:d.kg?parseFloat(d.kg):null,cint:d.cint?parseFloat(d.cint):null,photos,analysis:null};
+    try{await IDB.put(rec);shapeState.draft={};shapeState.b=rec.id;}catch(x){} renderShape();}
+  if(b.id==='shp-ask'){askShape();}
+  if(b.id==='shp-stop'){shapeState.ctl&&shapeState.ctl.abort();}
+  if(b.dataset.del){ if(b.dataset.armed){await IDB.del(+b.dataset.del);renderShape();} else {b.dataset.armed='1';b.textContent='Confirmar';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Apagar';}},3000);} }
+});
+
 render();
 /* ---------- App instalável ---------- */
 const topLevel=(()=>{try{return window.top===window}catch(e){return false}})();
