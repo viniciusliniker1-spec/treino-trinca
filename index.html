@@ -280,6 +280,10 @@ ul.plain b{color:var(--fg)}
 .shp-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px}
 .shp-row .thumbs{display:flex;gap:3px} .shp-row .thumbs img{width:34px;height:44px;object-fit:cover;border-radius:6px}
 
+.how{background:var(--bg);border-radius:14px;padding:12px 14px}
+.how h4{margin:0 0 6px;font-size:14.5px}
+.how ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;color:var(--fg)}
+.howbtn{border:0;background:none;padding:0;margin-top:8px;font-size:13px;font-weight:700;color:var(--accent);min-height:28px;display:block}
 /* Navegação inferior + timer */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .dock .wrap{display:grid;gap:8px;padding-block:8px}
@@ -421,6 +425,12 @@ const IMG={
 'Agachamento búlgaro com halteres':['Split_Squat_with_Dumbbells'],
 'Levantamento terra romeno (stiff) com barra':['Romanian_Deadlift'],
 'Leg press 45°':['Leg_Press'],
+'Agachamento no Smith':['Smith_Machine_Squat'],
+'Mesa flexora':['Lying_Leg_Curls'],
+'Panturrilha no leg press':['Calf_Press_On_The_Leg_Press_Machine'],
+'Abdominal na polia':['Cable_Crunch'],
+'Cross over na polia alta':['Cable_Crossover'],
+'Tríceps francês na polia':['Cable_Rope_Overhead_Triceps_Extension'],
 'Cadeira flexora':['Seated_Leg_Curl'],
 'Panturrilha em pé na máquina':['Standing_Calf_Raises'],
 'Prancha frontal':['Plank'],
@@ -452,7 +462,8 @@ const IMG={
 'Bi-set: elevação lateral + crucifixo inverso':['Side_Lateral_Raise','Reverse_Machine_Flyes'],
 'Bi-set: rosca martelo + tríceps corda':['Hammer_Curls','Triceps_Pushdown_-_Rope_Attachment']
 };
-const MUS={"Barbell_Bench_Press_-_Medium_Grip":{"p":["chest"],"s":["shoulders","triceps"]},"Bent_Over_Barbell_Row":{"p":["middle back"],"s":["biceps","lats","shoulders"]},"Dumbbell_Shoulder_Press":{"p":["shoulders"],"s":["triceps"]},"Wide-Grip_Lat_Pulldown":{"p":["lats"],"s":["biceps","middle back","shoulders"]},"Side_Lateral_Raise":{"p":["shoulders"],"s":[]},"EZ-Bar_Curl":{"p":["biceps"],"s":[]},"Cable_Lying_Triceps_Extension":{"p":["triceps"],"s":[]},"Barbell_Full_Squat":{"p":["quadriceps"],"s":["calves","glutes","hamstrings","lower back"]},"Romanian_Deadlift":{"p":["hamstrings"],"s":["calves","glutes","lower back"]},"Leg_Press":{"p":["quadriceps"],"s":["calves","glutes","hamstrings"]},"Seated_Leg_Curl":{"p":["hamstrings"],"s":[]},"Standing_Calf_Raises":{"p":["calves"],"s":[]},"Plank":{"p":["abdominals"],"s":[]},"Hanging_Leg_Raise":{"p":["abdominals"],"s":[]},"Incline_Dumbbell_Press":{"p":["chest"],"s":["shoulders","triceps"]},"Machine_Bench_Press":{"p":["chest"],"s":["shoulders","triceps"]},"Cable_Crossover":{"p":["chest"],"s":["shoulders"]},"Machine_Shoulder_Military_Press":{"p":["shoulders"],"s":["triceps"]},"One-Arm_Side_Laterals":{"p":["shoulders"],"s":[]},"Triceps_Pushdown_-_Rope_Attachment":{"p":["triceps"],"s":[]},"Standing_Dumbbell_Triceps_Extension":{"p":["triceps"],"s":[]},"Pullups":{"p":["lats"],"s":["biceps","middle back"]},"Seated_Cable_Rows":{"p":["middle back"],"s":["biceps","lats","shoulders"]},"One-Arm_Dumbbell_Row":{"p":["middle back"],"s":["biceps","lats","shoulders"]},"Straight-Arm_Pulldown":{"p":["lats"],"s":[]},"Reverse_Machine_Flyes":{"p":["shoulders"],"s":[]},"Alternate_Incline_Dumbbell_Curl":{"p":["biceps"],"s":["forearms"]},"Cable_Hammer_Curls_-_Rope_Attachment":{"p":["biceps"],"s":[]},"Split_Squat_with_Dumbbells":{"p":["quadriceps"],"s":["glutes","hamstrings"]},"Barbell_Hip_Thrust":{"p":["glutes"],"s":["calves","hamstrings"]},"Leg_Extensions":{"p":["quadriceps"],"s":[]},"Lying_Leg_Curls":{"p":["hamstrings"],"s":[]},"Thigh_Abductor":{"p":["abductors"],"s":["glutes"]},"Seated_Calf_Raise":{"p":["calves"],"s":[]},"Ab_Crunch_Machine":{"p":["abdominals"],"s":[]},"Chin-Up":{"p":["lats"],"s":["biceps","forearms","middle back"]},"Hammer_Curls":{"p":["biceps"],"s":[]},"Hack_Squat":{"p":["quadriceps"],"s":["calves","glutes","hamstrings"]},"Narrow_Stance_Leg_Press":{"p":["quadriceps"],"s":["calves","glutes","hamstrings"]}};
+const MUS={"Barbell_Bench_Press_-_Medium_Grip":{"p":["chest"],"s":["shoulders","triceps"]},"Bent_Over_Barbell_Row":{"p":["middle back"],"s":["biceps","lats","shoulders"]},"Dumbbell_Shoulder_Press":{"p":["shoulders"],"s":["triceps"]},"Wide-Grip_Lat_Pulldown":{"p":["lats"],"s":["biceps","middle back","shoulders"]},"Side_Lateral_Raise":{"p":["shoulders"],"s":[]},"EZ-Bar_Curl":{"p":["biceps"],"s":[]},"Cable_Lying_Triceps_Extension":{"p":["triceps"],"s":[]},"Barbell_Full_Squat":{"p":["quadriceps"],"s":["calves","glutes","hamstrings","lower back"]},"Romanian_Deadlift":{"p":["hamstrings"],"s":["calves","glutes","lower back"]},"Leg_Press":{"p":["quadriceps"],"s":["calves","glutes","hamstrings"]},"Seated_Leg_Curl":{"p":["hamstrings"],"s":[]},"Standing_Calf_Raises":{"p":["calves"],"s":[]},"Plank":{"p":["abdominals"],"s":[]},"Hanging_Leg_Raise":{"p":["abdominals"],"s":[]},"Incline_Dumbbell_Press":{"p":["chest"],"s":["shoulders","triceps"]},"Machine_Bench_Press":{"p":["chest"],"s":["shoulders","triceps"]},"Cable_Crossover":{"p":["chest"],"s":["shoulders"]},"Machine_Shoulder_Military_Press":{"p":["shoulders"],"s":["triceps"]},"One-Arm_Side_Laterals":{"p":["shoulders"],"s":[]},"Triceps_Pushdown_-_Rope_Attachment":{"p":["triceps"],"s":[]},"Standing_Dumbbell_Triceps_Extension":{"p":["triceps"],"s":[]},"Pullups":{"p":["lats"],"s":["biceps","middle back"]},"Seated_Cable_Rows":{"p":["middle back"],"s":["biceps","lats","shoulders"]},"One-Arm_Dumbbell_Row":{"p":["middle back"],"s":["biceps","lats","shoulders"]},"Straight-Arm_Pulldown":{"p":["lats"],"s":[]},"Reverse_Machine_Flyes":{"p":["shoulders"],"s":[]},"Alternate_Incline_Dumbbell_Curl":{"p":["biceps"],"s":["forearms"]},"Cable_Hammer_Curls_-_Rope_Attachment":{"p":["biceps"],"s":[]},"Split_Squat_with_Dumbbells":{"p":["quadriceps"],"s":["glutes","hamstrings"]},"Barbell_Hip_Thrust":{"p":["glutes"],"s":["calves","hamstrings"]},"Leg_Extensions":{"p":["quadriceps"],"s":[]},"Lying_Leg_Curls":{"p":["hamstrings"],"s":[]},"Thigh_Abductor":{"p":["abductors"],"s":["glutes"]},"Seated_Calf_Raise":{"p":["calves"],"s":[]},"Ab_Crunch_Machine":{"p":["abdominals"],"s":[]},"Chin-Up":{"p":["lats"],"s":["biceps","forearms","middle back"]},"Hammer_Curls":{"p":["biceps"],"s":[]},"Hack_Squat":{"p":["quadriceps"],"s":["calves","glutes","hamstrings"]},"Narrow_Stance_Leg_Press":{"p":["quadriceps"],"s":["calves","glutes","hamstrings"]},"Smith_Machine_Squat":{"p":["quadriceps"],"s":["calves","glutes","hamstrings","lower back"]},"Cable_Rope_Overhead_Triceps_Extension":{"p":["triceps"],"s":[]},"Calf_Press_On_The_Leg_Press_Machine":{"p":["calves"],"s":[]},"Cable_Crunch":{"p":["abdominals"],"s":[]}};
+const HOW={"Supino reto na máquina": ["Ajuste o banco para as pegadas ficarem na linha do meio do peito.", "Costas e cabeça apoiadas, escápulas juntas e para baixo, pés firmes no chão.", "Empurre até quase estender os cotovelos, sem travar.", "Volte devagar (2–3 s) até sentir o peito alongar, sem bater o peso."], "Cross over na polia alta": ["Polias no alto, uma pegada em cada mão. Dê um passo à frente, com um pé na frente do outro.", "Tronco levemente inclinado à frente, cotovelos um pouco dobrados e fixos.", "Traga as mãos em arco para baixo e para frente até se encontrarem na altura do umbigo. Aperte o peito 1 s.", "Volte devagar abrindo os braços até sentir o peito alongar, sem deixar os ombros irem para frente."], "Desenvolvimento na máquina": ["Ajuste o banco para as pegadas ficarem na altura dos ombros.", "Costas apoiadas e abdômen firme, sem arquear a lombar.", "Empurre para cima até quase estender os cotovelos.", "Desça devagar até as mãos voltarem à altura do queixo."], "Elevação lateral com halteres": ["Em pé, halteres ao lado do corpo, cotovelos levemente dobrados.", "Suba os braços pelas laterais até a altura dos ombros, cotovelos guiando o movimento.", "Não balance o tronco nem encolha os ombros.", "Desça devagar (2 s), sem encostar os halteres no corpo entre as reps."], "Tríceps na polia com corda": ["Polia alta com corda, cotovelos colados ao lado do corpo.", "Empurre a corda para baixo até estender os braços e abra as pontas no final.", "Só o antebraço se move. Ombros e cotovelos ficam parados.", "Volte devagar até o antebraço passar um pouco da linha de 90°."], "Tríceps francês na polia": ["Polia baixa com corda. De costas para a polia, leve a corda para trás da cabeça.", "Tronco levemente à frente, cotovelos apontando para cima e perto da cabeça.", "Estenda os braços para frente e para cima até quase travar.", "Volte devagar até sentir o tríceps alongar atrás da cabeça."], "Leg press 45°": ["Costas e quadril bem apoiados no encosto. Pés na largura do quadril, no meio da plataforma.", "Destrave e desça controlando até os joelhos chegarem perto de 90°, sem tirar o quadril do banco.", "Empurre com o pé inteiro, joelhos alinhados com a ponta dos pés.", "Não trave os joelhos no alto."], "Agachamento no Smith": ["Barra apoiada no trapézio, pés um pouco à frente da linha da barra, na largura dos ombros.", "Destrave, encha o peito de ar e firme o abdômen.", "Desça sentando para trás até as coxas ficarem paralelas ao chão, joelhos na direção dos pés.", "Suba empurrando o chão, sem tirar os calcanhares e sem travar os joelhos no alto."], "Mesa flexora": ["Deite de bruços com os joelhos logo depois da borda do banco e o rolo acima dos calcanhares.", "Segure as pegadas e mantenha o quadril colado no banco.", "Flexione os joelhos trazendo o rolo em direção ao glúteo.", "Volte devagar (2–3 s) até quase estender as pernas."], "Cadeira extensora": ["Ajuste o encosto para o joelho ficar alinhado com o eixo da máquina e o rolo acima do tornozelo.", "Segure as pegadas e mantenha o quadril no banco.", "Estenda as pernas até ficarem retas e aperte a coxa 1 s no topo.", "Desça devagar (2–3 s), sem deixar o peso bater."], "Panturrilha no leg press": ["Sente no leg press e apoie só a ponta dos pés na borda de baixo da plataforma.", "Pernas estendidas, joelhos sem travar. Não destrave a trava de segurança se a máquina tiver.", "Empurre com a ponta dos pés até a máxima extensão do tornozelo e segure 1 s.", "Volte devagar até alongar bem a panturrilha."], "Abdominal na polia": ["Polia alta com corda. Ajoelhe de frente para a polia e segure a corda ao lado da cabeça.", "Quadril parado. O movimento é só do tronco.", "Enrole o tronco trazendo os cotovelos em direção às coxas, contraindo o abdômen.", "Volte devagar sem deixar o peso puxar você para cima."]};
 const IMGNOTE={'Elevação lateral na polia, unilateral':'A foto mostra a versão com halter. Na polia o movimento é o mesmo.'};
 function musOf(ids){const p=[],s=[];ids.forEach(i=>{const m=MUS[i];if(!m)return;m.p.forEach(x=>{if(!p.includes(x))p.push(x)});m.s.forEach(x=>{if(!s.includes(x))s.push(x)})});return {p,s:s.filter(x=>!p.includes(x))};}
 const anim=(id,alt)=>`<div class="anim"><img src="img/${id}-0.jpg" alt="${alt}, início" loading="lazy" width="420" height="315"><img src="img/${id}-1.jpg" alt="" loading="lazy" width="420" height="315"></div>`;
@@ -460,6 +471,7 @@ function openSheet(name,meta){
   const ids=IMG[name]||[]; const m=musOf(ids); const parts=name.startsWith('Bi-set')?name.replace('Bi-set: ','').split(' + '):[name];
   $('shIn').innerHTML=`<div class="sheet-h"><div><span class="eyebrow">Execução</span><h3 id="shT">${name}</h3></div><button type="button" class="close" data-close aria-label="Fechar">×</button></div>`+
    ids.map((id,k)=>`${ids.length>1?`<strong style="font-size:14px">${k+1}. ${parts[k]||''}</strong>`:''}<div class="frames"><figure><img src="img/${id}-0.jpg" alt="Início do movimento"><figcaption>Início</figcaption></figure><figure><img src="img/${id}-1.jpg" alt="Fim do movimento"><figcaption>Fim</figcaption></figure></div>`).join('')+
+   (HOW[name]?`<div class="how"><h4>Como executar</h4><ol>${HOW[name].map(x=>`<li>${x}</li>`).join('')}</ol></div>`:'')+
    musclePanel(name.replace('Bi-set: ',''),meta,m.p,m.s)+
    (IMGNOTE[name]?`<p class="subnote" style="margin:0">${IMGNOTE[name]}</p>`:'')+
    `<p class="subnote" style="margin:0">Imagens e músculos: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">Free Exercise DB</a>, domínio público.</p>`;
@@ -486,21 +498,21 @@ const W = {
     E('Elevação lateral com halteres',[3,3],['12–15','12–20'],60,'Drop set','Drop set'),
     E('Bi-set: rosca direta barra W + tríceps testa na polia',[3,3],['10–12','10–12'],75,null,null,'Descanso só depois do par')
   ]},
-  T2:{short:'Inf', name:'Inferior', sub:'Força: agachamento e leg press', ex:[
-    E('Agachamento livre com barra',[3,4],['8–10','6–8'],150),
-    E('Leg press 45°',[4,4],['10–12','8–12'],120,null,'Rest-pause'),
-    E('Cadeira extensora',[4,4],['12–15','10–15'],60,'Drop set','Drop set'),
-    E('Levantamento terra romeno (stiff) com barra',[3,3],['8–10','6–10'],120),
-    E('Panturrilha em pé na máquina',[3,3],['10–12','8–12'],60)
+  T2:{short:'Pern', name:'Pernas', sub:'Leg press, Smith e extensora + abdômen', ex:[
+    E('Leg press 45°',[3,3],['10–12','10–12'],120,null,'Rest-pause'),
+    E('Agachamento no Smith',[3,3],['8–10','8–10'],120),
+    E('Mesa flexora',[3,3],['10–12','10–12'],75),
+    E('Cadeira extensora',[2,2],['12–15','12–15'],60,'Drop set','Drop set'),
+    E('Panturrilha no leg press',[3,3],['12–15','12–15'],60),
+    E('Abdominal na polia',[3,3],['15','15'],45)
   ]},
   T3:{short:'Emp', name:'Empurrar', sub:'Peito, ombros, tríceps', ex:[
-    E('Supino inclinado com halteres',[3,4],['8–12','8–10'],120),
-    E('Supino reto na máquina',[3,3],['10–12','8–12'],90,null,'Rest-pause'),
-    E('Crucifixo na polia (cross-over) ou peck deck',[3,3],['12–15','12–15'],60,'Drop set','Drop set'),
-    E('Desenvolvimento na máquina',[3,3],['10–12','8–12'],90),
-    E('Elevação lateral na polia, unilateral',[3,3],['12–15','15–20'],50,'Drop set','Drop set'),
-    E('Tríceps na polia com corda',[3,3],['10–12','10–15'],60,'Drop set','Drop set'),
-    E('Tríceps francês com halter acima da cabeça',[3,3],['10–12','10–12'],60)
+    E('Supino reto na máquina',[3,3],['8–12','8–12'],90,null,'Rest-pause'),
+    E('Cross over na polia alta',[3,3],['12–15','12–15'],60,'Drop set','Drop set'),
+    E('Desenvolvimento na máquina',[3,3],['8–12','8–12'],90),
+    E('Elevação lateral com halteres',[3,3],['12–15','12–15'],60,'Drop set','Drop set'),
+    E('Tríceps na polia com corda',[3,3],['10–12','10–12'],60,'Drop set','Drop set'),
+    E('Tríceps francês na polia',[2,2],['12','12'],60)
   ]},
   T4:{short:'Pux', name:'Puxar', sub:'Costas, bíceps, posterior de ombro', ex:[
     E('Barra fixa (ou graviton / puxada supinada)',[3,4],['6–10','máx. RIR 1–2'],150),
@@ -511,13 +523,13 @@ const W = {
     E('Rosca alternada inclinada no banco',[3,3],['10–12','8–12'],60),
     E('Rosca martelo na polia com corda',[3,3],['12–15','12–15'],60,'Drop set','Drop set')
   ]},
-  T5:{short:'Pern', name:'Pernas', sub:'Quadríceps em volume + abdômen', ex:[
-    E('Agachamento no hack machine',[4,4],['10–12','8–10'],120),
-    E('Leg press 45° com pés mais juntos',[4,4],['12–15','10–15'],90,'Drop set','Drop set'),
-    E('Agachamento búlgaro com halteres',[3,3],['10–12 cada perna','10–12 cada perna'],75),
-    E('Cadeira extensora',[4,4],['12–15','15–20'],60,'Drop set','Rest-pause'),
-    E('Mesa flexora ou flexora sentada',[3,3],['12–15','12–15'],60),
-    E('Abdominal na máquina ou crunch na polia',[3,3],['12–15','12–15'],45)
+  T5:{short:'Pern', name:'Pernas', sub:'Leg press, Smith e extensora + abdômen', ex:[
+    E('Leg press 45°',[3,3],['10–12','10–12'],120,null,'Rest-pause'),
+    E('Agachamento no Smith',[3,3],['8–10','8–10'],120),
+    E('Mesa flexora',[3,3],['10–12','10–12'],75),
+    E('Cadeira extensora',[2,2],['12–15','12–15'],60,'Drop set','Drop set'),
+    E('Panturrilha no leg press',[3,3],['12–15','12–15'],60),
+    E('Abdominal na polia',[3,3],['15','15'],45)
   ]},
   UB:{short:'Sup B', name:'Superior B', sub:'Volume', ex:[
     E('Supino inclinado com halteres',[3,4],['8–12','8–10'],120),
@@ -604,7 +616,7 @@ function renderTreino(){
     return `<article class="ex${c>=n?' done':''}" id="ex${i}">
       <div class="ex-top"><button type="button" class="thumb" data-sheet="${i}" aria-label="Ver execução e músculos: ${e.n}">${(IMG[e.n]||[]).map(id=>anim(id,e.n)).join('')}<span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="n">${i+1}</span></button><div style="min-width:0"><h3>${e.n}</h3>
         <div class="specs"><span><b class="num">${n}</b> séries</span><span><b class="num">${e.r[p.col]}</b> reps</span><span><b class="num">${restTxt(e.d)}</b> descanso</span></div>
-        ${tech?`<span class="tech">Última série: ${tech}</span>`:''}${e.note?`<div class="specs">${e.note}</div>`:''}<button type="button" class="mcs mbtn" data-sheet="${i}" aria-label="Ver músculos acionados">${(()=>{const m=musOf(IMG[e.n]||[]);return chips(m.p,m.s.slice(0,2));})()}</button></div></div>
+        ${tech?`<span class="tech">Última série: ${tech}</span>`:''}${e.note?`<div class="specs">${e.note}</div>`:''}<button type="button" class="mcs mbtn" data-sheet="${i}" aria-label="Ver músculos acionados">${(()=>{const m=musOf(IMG[e.n]||[]);return chips(m.p,m.s.slice(0,2));})()}</button>${HOW[e.n]?`<button type="button" class="howbtn" data-sheet="${i}">Como executar ›</button>`:''}</div></div>
       <div class="ex-bot"><div class="sets">${dots}</div>
         <div class="load"><label for="kg-${st.week}-${st.day}-${i}">Carga kg${prev?`<em>sem. passada ${prev}</em>`:''}</label><input id="kg-${st.week}-${st.day}-${i}" type="number" inputmode="decimal" enterkeyhint="done" min="0" step="0.5" placeholder="–" value="${v.kg??''}" data-kg="${i}"></div>
       </div></article>`;
@@ -822,7 +834,7 @@ function shapePrompt(A,B){
   const dados=[`Semana atual do plano: ${st.week} de 12 (${ph(st.week).name})`,
     B.kg?`Peso atual: ${B.kg} kg`:'', B.cint?`Cintura atual: ${B.cint} cm`:'',
     A&&A.id!==B.id&&A.kg?`Peso anterior: ${A.kg} kg`:'', A&&A.id!==B.id&&A.cint?`Cintura anterior: ${A.cint} cm`:''].filter(Boolean).join('\n');
-  const p=`Você é um treinador de musculação experiente. Avalie a evolução física do aluno pelas fotos. Ele segue um plano de 12 semanas para "trincar" (perder gordura mantendo músculo) com treinos Superior, Inferior (agachamento, leg press, extensora, stiff), Empurrar (peito, ombros, tríceps), Puxar (costas, bíceps) e Pernas (hack, leg press, búlgaro, extensora). Ele usa tirzepatida com acompanhamento médico.
+  const p=`Você é um treinador de musculação experiente. Avalie a evolução física do aluno pelas fotos. Ele segue um plano de 12 semanas para "trincar" (perder gordura mantendo músculo) com treinos Superior, Empurrar (supino máquina, cross over, desenvolvimento, elevação lateral, tríceps), Puxar (costas, bíceps) e Pernas (leg press, agachamento no Smith, mesa flexora, extensora, panturrilha, abdominal). Ele usa tirzepatida com acompanhamento médico.
 
 ${items.join('\n')}
 
