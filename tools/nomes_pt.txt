@@ -1,0 +1,528 @@
+3_4_Sit-Up|Abdominal 3/4
+90_90_Hamstring|Alongamento de posterior 90/90
+Ab_Crunch_Machine|Abdominal na máquina
+Ab_Roller|Rodinha abdominal
+Adductor_Groin|Alongamento de adutores (virilha)
+Air_Bike|Air bike
+All_Fours_Quad_Stretch|Alongamento de quadríceps em quatro apoios
+Alternate_Hammer_Curl|Rosca martelo alternada
+Alternate_Heel_Touchers|Abdominal toque no calcanhar alternado
+Alternate_Incline_Dumbbell_Curl|Rosca alternada no banco inclinado
+Alternating_Cable_Shoulder_Press|Desenvolvimento alternado na polia
+Alternating_Deltoid_Raise|Elevação de deltoide alternada
+Ankle_On_The_Knee|Alongamento tornozelo sobre o joelho
+Arnold_Dumbbell_Press|Desenvolvimento Arnold
+Ball_Leg_Curl|Flexora com bola suíça
+Barbell_Ab_Rollout|Rollout abdominal com barra
+Barbell_Ab_Rollout_-_On_Knees|Rollout abdominal com barra (de joelhos)
+Barbell_Bench_Press_-_Medium_Grip|Supino reto com barra
+Barbell_Curl|Rosca direta com barra
+Barbell_Curls_Lying_Against_An_Incline|Rosca com barra deitado no banco inclinado
+Barbell_Deadlift|Levantamento terra
+Barbell_Full_Squat|Agachamento livre completo
+Barbell_Glute_Bridge|Ponte de glúteo com barra
+Barbell_Hack_Squat|Hack com barra (atrás do corpo)
+Barbell_Hip_Thrust|Elevação pélvica com barra
+Barbell_Incline_Bench_Press_-_Medium_Grip|Supino inclinado com barra
+Barbell_Incline_Shoulder_Raise|Elevação de ombros no banco inclinado com barra
+Barbell_Lunge|Afundo com barra
+Barbell_Rear_Delt_Row|Remada para deltoide posterior com barra
+Barbell_Rollout_from_Bench|Rollout com barra a partir do banco
+Barbell_Seated_Calf_Raise|Panturrilha sentado com barra
+Barbell_Shoulder_Press|Desenvolvimento com barra
+Barbell_Shrug|Encolhimento com barra
+Barbell_Shrug_Behind_The_Back|Encolhimento com barra por trás
+Barbell_Side_Bend|Flexão lateral do tronco com barra
+Barbell_Side_Split_Squat|Agachamento lateral com barra
+Barbell_Squat|Agachamento com barra
+Barbell_Squat_To_A_Bench|Agachamento com barra até o banco
+Barbell_Step_Ups|Subida no banco com barra
+Barbell_Walking_Lunge|Afundo andando com barra
+Behind_Head_Chest_Stretch|Alongamento de peito com mãos atrás da cabeça
+Bench_Dips|Tríceps no banco (mergulho)
+Bench_Press_-_Powerlifting|Supino reto (powerlifting)
+Bent-Arm_Barbell_Pullover|Pullover com barra, braços flexionados
+Bent-Arm_Dumbbell_Pullover|Pullover com halter, braços flexionados
+Bent-Knee_Hip_Raise|Elevação de quadril com joelhos dobrados
+Bent_Over_Barbell_Row|Remada curvada com barra
+Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench|Crucifixo inverso com halteres, cabeça apoiada no banco
+Bent_Over_Low-Pulley_Side_Lateral|Elevação lateral curvada na polia baixa
+Bent_Over_One-Arm_Long_Bar_Row|Remada cavalinho unilateral (barra livre)
+Bent_Over_Two-Arm_Long_Bar_Row|Remada cavalinho com barra livre
+Bent_Over_Two-Dumbbell_Row|Remada curvada com halteres
+Bent_Over_Two-Dumbbell_Row_With_Palms_In|Remada curvada com halteres, pegada neutra
+Bicycling|Bicicleta (ao ar livre)
+Bicycling_Stationary|Bicicleta ergométrica
+Body_Tricep_Press|Tríceps com peso do corpo
+Bodyweight_Flyes|Crucifixo com peso do corpo
+Bodyweight_Mid_Row|Remada com peso do corpo
+Bodyweight_Squat|Agachamento com peso do corpo
+Bodyweight_Walking_Lunge|Afundo andando com peso do corpo
+Bosu_Ball_Cable_Crunch_With_Side_Bends|Abdominal na polia com flexão lateral (bosu)
+Box_Squat|Agachamento no caixote
+Butt_Lift_Bridge|Ponte de glúteo no chão
+Butterfly|Voador (peck deck)
+Cable_Chest_Press|Supino na polia
+Cable_Crossover|Cross over na polia alta
+Cable_Crunch|Abdominal na polia (ajoelhado)
+Cable_Deadlifts|Levantamento terra na polia
+Cable_Hammer_Curls_-_Rope_Attachment|Rosca martelo na polia com corda
+Cable_Hip_Adduction|Adução de quadril na polia
+Cable_Incline_Pushdown|Tríceps na polia em banco inclinado
+Cable_Incline_Triceps_Extension|Extensão de tríceps na polia em banco inclinado
+Cable_Internal_Rotation|Rotação interna na polia
+Cable_Lying_Triceps_Extension|Tríceps testa na polia (deitado)
+Cable_One_Arm_Tricep_Extension|Tríceps unilateral na polia
+Cable_Preacher_Curl|Rosca Scott na polia
+Cable_Rear_Delt_Fly|Crucifixo inverso na polia
+Cable_Reverse_Crunch|Abdominal inverso na polia
+Cable_Rope_Overhead_Triceps_Extension|Tríceps francês na polia com corda
+Cable_Rope_Rear-Delt_Rows|Remada alta na polia com corda (face pull baixo)
+Cable_Russian_Twists|Rotação russa na polia
+Cable_Seated_Crunch|Abdominal sentado na polia
+Cable_Seated_Lateral_Raise|Elevação lateral sentado na polia
+Cable_Shoulder_Press|Desenvolvimento na polia
+Cable_Shrugs|Encolhimento na polia
+Cable_Wrist_Curl|Rosca de punho na polia
+Calf-Machine_Shoulder_Shrug|Encolhimento na máquina de panturrilha
+Calf_Press|Panturrilha na máquina
+Calf_Press_On_The_Leg_Press_Machine|Panturrilha no leg press
+Calf_Raise_On_A_Dumbbell|Panturrilha em pé apoiado num halter
+Calf_Stretch_Elbows_Against_Wall|Alongamento de panturrilha com antebraços na parede
+Calf_Stretch_Hands_Against_Wall|Alongamento de panturrilha com mãos na parede
+Chair_Leg_Extended_Stretch|Alongamento de perna estendida na cadeira
+Chair_Lower_Back_Stretch|Alongamento de lombar na cadeira
+Chair_Squat|Agachamento na cadeira
+Chair_Upper_Body_Stretch|Alongamento de tronco na cadeira
+Chest_And_Front_Of_Shoulder_Stretch|Alongamento de peito e ombro
+Chest_Stretch_on_Stability_Ball|Alongamento de peito na bola suíça
+Childs_Pose|Postura da criança
+Chin-Up|Barra fixa supinada
+Chin_To_Chest_Stretch|Alongamento queixo no peito
+Close-Grip_Barbell_Bench_Press|Supino fechado com barra
+Close-Grip_Dumbbell_Press|Supino fechado com halteres
+Close-Grip_EZ-Bar_Curl_with_Band|Rosca fechada com barra W e elástico
+Close-Grip_EZ-Bar_Press|Supino fechado com barra W
+Close-Grip_EZ_Bar_Curl|Rosca fechada com barra W
+Close-Grip_Front_Lat_Pulldown|Puxada frontal fechada
+Close-Grip_Push-Up_off_of_a_Dumbbell|Flexão fechada apoiada no halter
+Close-Grip_Standing_Barbell_Curl|Rosca direta fechada em pé
+Concentration_Curls|Rosca concentrada
+Cross-Body_Crunch|Abdominal cruzado
+Cross_Body_Hammer_Curl|Rosca martelo cruzada
+Crossover_Reverse_Lunge|Afundo reverso cruzado
+Crunch_-_Hands_Overhead|Abdominal com braços estendidos acima da cabeça
+Crunch_-_Legs_On_Exercise_Ball|Abdominal com pernas na bola suíça
+Crunches|Abdominal reto (crunch)
+Dead_Bug|Dead bug (inseto morto)
+Decline_Barbell_Bench_Press|Supino declinado com barra
+Decline_Close-Grip_Bench_To_Skull_Crusher|Supino fechado declinado + tríceps testa
+Decline_Crunch|Abdominal no banco declinado
+Decline_Dumbbell_Bench_Press|Supino declinado com halteres
+Decline_Dumbbell_Flyes|Crucifixo declinado com halteres
+Decline_Dumbbell_Triceps_Extension|Tríceps testa declinado com halteres
+Decline_EZ_Bar_Triceps_Extension|Tríceps testa declinado com barra W
+Decline_Oblique_Crunch|Abdominal oblíquo no banco declinado
+Decline_Push-Up|Flexão declinada (pés elevados)
+Decline_Reverse_Crunch|Abdominal inverso no banco declinado
+Decline_Smith_Press|Supino declinado no Smith
+Deficit_Deadlift|Levantamento terra com déficit
+Dip_Machine|Paralela na máquina (dip)
+Dips_-_Chest_Version|Paralelas para peito
+Dips_-_Triceps_Version|Paralelas para tríceps
+Donkey_Calf_Raises|Panturrilha burrinho
+Drag_Curl|Rosca arrastada (drag curl)
+Dumbbell_Alternate_Bicep_Curl|Rosca alternada com halteres
+Dumbbell_Bench_Press|Supino reto com halteres
+Dumbbell_Bench_Press_with_Neutral_Grip|Supino reto com halteres, pegada neutra
+Dumbbell_Bicep_Curl|Rosca direta com halteres
+Dumbbell_Floor_Press|Supino no chão com halteres
+Dumbbell_Flyes|Crucifixo reto com halteres
+Dumbbell_Incline_Row|Remada no banco inclinado com halteres
+Dumbbell_Incline_Shoulder_Raise|Elevação de ombros no banco inclinado com halteres
+Dumbbell_Lunges|Afundo com halteres
+Dumbbell_Lying_One-Arm_Rear_Lateral_Raise|Crucifixo inverso deitado unilateral
+Dumbbell_Lying_Pronation|Pronação de punho com halter deitado
+Dumbbell_Lying_Rear_Lateral_Raise|Crucifixo inverso deitado com halteres
+Dumbbell_Lying_Supination|Supinação de punho com halter deitado
+Dumbbell_One-Arm_Shoulder_Press|Desenvolvimento unilateral com halter
+Dumbbell_One-Arm_Triceps_Extension|Tríceps francês unilateral com halter
+Dumbbell_One-Arm_Upright_Row|Remada alta unilateral com halter
+Dumbbell_Prone_Incline_Curl|Rosca deitado de bruços no banco inclinado
+Dumbbell_Raise|Elevação com halter
+Dumbbell_Rear_Lunge|Afundo reverso com halteres
+Dumbbell_Scaption|Elevação em Y (scaption) com halteres
+Dumbbell_Seated_One-Leg_Calf_Raise|Panturrilha sentado unilateral com halter
+Dumbbell_Shoulder_Press|Desenvolvimento com halteres
+Dumbbell_Shrug|Encolhimento com halteres
+Dumbbell_Side_Bend|Flexão lateral do tronco com halter
+Dumbbell_Squat|Agachamento com halteres
+Dumbbell_Squat_To_A_Bench|Agachamento com halteres até o banco
+Dumbbell_Step_Ups|Subida no banco com halteres
+Dumbbell_Tricep_Extension_-Pronated_Grip|Tríceps testa com halteres, pegada pronada
+Dynamic_Back_Stretch|Alongamento dinâmico de costas
+Dynamic_Chest_Stretch|Alongamento dinâmico de peito
+EZ-Bar_Curl|Rosca direta com barra W
+EZ-Bar_Skullcrusher|Tríceps testa com barra W
+Elbow_to_Knee|Abdominal cotovelo no joelho
+Elevated_Back_Lunge|Afundo reverso com pé elevado
+Elevated_Cable_Rows|Remada na polia em plataforma elevada
+Elliptical_Trainer|Elíptico
+Exercise_Ball_Crunch|Abdominal na bola suíça
+Exercise_Ball_Pull-In|Recolhimento de pernas na bola suíça
+External_Rotation|Rotação externa com halter
+External_Rotation_with_Cable|Rotação externa na polia
+Face_Pull|Face pull na polia
+Flat_Bench_Cable_Flyes|Crucifixo na polia em banco reto
+Flat_Bench_Leg_Pull-In|Recolhimento de pernas no banco reto
+Flat_Bench_Lying_Leg_Raise|Elevação de pernas deitado no banco
+Flexor_Incline_Dumbbell_Curls|Rosca no banco inclinado com punho flexionado
+Floor_Press|Supino no chão com barra
+Flutter_Kicks|Abdominal tesoura (flutter kick)
+Freehand_Jump_Squat|Agachamento com salto
+Front_Barbell_Squat|Agachamento frontal com barra
+Front_Barbell_Squat_To_A_Bench|Agachamento frontal com barra até o banco
+Front_Cable_Raise|Elevação frontal na polia
+Front_Dumbbell_Raise|Elevação frontal com halter
+Front_Incline_Dumbbell_Raise|Elevação frontal no banco inclinado
+Front_Leg_Raises|Elevação de perna à frente (balanço)
+Front_Plate_Raise|Elevação frontal com anilha
+Front_Raise_And_Pullover|Elevação frontal + pullover
+Front_Two-Dumbbell_Raise|Elevação frontal com dois halteres
+Full_Range-Of-Motion_Lat_Pulldown|Puxada com amplitude completa
+Gironda_Sternum_Chins|Barra fixa Gironda (ao esterno)
+Glute_Kickback|Coice de glúteo (quatro apoios)
+Good_Morning|Bom dia com barra
+Good_Morning_off_Pins|Bom dia com barra a partir dos pinos
+Groin_and_Back_Stretch|Alongamento de virilha e costas
+Hack_Squat|Agachamento hack na máquina
+Hammer_Curls|Rosca martelo
+Hammer_Grip_Incline_DB_Bench_Press|Supino inclinado com halteres, pegada neutra
+Hamstring_Stretch|Alongamento de posterior de coxa
+Hanging_Bar_Good_Morning|Bom dia com barra suspensa
+Hanging_Leg_Raise|Elevação de pernas na barra
+High_Cable_Curls|Rosca bíceps na polia alta
+Hug_Knees_To_Chest|Abraçar os joelhos (alongamento)
+Hyperextensions_Back_Extensions|Hiperextensão lombar (banco romano)
+Hyperextensions_With_No_Hyperextension_Bench|Hiperextensão lombar sem banco
+Incline_Barbell_Triceps_Extension|Tríceps testa no banco inclinado com barra
+Incline_Bench_Pull|Remada deitado no banco inclinado
+Incline_Cable_Chest_Press|Supino inclinado na polia
+Incline_Cable_Flye|Crucifixo inclinado na polia
+Incline_Dumbbell_Bench_With_Palms_Facing_In|Supino inclinado com halteres, palmas para dentro
+Incline_Dumbbell_Curl|Rosca no banco inclinado com halteres
+Incline_Dumbbell_Flyes|Crucifixo inclinado com halteres
+Incline_Dumbbell_Flyes_-_With_A_Twist|Crucifixo inclinado com halteres e rotação
+Incline_Dumbbell_Press|Supino inclinado com halteres
+Incline_Hammer_Curls|Rosca martelo no banco inclinado
+Incline_Inner_Biceps_Curl|Rosca no banco inclinado, pegada aberta
+Incline_Push-Up|Flexão inclinada (mãos elevadas)
+Incline_Push-Up_Close-Grip|Flexão inclinada fechada
+Incline_Push-Up_Medium|Flexão inclinada média
+Incline_Push-Up_Reverse_Grip|Flexão inclinada com pegada invertida
+Incline_Push-Up_Wide|Flexão inclinada aberta
+Intermediate_Groin_Stretch|Alongamento de virilha intermediário
+Intermediate_Hip_Flexor_and_Quad_Stretch|Alongamento de flexor de quadril e quadríceps
+Inverted_Row|Remada invertida na barra
+Inverted_Row_with_Straps|Remada invertida com fitas
+Jackknife_Sit-Up|Abdominal canivete
+Janda_Sit-Up|Abdominal Janda
+Jogging_Treadmill|Corrida leve na esteira
+Knee_Across_The_Body|Alongamento joelho cruzado sobre o corpo
+Knee_Hip_Raise_On_Parallel_Bars|Elevação de joelhos nas paralelas
+Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists|Abdominal na polia ajoelhado com rotação
+Kneeling_Cable_Triceps_Extension|Tríceps na polia ajoelhado
+Kneeling_Forearm_Stretch|Alongamento de antebraço ajoelhado
+Kneeling_High_Pulley_Row|Remada na polia alta ajoelhado
+Kneeling_Hip_Flexor|Alongamento de flexor de quadril ajoelhado
+Kneeling_Single-Arm_High_Pulley_Row|Remada unilateral na polia alta ajoelhado
+Kneeling_Squat|Agachamento ajoelhado
+Leg-Up_Hamstring_Stretch|Alongamento de posterior com perna elevada
+Leg_Extensions|Cadeira extensora
+Leg_Lift|Elevação de perna
+Leg_Press|Leg press 45°
+Leg_Pull-In|Recolhimento de pernas
+Leverage_Chest_Press|Supino articulado na máquina
+Leverage_Deadlift|Levantamento terra na máquina
+Leverage_Decline_Chest_Press|Supino declinado articulado
+Leverage_High_Row|Remada alta articulada
+Leverage_Incline_Chest_Press|Supino inclinado articulado
+Leverage_Iso_Row|Remada articulada
+Leverage_Shoulder_Press|Desenvolvimento articulado
+Leverage_Shrug|Encolhimento na máquina
+Low_Cable_Crossover|Cross over na polia baixa
+Low_Cable_Triceps_Extension|Tríceps na polia baixa
+Lower_Back_Curl|Extensão lombar deitado
+Lying_Bent_Leg_Groin|Alongamento de virilha deitado
+Lying_Cable_Curl|Rosca deitado na polia
+Lying_Cambered_Barbell_Row|Remada deitado com barra curvada
+Lying_Close-Grip_Bar_Curl_On_High_Pulley|Rosca fechada deitado na polia alta
+Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head|Tríceps testa fechado atrás da cabeça
+Lying_Close-Grip_Barbell_Triceps_Press_To_Chin|Tríceps testa fechado até o queixo
+Lying_Crossover|Alongamento cruzado deitado
+Lying_Dumbbell_Tricep_Extension|Tríceps testa com halteres
+Lying_Glute|Alongamento de glúteo deitado
+Lying_Hamstring|Alongamento de posterior deitado
+Lying_High_Bench_Barbell_Curl|Rosca com barra deitado no banco alto
+Lying_Leg_Curls|Mesa flexora
+Lying_Machine_Squat|Agachamento na máquina deitado
+Lying_One-Arm_Lateral_Raise|Elevação lateral deitado unilateral
+Lying_Prone_Quadriceps|Alongamento de quadríceps de bruços
+Lying_Rear_Delt_Raise|Crucifixo inverso deitado
+Lying_Supine_Dumbbell_Curl|Rosca deitado de costas com halteres
+Lying_T-Bar_Row|Remada cavalinho com apoio no peito
+Lying_Triceps_Press|Tríceps testa com barra
+Machine_Bench_Press|Supino reto na máquina
+Machine_Bicep_Curl|Rosca na máquina
+Machine_Preacher_Curls|Rosca Scott na máquina
+Machine_Shoulder_Military_Press|Desenvolvimento na máquina
+Machine_Triceps_Extension|Tríceps na máquina
+Middle_Back_Shrug|Encolhimento de escápulas (meio das costas)
+Middle_Back_Stretch|Alongamento do meio das costas
+Mixed_Grip_Chin|Barra fixa com pegada mista
+Narrow_Stance_Hack_Squats|Hack com pés fechados
+Narrow_Stance_Leg_Press|Leg press com pés fechados
+Narrow_Stance_Squats|Agachamento com pés fechados
+Oblique_Crunches|Abdominal oblíquo
+Oblique_Crunches_-_On_The_Floor|Abdominal oblíquo no chão
+On-Your-Back_Quad_Stretch|Alongamento de quadríceps deitado de costas
+On_Your_Side_Quad_Stretch|Alongamento de quadríceps deitado de lado
+One-Arm_Dumbbell_Row|Remada unilateral com halter (serrote)
+One-Arm_Flat_Bench_Dumbbell_Flye|Crucifixo unilateral com halter
+One-Arm_High-Pulley_Cable_Side_Bends|Flexão lateral na polia alta unilateral
+One-Arm_Incline_Lateral_Raise|Elevação lateral unilateral no banco inclinado
+One-Arm_Long_Bar_Row|Remada unilateral com barra livre
+One-Arm_Side_Deadlift|Levantamento terra lateral unilateral
+One-Arm_Side_Laterals|Elevação lateral unilateral com halter
+One-Legged_Cable_Kickback|Coice de glúteo na polia
+One_Arm_Against_Wall|Alongamento de peito com um braço na parede
+One_Arm_Dumbbell_Bench_Press|Supino unilateral com halter
+One_Arm_Dumbbell_Preacher_Curl|Rosca Scott unilateral com halter
+One_Arm_Floor_Press|Supino no chão unilateral
+One_Arm_Lat_Pulldown|Puxada unilateral na polia
+One_Arm_Pronated_Dumbbell_Triceps_Extension|Tríceps testa unilateral com halter, pegada pronada
+One_Arm_Supinated_Dumbbell_Triceps_Extension|Tríceps testa unilateral com halter, pegada supinada
+One_Half_Locust|Meio gafanhoto (alongamento)
+One_Knee_To_Chest|Joelho ao peito (alongamento)
+One_Leg_Barbell_Squat|Agachamento unilateral com barra (búlgaro)
+Overhead_Cable_Curl|Rosca na polia alta acima da cabeça
+Overhead_Lat|Alongamento de dorsal acima da cabeça
+Overhead_Stretch|Alongamento acima da cabeça
+Overhead_Triceps|Alongamento de tríceps acima da cabeça
+Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench|Rosca de punho invertida com halter no banco
+Palms-Down_Wrist_Curl_Over_A_Bench|Rosca de punho invertida com barra no banco
+Palms-Up_Barbell_Wrist_Curl_Over_A_Bench|Rosca de punho com barra no banco
+Palms-Up_Dumbbell_Wrist_Curl_Over_A_Bench|Rosca de punho com halter no banco
+Parallel_Bar_Dip|Paralelas
+Pelvic_Tilt_Into_Bridge|Retroversão pélvica até a ponte
+Peroneals_Stretch|Alongamento dos fibulares
+Physioball_Hip_Bridge|Ponte de quadril na bola suíça
+Plank|Prancha
+Plate_Twist|Rotação de tronco com anilha
+Plie_Dumbbell_Squat|Agachamento sumô com halter
+Posterior_Tibialis_Stretch|Alongamento do tibial posterior
+Preacher_Curl|Rosca Scott com barra
+Preacher_Hammer_Dumbbell_Curl|Rosca Scott martelo com halter
+Press_Sit-Up|Abdominal com press
+Prone_Manual_Hamstring|Alongamento de posterior assistido
+Pull_Through|Pull through na polia
+Pullups|Barra fixa pronada
+Push-Up_Wide|Flexão aberta
+Push-Ups_-_Close_Triceps_Position|Flexão fechada (tríceps)
+Push-Ups_With_Feet_Elevated|Flexão com pés elevados
+Push-Ups_With_Feet_On_An_Exercise_Ball|Flexão com pés na bola suíça
+Push_Up_to_Side_Plank|Flexão com prancha lateral
+Pushups|Flexão de braço
+Pushups_Close_and_Wide_Hand_Positions|Flexão alternando pegada fechada e aberta
+Quad_Stretch|Alongamento de quadríceps em pé
+Rear_Leg_Raises|Elevação de perna para trás
+Recumbent_Bike|Bicicleta horizontal
+Reverse_Barbell_Curl|Rosca inversa com barra
+Reverse_Barbell_Preacher_Curls|Rosca Scott inversa com barra
+Reverse_Cable_Curl|Rosca inversa na polia
+Reverse_Crunch|Abdominal inverso
+Reverse_Flyes|Crucifixo inverso com halteres
+Reverse_Flyes_With_External_Rotation|Crucifixo inverso com rotação externa
+Reverse_Grip_Bent-Over_Rows|Remada curvada com pegada supinada
+Reverse_Grip_Triceps_Pushdown|Tríceps na polia com pegada invertida
+Reverse_Hyperextension|Hiperextensão reversa
+Reverse_Machine_Flyes|Crucifixo inverso na máquina (voador inverso)
+Reverse_Plate_Curls|Rosca inversa com anilha
+Reverse_Triceps_Bench_Press|Supino invertido para tríceps
+Rocking_Standing_Calf_Raise|Panturrilha em pé com balanço
+Romanian_Deadlift|Levantamento terra romeno (stiff romeno)
+Rope_Crunch|Abdominal com corda
+Rope_Straight-Arm_Pulldown|Pulldown com corda, braços estendidos
+Round_The_World_Shoulder_Stretch|Alongamento de ombro "volta ao mundo"
+Rowing_Stationary|Remo ergômetro
+Runners_Stretch|Alongamento do corredor
+Running_Treadmill|Corrida na esteira
+Russian_Twist|Rotação russa
+Scapular_Pull-Up|Retração escapular na barra
+Seated_Barbell_Military_Press|Desenvolvimento sentado com barra
+Seated_Barbell_Twist|Rotação de tronco sentado com barra
+Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension|Tríceps unilateral sentado e inclinado com halter
+Seated_Bent-Over_Rear_Delt_Raise|Crucifixo inverso sentado e inclinado
+Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension|Tríceps sentado e inclinado com dois halteres
+Seated_Biceps|Alongamento de bíceps sentado
+Seated_Cable_Rows|Remada baixa na polia
+Seated_Cable_Shoulder_Press|Desenvolvimento sentado na polia
+Seated_Calf_Raise|Panturrilha sentado na máquina
+Seated_Calf_Stretch|Alongamento de panturrilha sentado
+Seated_Close-Grip_Concentration_Barbell_Curl|Rosca concentrada sentado com barra fechada
+Seated_Dumbbell_Curl|Rosca sentado com halteres
+Seated_Dumbbell_Inner_Biceps_Curl|Rosca sentado com halteres, pegada aberta
+Seated_Dumbbell_Palms-Down_Wrist_Curl|Rosca de punho invertida sentado com halteres
+Seated_Dumbbell_Palms-Up_Wrist_Curl|Rosca de punho sentado com halteres
+Seated_Dumbbell_Press|Desenvolvimento sentado com halteres
+Seated_Flat_Bench_Leg_Pull-In|Recolhimento de pernas sentado no banco
+Seated_Floor_Hamstring_Stretch|Alongamento de posterior sentado no chão
+Seated_Front_Deltoid|Alongamento de deltoide anterior sentado
+Seated_Glute|Alongamento de glúteo sentado
+Seated_Good_Mornings|Bom dia sentado
+Seated_Hamstring|Alongamento de posterior sentado
+Seated_Hamstring_and_Calf_Stretch|Alongamento de posterior e panturrilha sentado
+Seated_Leg_Curl|Cadeira flexora
+Seated_Leg_Tucks|Recolhimento de pernas sentado
+Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl|Rosca de punho invertida unilateral sentado
+Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl|Rosca de punho unilateral sentado
+Seated_One-arm_Cable_Pulley_Rows|Remada unilateral sentado na polia
+Seated_Overhead_Stretch|Alongamento sentado acima da cabeça
+Seated_Palm-Up_Barbell_Wrist_Curl|Rosca de punho sentado com barra
+Seated_Palms-Down_Barbell_Wrist_Curl|Rosca de punho invertida sentado com barra
+Seated_Side_Lateral_Raise|Elevação lateral sentado com halteres
+Seated_Triceps_Press|Tríceps francês sentado com barra
+Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl|Rosca de punho sentado na polia baixa
+See-Saw_Press_Alternating_Side_Press|Desenvolvimento alternado em gangorra
+Shoulder_Raise|Elevação de ombros
+Shoulder_Stretch|Alongamento de ombro
+Side-Lying_Floor_Stretch|Alongamento deitado de lado no chão
+Side_Bridge|Prancha lateral
+Side_Jackknife|Canivete lateral
+Side_Lateral_Raise|Elevação lateral com halteres
+Side_Laterals_to_Front_Raise|Elevação lateral + frontal
+Side_Leg_Raises|Elevação lateral de perna deitado
+Side_Lying_Groin_Stretch|Alongamento de virilha deitado de lado
+Side_To_Side_Chins|Barra fixa de um lado para o outro
+Side_Wrist_Pull|Alongamento lateral de punho
+Single-Arm_Cable_Crossover|Cross over unilateral
+Single-Leg_High_Box_Squat|Agachamento unilateral no caixote alto
+Single-Leg_Leg_Extension|Cadeira extensora unilateral
+Single_Dumbbell_Raise|Elevação frontal com um halter
+Single_Leg_Glute_Bridge|Ponte de glúteo unilateral
+Sit-Up|Abdominal completo (sit-up)
+Sit_Squats|Agachamento sentado rápido
+Smith_Incline_Shoulder_Raise|Elevação de ombros inclinado no Smith
+Smith_Machine_Behind_the_Back_Shrug|Encolhimento por trás no Smith
+Smith_Machine_Bench_Press|Supino reto no Smith
+Smith_Machine_Bent_Over_Row|Remada curvada no Smith
+Smith_Machine_Calf_Raise|Panturrilha em pé no Smith
+Smith_Machine_Close-Grip_Bench_Press|Supino fechado no Smith
+Smith_Machine_Decline_Press|Supino declinado no Smith
+Smith_Machine_Hip_Raise|Elevação de quadril no Smith
+Smith_Machine_Incline_Bench_Press|Supino inclinado no Smith
+Smith_Machine_Leg_Press|Leg press no Smith
+Smith_Machine_One-Arm_Upright_Row|Remada alta unilateral no Smith
+Smith_Machine_Overhead_Shoulder_Press|Desenvolvimento no Smith
+Smith_Machine_Pistol_Squat|Agachamento pistola no Smith
+Smith_Machine_Reverse_Calf_Raises|Elevação de ponta de pé (tibial) no Smith
+Smith_Machine_Squat|Agachamento no Smith
+Smith_Machine_Stiff-Legged_Deadlift|Stiff no Smith
+Smith_Machine_Upright_Row|Remada alta no Smith
+Smith_Single-Leg_Split_Squat|Agachamento unilateral no Smith
+Spider_Curl|Rosca aranha (spider curl)
+Split_Squat_with_Dumbbells|Afundo estático com halteres
+Split_Squats|Afundo estático
+Stairmaster|Escada (stairmaster)
+Standing_Alternating_Dumbbell_Press|Desenvolvimento alternado em pé com halteres
+Standing_Barbell_Calf_Raise|Panturrilha em pé com barra
+Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension|Coice de tríceps unilateral com halter
+Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension|Coice de tríceps com dois halteres
+Standing_Biceps_Cable_Curl|Rosca em pé na polia
+Standing_Biceps_Stretch|Alongamento de bíceps em pé
+Standing_Cable_Chest_Press|Supino em pé na polia
+Standing_Cable_Lift|Levantamento diagonal na polia (de baixo para cima)
+Standing_Cable_Wood_Chop|Lenhador na polia
+Standing_Calf_Raises|Panturrilha em pé na máquina
+Standing_Concentration_Curl|Rosca concentrada em pé
+Standing_Dumbbell_Calf_Raise|Panturrilha em pé com halteres
+Standing_Dumbbell_Press|Desenvolvimento em pé com halteres
+Standing_Dumbbell_Reverse_Curl|Rosca inversa em pé com halteres
+Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head|Elevação frontal acima da cabeça com halter
+Standing_Dumbbell_Triceps_Extension|Tríceps francês em pé com halter
+Standing_Dumbbell_Upright_Row|Remada alta em pé com halteres
+Standing_Elevated_Quad_Stretch|Alongamento de quadríceps com pé elevado
+Standing_Front_Barbell_Raise_Over_Head|Elevação frontal acima da cabeça com barra
+Standing_Gastrocnemius_Calf_Stretch|Alongamento de gastrocnêmio em pé
+Standing_Hamstring_and_Calf_Stretch|Alongamento de posterior e panturrilha em pé
+Standing_Hip_Flexors|Alongamento de flexores do quadril em pé
+Standing_Inner-Biceps_Curl|Rosca em pé com pegada aberta
+Standing_Lateral_Stretch|Alongamento lateral em pé
+Standing_Leg_Curl|Flexora em pé
+Standing_Low-Pulley_Deltoid_Raise|Elevação de deltoide na polia baixa
+Standing_Low-Pulley_One-Arm_Triceps_Extension|Tríceps unilateral na polia baixa
+Standing_Military_Press|Desenvolvimento militar em pé com barra
+Standing_One-Arm_Cable_Curl|Rosca unilateral em pé na polia
+Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench|Rosca unilateral apoiado no banco inclinado
+Standing_One-Arm_Dumbbell_Triceps_Extension|Tríceps francês unilateral em pé
+Standing_Overhead_Barbell_Triceps_Extension|Tríceps francês em pé com barra
+Standing_Palm-In_One-Arm_Dumbbell_Press|Desenvolvimento unilateral em pé, pegada neutra
+Standing_Palms-In_Dumbbell_Press|Desenvolvimento em pé com halteres, pegada neutra
+Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl|Rosca de punho em pé com barra por trás
+Standing_Pelvic_Tilt|Retroversão pélvica em pé
+Standing_Rope_Crunch|Abdominal em pé na polia com corda
+Standing_Soleus_And_Achilles_Stretch|Alongamento de sóleo e tendão de Aquiles
+Standing_Toe_Touches|Toque nos pés em pé (alongamento)
+Standing_Towel_Triceps_Extension|Tríceps com toalha em pé
+Step-up_with_Knee_Raise|Subida no banco com elevação de joelho
+Step_Mill|Escada rolante (step mill)
+Stiff-Legged_Barbell_Deadlift|Stiff com barra
+Stiff-Legged_Dumbbell_Deadlift|Stiff com halteres
+Stiff_Leg_Barbell_Good_Morning|Bom dia com pernas estendidas
+Straight-Arm_Dumbbell_Pullover|Pullover com halter
+Straight-Arm_Pulldown|Pulldown com braços estendidos
+Straight_Bar_Bench_Mid_Rows|Remada deitado no banco com barra reta
+Straight_Raises_on_Incline_Bench|Elevação frontal no banco inclinado (braços retos)
+Sumo_Deadlift|Levantamento terra sumô
+Superman|Super-homem (lombar no chão)
+T-Bar_Row_with_Handle|Remada cavalinho com triângulo
+Thigh_Abductor|Cadeira abdutora
+Thigh_Adductor|Cadeira adutora
+Toe_Touchers|Abdominal toque nos pés
+Torso_Rotation|Rotação de tronco
+Trap_Bar_Deadlift|Levantamento terra com barra hexagonal
+Tricep_Dumbbell_Kickback|Coice de tríceps com halter
+Tricep_Side_Stretch|Alongamento lateral de tríceps
+Triceps_Overhead_Extension_with_Rope|Tríceps francês com corda
+Triceps_Pushdown|Tríceps na polia (barra reta)
+Triceps_Pushdown_-_Rope_Attachment|Tríceps na polia com corda
+Triceps_Pushdown_-_V-Bar_Attachment|Tríceps na polia com barra V
+Triceps_Stretch|Alongamento de tríceps
+Tuck_Crunch|Abdominal grupado
+Two-Arm_Dumbbell_Preacher_Curl|Rosca Scott com dois halteres
+Underhand_Cable_Pulldowns|Puxada supinada na polia
+Upper_Back-Leg_Grab|Alongamento de costas segurando as pernas
+Upper_Back_Stretch|Alongamento da parte alta das costas
+Upright_Barbell_Row|Remada alta com barra
+Upright_Cable_Row|Remada alta na polia
+V-Bar_Pulldown|Puxada com triângulo
+V-Bar_Pullup|Barra fixa com triângulo
+Walking_Treadmill|Caminhada na esteira
+Weighted_Ball_Hyperextension|Hiperextensão lombar com bola
+Weighted_Ball_Side_Bend|Flexão lateral com bola
+Weighted_Bench_Dip|Tríceps no banco com peso
+Weighted_Jump_Squat|Agachamento com salto e peso
+Weighted_Pull_Ups|Barra fixa com peso
+Weighted_Sissy_Squat|Agachamento sissy com peso
+Weighted_Squat|Agachamento com peso (cinto)
+Wide-Grip_Barbell_Bench_Press|Supino reto com barra, pegada aberta
+Wide-Grip_Decline_Barbell_Bench_Press|Supino declinado com barra, pegada aberta
+Wide-Grip_Decline_Barbell_Pullover|Pullover declinado com barra, pegada aberta
+Wide-Grip_Lat_Pulldown|Puxada alta aberta
+Wide-Grip_Rear_Pull-Up|Barra fixa aberta
+Wide-Grip_Standing_Barbell_Curl|Rosca direta em pé, pegada aberta
+Wide_Stance_Barbell_Squat|Agachamento com barra, base aberta
+Windmills|Moinho de vento (alongamento)
+Worlds_Greatest_Stretch|Melhor alongamento do mundo
+Zottman_Curl|Rosca Zottman
+Zottman_Preacher_Curl|Rosca Zottman no banco Scott
