@@ -1,7 +1,7 @@
 {
  "name": "Treino Trinca",
  "short_name": "Trinca",
- "description": "Plano de treino de 12 semanas para trincar",
+ "description": "Monte seus treinos, siga o plano mês a mês e veja mais de 500 exercícios",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

@@ -1,0 +1,392 @@
+{
+ "Machine_Bench_Press": [
+  "Ajuste o banco para as pegadas ficarem na linha do meio do peito.",
+  "Costas e cabeça apoiadas, escápulas juntas e para baixo, pés firmes no chão.",
+  "Empurre até quase estender os cotovelos, sem travar.",
+  "Volte devagar (2–3 s) até sentir o peito alongar, sem bater o peso."
+ ],
+ "Cable_Crossover": [
+  "Polias no alto, uma pegada em cada mão. Dê um passo à frente, com um pé na frente do outro.",
+  "Tronco levemente inclinado à frente, cotovelos um pouco dobrados e fixos.",
+  "Traga as mãos em arco para baixo e para frente até se encontrarem na altura do umbigo. Aperte o peito 1 s.",
+  "Volte devagar abrindo os braços até sentir o peito alongar, sem deixar os ombros irem para frente."
+ ],
+ "Machine_Shoulder_Military_Press": [
+  "Ajuste o banco para as pegadas ficarem na altura dos ombros.",
+  "Costas apoiadas e abdômen firme, sem arquear a lombar.",
+  "Empurre para cima até quase estender os cotovelos.",
+  "Desça devagar até as mãos voltarem à altura do queixo."
+ ],
+ "Side_Lateral_Raise": [
+  "Em pé, halteres ao lado do corpo, cotovelos levemente dobrados.",
+  "Suba os braços pelas laterais até a altura dos ombros, cotovelos guiando o movimento.",
+  "Não balance o tronco nem encolha os ombros.",
+  "Desça devagar (2 s), sem encostar os halteres no corpo entre as reps."
+ ],
+ "Triceps_Pushdown_-_Rope_Attachment": [
+  "Polia alta com corda, cotovelos colados ao lado do corpo.",
+  "Empurre a corda para baixo até estender os braços e abra as pontas no final.",
+  "Só o antebraço se move. Ombros e cotovelos ficam parados.",
+  "Volte devagar até o antebraço passar um pouco da linha de 90°."
+ ],
+ "Cable_Rope_Overhead_Triceps_Extension": [
+  "Polia baixa com corda. De costas para a polia, leve a corda para trás da cabeça.",
+  "Tronco levemente à frente, cotovelos apontando para cima e perto da cabeça.",
+  "Estenda os braços para frente e para cima até quase travar.",
+  "Volte devagar até sentir o tríceps alongar atrás da cabeça."
+ ],
+ "Leg_Press": [
+  "Costas e quadril bem apoiados no encosto. Pés na largura do quadril, no meio da plataforma.",
+  "Destrave e desça controlando até os joelhos chegarem perto de 90°, sem tirar o quadril do banco.",
+  "Empurre com o pé inteiro, joelhos alinhados com a ponta dos pés.",
+  "Não trave os joelhos no alto."
+ ],
+ "Smith_Machine_Squat": [
+  "Barra apoiada no trapézio, pés um pouco à frente da linha da barra, na largura dos ombros.",
+  "Destrave, encha o peito de ar e firme o abdômen.",
+  "Desça sentando para trás até as coxas ficarem paralelas ao chão, joelhos na direção dos pés.",
+  "Suba empurrando o chão, sem tirar os calcanhares e sem travar os joelhos no alto."
+ ],
+ "Lying_Leg_Curls": [
+  "Deite de bruços com os joelhos logo depois da borda do banco e o rolo acima dos calcanhares.",
+  "Segure as pegadas e mantenha o quadril colado no banco.",
+  "Flexione os joelhos trazendo o rolo em direção ao glúteo.",
+  "Volte devagar (2–3 s) até quase estender as pernas."
+ ],
+ "Leg_Extensions": [
+  "Ajuste o encosto para o joelho ficar alinhado com o eixo da máquina e o rolo acima do tornozelo.",
+  "Segure as pegadas e mantenha o quadril no banco.",
+  "Estenda as pernas até ficarem retas e aperte a coxa 1 s no topo.",
+  "Desça devagar (2–3 s), sem deixar o peso bater."
+ ],
+ "Calf_Press_On_The_Leg_Press_Machine": [
+  "Sente no leg press e apoie só a ponta dos pés na borda de baixo da plataforma.",
+  "Pernas estendidas, joelhos sem travar. Não destrave a trava de segurança se a máquina tiver.",
+  "Empurre com a ponta dos pés até a máxima extensão do tornozelo e segure 1 s.",
+  "Volte devagar até alongar bem a panturrilha."
+ ],
+ "Cable_Crunch": [
+  "Polia alta com corda. Ajoelhe de frente para a polia e segure a corda ao lado da cabeça.",
+  "Quadril parado. O movimento é só do tronco.",
+  "Enrole o tronco trazendo os cotovelos em direção às coxas, contraindo o abdômen.",
+  "Volte devagar sem deixar o peso puxar você para cima."
+ ],
+ "Incline_Dumbbell_Press": [
+  "Banco inclinado a 30–45°. Sente com os halteres nas coxas e deite levando-os à altura do peito.",
+  "Escápulas juntas e para baixo, pés firmes no chão, cotovelos a uns 45° do tronco.",
+  "Empurre os halteres para cima até quase estender os braços, aproximando-os no alto.",
+  "Desça devagar (2–3 s) até sentir o peito alongar, sem perder o controle."
+ ],
+ "Wide-Grip_Lat_Pulldown": [
+  "Ajuste o apoio das coxas e segure a barra com pegada aberta, um pouco além da largura dos ombros.",
+  "Peito aberto e tronco levemente inclinado para trás.",
+  "Puxe a barra até a parte de cima do peito, levando os cotovelos para baixo e para trás.",
+  "Volte devagar até estender os braços, sem soltar os ombros para cima de uma vez."
+ ],
+ "Leverage_Iso_Row": [
+  "Ajuste o banco para o peito ficar apoiado e as pegadas na altura do peito.",
+  "Mantenha o peito colado no apoio durante todo o movimento.",
+  "Puxe as pegadas levando os cotovelos para trás e junte as escápulas no final.",
+  "Volte devagar até estender os braços e alongar as costas."
+ ],
+ "Seated_Cable_Rows": [
+  "Sente com os pés apoiados e joelhos levemente dobrados, segurando o triângulo.",
+  "Coluna reta e peito aberto. O tronco quase não se move.",
+  "Puxe o triângulo até a barriga, cotovelos perto do corpo, juntando as escápulas.",
+  "Volte devagar até estender os braços, sem curvar as costas."
+ ],
+ "Straight-Arm_Pulldown": [
+  "Polia alta com barra ou corda. Fique em pé, um passo atrás, tronco levemente inclinado.",
+  "Braços quase retos, cotovelos levemente dobrados e fixos.",
+  "Puxe a barra em arco até as coxas usando as costas, sem dobrar os cotovelos.",
+  "Volte devagar até os braços ficarem na altura da cabeça."
+ ],
+ "EZ-Bar_Curl": [
+  "Em pé, segure a barra W na parte angulada, braços estendidos à frente das coxas.",
+  "Cotovelos colados ao lado do corpo e tronco parado, sem balançar.",
+  "Suba a barra até perto dos ombros contraindo o bíceps.",
+  "Desça devagar (2 s) até estender os braços."
+ ],
+ "Hammer_Curls": [
+  "Em pé, um halter em cada mão, palmas viradas para o corpo.",
+  "Cotovelos colados ao lado do corpo.",
+  "Suba os halteres mantendo as palmas viradas uma para a outra, até perto dos ombros.",
+  "Desça devagar até estender os braços."
+ ],
+ "Seated_Leg_Curl": [
+  "Ajuste o encosto para o joelho ficar alinhado com o eixo da máquina e o rolo logo acima do calcanhar.",
+  "Abaixe a trava das coxas até ficar firme e segure as pegadas.",
+  "Flexione os joelhos levando o rolo para baixo e para trás o máximo que conseguir.",
+  "Volte devagar (2–3 s) até quase estender as pernas, sem deixar o peso bater."
+ ],
+ "Plank": [
+  "Apoie os antebraços no chão, cotovelos embaixo dos ombros, pernas estendidas e pés juntos.",
+  "Contraia abdômen e glúteos para o corpo formar uma linha reta da cabeça aos calcanhares.",
+  "Não deixe o quadril cair nem subir demais. Respire normalmente.",
+  "Segure o tempo indicado. Se a lombar doer, pare e apoie os joelhos."
+ ],
+ "Butterfly": [
+  "Ajuste o banco para as pegadas ficarem na altura do peito.",
+  "Costas apoiadas, cotovelos levemente dobrados e ombros para baixo.",
+  "Feche os braços à frente do peito até as pegadas quase se encostarem. Aperte o peito 1 s.",
+  "Volte devagar até sentir o peito alongar, sem passar da linha dos ombros."
+ ],
+ "Butt_Lift_Bridge": [
+  "Deite de costas, joelhos dobrados e pés apoiados no chão na largura do quadril.",
+  "Braços ao lado do corpo, abdômen firme.",
+  "Empurre o chão com os calcanhares e suba o quadril até alinhar joelhos, quadril e ombros. Aperte o glúteo 1 s.",
+  "Desça devagar sem encostar totalmente o quadril no chão entre as repetições."
+ ],
+ "Standing_Calf_Raises": [
+  "Apoie os ombros sob as almofadas e a ponta dos pés na borda da plataforma.",
+  "Joelhos estendidos, sem travar, e tronco reto.",
+  "Suba na ponta dos pés o mais alto possível e segure 1 s.",
+  "Desça devagar até alongar bem a panturrilha, com o calcanhar abaixo da plataforma."
+ ],
+ "Crunches": [
+  "Deite de costas com os joelhos dobrados e os pés no chão.",
+  "Mãos cruzadas no peito ou ao lado da cabeça, sem puxar o pescoço.",
+  "Tire as escápulas do chão enrolando o tronco e contraindo o abdômen.",
+  "Volte devagar. A lombar fica sempre apoiada."
+ ],
+ "Dumbbell_Bench_Press": [
+  "Sente no banco reto com os halteres nas coxas e deite levando-os à altura do peito.",
+  "Escápulas juntas e para baixo, pés firmes no chão, cotovelos a uns 45° do tronco.",
+  "Empurre os halteres para cima até quase estender os braços.",
+  "Desça devagar (2–3 s) até os halteres ficarem na linha do peito."
+ ],
+ "Dumbbell_Shoulder_Press": [
+  "Sente no banco com encosto reto e leve os halteres à altura dos ombros, palmas para frente.",
+  "Costas apoiadas, abdômen firme e pés no chão.",
+  "Empurre os halteres para cima até quase estender os braços, sem bater um no outro.",
+  "Desça devagar até os halteres voltarem à altura das orelhas."
+ ],
+ "Dumbbell_Bicep_Curl": [
+  "Em pé, um halter em cada mão, palmas para frente e braços estendidos.",
+  "Cotovelos colados ao lado do corpo e tronco parado.",
+  "Suba os halteres contraindo o bíceps até perto dos ombros.",
+  "Desça devagar (2 s) até estender os braços."
+ ],
+ "Close-Grip_Front_Lat_Pulldown": [
+  "Segure a barra com pegada fechada, mãos na largura dos ombros ou um pouco menos.",
+  "Coxas presas no apoio, peito aberto e tronco levemente inclinado para trás.",
+  "Puxe a barra até a parte de cima do peito, levando os cotovelos para baixo.",
+  "Volte devagar até estender os braços."
+ ],
+ "Stiff-Legged_Dumbbell_Deadlift": [
+  "Em pé, halteres à frente das coxas, pés na largura do quadril e joelhos levemente dobrados.",
+  "Leve o quadril para trás descendo os halteres rente às pernas, coluna sempre reta.",
+  "Desça até sentir o posterior da coxa alongar (geralmente até o meio da canela).",
+  "Suba empurrando o quadril para frente e contraindo glúteos."
+ ],
+ "One-Arm_Dumbbell_Row": [
+  "Apoie um joelho e a mão do mesmo lado no banco. O outro pé fica no chão.",
+  "Coluna reta e paralela ao chão, halter pendurado com o braço estendido.",
+  "Puxe o halter em direção ao quadril, levando o cotovelo para trás e perto do corpo.",
+  "Desça devagar até estender o braço e alongar as costas."
+ ],
+ "Face_Pull": [
+  "Polia na altura do rosto com corda. Segure as pontas com as palmas viradas uma para a outra.",
+  "Dê um passo para trás, peito aberto e abdômen firme.",
+  "Puxe a corda em direção ao rosto abrindo as mãos e levando os cotovelos para fora e para trás.",
+  "Volte devagar até estender os braços."
+ ],
+ "Barbell_Hip_Thrust": [
+  "Apoie a parte de cima das costas no banco e a barra (com proteção) sobre o quadril.",
+  "Pés no chão na largura do quadril, joelhos dobrados.",
+  "Suba o quadril até o tronco ficar paralelo ao chão. Aperte o glúteo 1 s no topo.",
+  "Desça devagar, sem arquear a lombar."
+ ],
+ "Dumbbell_Lunges": [
+  "Em pé, um halter em cada mão ao lado do corpo.",
+  "Dê um passo largo à frente e desça até os dois joelhos ficarem perto de 90°.",
+  "O joelho da frente fica alinhado com o pé e o tronco fica reto.",
+  "Empurre o chão com o pé da frente para voltar. Alterne as pernas."
+ ],
+ "Seated_Calf_Raise": [
+  "Sente na máquina com a ponta dos pés na plataforma e as almofadas sobre as coxas.",
+  "Solte a trava de segurança.",
+  "Suba os calcanhares o máximo possível e segure 1 s.",
+  "Desça devagar até alongar bem a panturrilha."
+ ],
+ "Flat_Bench_Lying_Leg_Raise": [
+  "Deite no banco reto e segure a borda atrás da cabeça.",
+  "Pernas estendidas ou levemente dobradas, lombar apoiada.",
+  "Suba as pernas até ficarem quase verticais, contraindo o abdômen.",
+  "Desça devagar sem deixar a lombar sair do banco."
+ ],
+ "Barbell_Bench_Press_-_Medium_Grip": [
+  "Deite no banco com os olhos embaixo da barra. Pegada um pouco mais aberta que os ombros.",
+  "Escápulas juntas e para baixo, pés firmes no chão.",
+  "Tire a barra do suporte e desça controlando até tocar levemente o meio do peito.",
+  "Empurre a barra para cima até quase estender os braços. Use alguém para ajudar nas cargas altas."
+ ],
+ "Bent_Over_Barbell_Row": [
+  "Em pé, segure a barra com pegada pronada na largura dos ombros.",
+  "Incline o tronco à frente com a coluna reta e joelhos levemente dobrados.",
+  "Puxe a barra em direção ao umbigo, levando os cotovelos para trás.",
+  "Desça devagar até estender os braços, sem arredondar as costas."
+ ],
+ "Reverse_Machine_Flyes": [
+  "Sente de frente para o encosto do voador, peito apoiado.",
+  "Segure as pegadas com os braços à frente, cotovelos levemente dobrados.",
+  "Abra os braços para trás até a linha do corpo, apertando a parte de trás dos ombros.",
+  "Volte devagar sem deixar o peso bater."
+ ],
+ "Barbell_Full_Squat": [
+  "Barra apoiada no trapézio, pés na largura dos ombros e pontas levemente para fora.",
+  "Encha o peito de ar, abdômen firme e olhar à frente.",
+  "Desça sentando para trás e para baixo, joelhos na direção dos pés, até onde mantiver a coluna reta.",
+  "Suba empurrando o chão com o pé inteiro. Comece leve e peça ajuda ao professor."
+ ],
+ "Romanian_Deadlift": [
+  "Em pé, barra à frente das coxas, pegada na largura dos ombros e joelhos levemente dobrados.",
+  "Leve o quadril para trás descendo a barra rente às pernas, coluna reta.",
+  "Desça até sentir o posterior alongar, sem arredondar as costas.",
+  "Suba empurrando o quadril para frente e contraindo glúteos."
+ ],
+ "Barbell_Incline_Bench_Press_-_Medium_Grip": [
+  "Banco inclinado a 30–45°. Pegada um pouco mais aberta que os ombros.",
+  "Escápulas juntas e para baixo, pés firmes no chão.",
+  "Desça a barra controlando até a parte de cima do peito.",
+  "Empurre até quase estender os braços."
+ ],
+ "Dumbbell_Flyes": [
+  "Deite no banco reto com os halteres acima do peito, palmas uma para a outra.",
+  "Cotovelos levemente dobrados e fixos durante todo o movimento.",
+  "Abra os braços em arco até sentir o peito alongar, sem passar da linha do corpo.",
+  "Feche os braços no mesmo arco até os halteres ficarem acima do peito."
+ ],
+ "One-Arm_Side_Laterals": [
+  "Em pé, de lado para a polia baixa (ou com um halter), segure a pegada com a mão de fora.",
+  "Cotovelo levemente dobrado e tronco parado.",
+  "Suba o braço pela lateral até a altura do ombro.",
+  "Desça devagar. Termine as repetições e troque de lado."
+ ],
+ "Dip_Machine": [
+  "Ajuste o banco para as pegadas ficarem ao lado do corpo, um pouco abaixo do peito.",
+  "Costas apoiadas, cotovelos apontando para trás.",
+  "Empurre as pegadas para baixo até estender os braços.",
+  "Volte devagar até os cotovelos chegarem perto de 90°."
+ ],
+ "EZ-Bar_Skullcrusher": [
+  "Deite no banco reto com a barra W acima do peito, braços estendidos.",
+  "Cotovelos apontando para cima e fixos.",
+  "Dobre os cotovelos descendo a barra em direção à testa.",
+  "Estenda os braços de volta sem abrir os cotovelos."
+ ],
+ "Pullups": [
+  "Segure a barra com pegada pronada, um pouco mais aberta que os ombros.",
+  "Pendure com os braços estendidos e abdômen firme.",
+  "Puxe o corpo até o queixo passar a barra, levando os cotovelos para baixo.",
+  "Desça devagar até estender os braços. Use o graviton se ainda não conseguir."
+ ],
+ "Chin-Up": [
+  "Segure a barra com pegada supinada (palmas para você) na largura dos ombros.",
+  "Pendure com os braços estendidos e abdômen firme.",
+  "Puxe até o queixo passar a barra.",
+  "Desça devagar até estender os braços. Use o graviton se ainda não conseguir."
+ ],
+ "T-Bar_Row_with_Handle": [
+  "Fique sobre a barra com os pés na largura dos ombros e segure o pegador em V.",
+  "Tronco inclinado à frente, coluna reta e joelhos levemente dobrados.",
+  "Puxe a barra em direção ao peito, levando os cotovelos para trás.",
+  "Desça devagar até estender os braços."
+ ],
+ "Alternate_Incline_Dumbbell_Curl": [
+  "Sente no banco inclinado a 45° com um halter em cada mão, braços estendidos.",
+  "Cotovelos parados, apontando para o chão.",
+  "Suba um halter de cada vez girando a palma para cima.",
+  "Desça devagar e alterne os braços."
+ ],
+ "Cable_Hammer_Curls_-_Rope_Attachment": [
+  "Polia baixa com corda. Segure as pontas com as palmas viradas uma para a outra.",
+  "Cotovelos colados ao lado do corpo.",
+  "Suba a corda até perto dos ombros sem mexer os cotovelos.",
+  "Desça devagar até estender os braços."
+ ],
+ "Hack_Squat": [
+  "Apoie costas e ombros na máquina, pés no meio da plataforma na largura do quadril.",
+  "Destrave e desça controlando até as coxas ficarem perto de paralelas à plataforma.",
+  "Joelhos alinhados com a ponta dos pés.",
+  "Suba empurrando com o pé inteiro, sem travar os joelhos."
+ ],
+ "Stiff-Legged_Barbell_Deadlift": [
+  "Em pé, barra à frente das coxas, pernas quase estendidas.",
+  "Incline o tronco à frente levando o quadril para trás, coluna reta.",
+  "Desça a barra rente às pernas até sentir o posterior alongar.",
+  "Suba contraindo posterior e glúteos."
+ ],
+ "Split_Squat_with_Dumbbells": [
+  "Em pé, um halter em cada mão. Dê um passo largo, um pé à frente e o outro atrás.",
+  "Tronco reto e abdômen firme.",
+  "Desça o joelho de trás em direção ao chão até a coxa da frente ficar paralela.",
+  "Suba empurrando com o pé da frente. Termine um lado e troque."
+ ],
+ "Hanging_Leg_Raise": [
+  "Pendure na barra com os braços estendidos.",
+  "Contraia o abdômen para não balançar.",
+  "Suba as pernas (dobradas no começo) até a altura do quadril ou mais.",
+  "Desça devagar, sem balanço."
+ ],
+ "Pushups": [
+  "Mãos no chão um pouco mais abertas que os ombros, corpo reto da cabeça aos pés.",
+  "Abdômen e glúteos firmes.",
+  "Desça o peito até perto do chão, cotovelos a uns 45° do tronco.",
+  "Empurre o chão até estender os braços. Apoie os joelhos se precisar."
+ ],
+ "Bodyweight_Squat": [
+  "Em pé, pés na largura dos ombros, braços à frente.",
+  "Desça sentando para trás, joelhos na direção dos pés e peito aberto.",
+  "Vá até onde mantiver os calcanhares no chão e a coluna reta.",
+  "Suba empurrando o chão."
+ ],
+ "Thigh_Abductor": [
+  "Sente na máquina com as costas apoiadas e as almofadas por fora dos joelhos.",
+  "Segure as pegadas.",
+  "Abra as pernas o máximo que conseguir, apertando a lateral do glúteo.",
+  "Volte devagar sem deixar o peso bater."
+ ],
+ "Thigh_Adductor": [
+  "Sente na máquina com as costas apoiadas e as almofadas por dentro dos joelhos.",
+  "Comece com as pernas abertas numa amplitude confortável.",
+  "Feche as pernas até as almofadas quase se encostarem.",
+  "Volte devagar."
+ ],
+ "Dumbbell_Squat": [
+  "Em pé, um halter em cada mão ao lado do corpo, pés na largura dos ombros.",
+  "Desça sentando para trás, joelhos na direção dos pés e coluna reta.",
+  "Vá até as coxas ficarem perto de paralelas ao chão.",
+  "Suba empurrando o chão com o pé inteiro."
+ ],
+ "Barbell_Curl": [
+  "Em pé, barra com pegada supinada na largura dos ombros.",
+  "Cotovelos colados ao corpo e tronco parado.",
+  "Suba a barra até perto dos ombros.",
+  "Desça devagar até estender os braços."
+ ],
+ "Elliptical_Trainer": [
+  "Suba nos pedais segurando as alças.",
+  "Ritmo em que você consegue conversar.",
+  "Mantenha a postura reta, sem se apoiar nas alças.",
+  "Comece com 10 a 20 minutos."
+ ],
+ "Walking_Treadmill": [
+  "Comece devagar e aumente até um passo firme.",
+  "Postura reta, sem se segurar no corrimão.",
+  "Use inclinação de 2–8% para deixar mais intenso sem correr.",
+  "Comece com 10 a 20 minutos."
+ ],
+ "Bicycling_Stationary": [
+  "Ajuste o banco para o joelho ficar quase estendido com o pedal embaixo.",
+  "Ritmo em que você consegue conversar.",
+  "Aumente a carga aos poucos.",
+  "Comece com 10 a 20 minutos."
+ ],
+ "Triceps_Pushdown": [
+  "Polia alta com barra reta, cotovelos colados ao lado do corpo.",
+  "Empurre a barra para baixo até estender os braços.",
+  "Só o antebraço se move.",
+  "Volte devagar até o antebraço passar um pouco da linha de 90°."
+ ]
+}
