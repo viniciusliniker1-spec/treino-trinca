@@ -159,7 +159,7 @@ function go(view, arg = null, push = true) {
   if (push && location.hash !== h) { try { history.pushState(null, '', h); } catch (e) { location.hash = h; } }
   render(); window.scrollTo({ top: 0 });
 }
-function readHash() { const [v, a] = location.hash.slice(1).split('/'); if (['hoje', 'treinos', 'treino', 'biblioteca', 'plano', 'perfil', 'shape', 'guia'].includes(v)) { st.view = v; st.arg = a || null; } }
+function readHash() { const [v, a] = location.hash.slice(1).split('/'); if (['hoje', 'treinos', 'treino', 'biblioteca', 'plano', 'perfil', 'shape', 'guia', 'dieta'].includes(v)) { st.view = v; st.arg = a || null; } }
 window.addEventListener('popstate', () => { readHash(); closeSheet(); render(); });
 
 /* ---------- Utilidades de interface ---------- */
@@ -182,7 +182,7 @@ function render() {
   $('dock').hidden = false; document.body.classList.remove('nodock');
   const tab = { treino: 'treinos', shape: 'perfil', guia: 'perfil' }[st.view] || st.view;
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-current', b.dataset.go === tab ? 'page' : 'false'));
-  const fn = { hoje: renderHoje, treinos: renderTreinos, treino: renderEditor, biblioteca: renderLib, plano: renderPlano, perfil: renderPerfil, shape: renderShape, guia: renderGuia }[st.view] || renderHoje;
+  const fn = { hoje: renderHoje, treinos: renderTreinos, treino: renderEditor, biblioteca: renderLib, plano: renderPlano, perfil: renderPerfil, shape: renderShape, guia: renderGuia, dieta: renderDieta }[st.view] || renderHoje;
   app.innerHTML = fn();
   if (st.view === 'biblioteca') setupLibObserver();
   if (st.view === 'shape') fillShape();
@@ -264,6 +264,7 @@ function renderHoje() {
     h += `<section class="sec"><div class="card"><span class="eyebrow">Comece aqui</span><h2>Monte seu treino</h2><p class="sub">Use o plano para iniciantes, que já vem pronto e evolui mês a mês, ou monte do zero com a biblioteca de exercícios.</p>
     <div class="stack"><button type="button" class="btn pri" data-act="apply" data-m="${m}">${I.spark}Usar o plano do mês ${m}</button><button type="button" class="btn" data-act="new-w">${I.plus}Montar do zero</button></div></div></section>`;
   }
+  h += dietHojeCard();
   h += `<section class="sec"><h3 style="margin-top:6px">Esta semana</h3><div class="week">${week}</div></section>
   <section class="sec"><div class="stats"><div class="stat"><small>Semana</small><b class="num">${thisWeek}<span style="font-size:16px;color:var(--faint)">/${P.days}</span></b><span>treinos</span></div><div class="stat"><small>30 dias</small><b class="num">${month30}</b><span>treinos</span></div><div class="stat"><small>Plano</small><b class="num">Mês ${m}</b><span>${esc(plan.titulo)}</span></div></div></section>`;
   if (D.log.length) h += `<section class="sec"><h3>Últimos treinos</h3><div class="card" style="padding:4px 16px">${D.log.slice(-5).reverse().map(l => `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="grow" style="font-weight:500">${esc(l.name)}</span><span class="sub">${l.dur ? l.dur + ' min · ' : ''}${fmtDate(l.d)}</span></div>`).join('')}</div></section>`;
@@ -443,7 +444,7 @@ function renderPerfil() {
   <section class="sec"><div class="stack"><div class="field"><label for="pf-name">Nome</label><input class="inp" id="pf-name" maxlength="24" value="${esc(P.name)}"></div>
   <div class="field"><span class="lbl-s">Dias por semana</span><div class="seg">${[2, 3, 4, 5, 6].map(n => `<button type="button" data-act="pf-days" data-v="${n}" aria-pressed="${P.days === n}">${n}</button>`).join('')}</div></div>
   <div class="field"><span class="lbl-s">Cor</span><div class="colors">${COLORS.map(c => `<button type="button" data-act="pf-color" data-c="${c}" style="--c:${c}" aria-label="Cor" aria-pressed="${P.color === c}"></button>`).join('')}</div></div></div></section>
-  <h3>Acompanhamento</h3><div class="menu"><button type="button" data-go="shape">${I.cam}Shape: fotos de evolução${I.chev}</button><button type="button" data-go="guia">${I.drop}Proteína e recuperação${I.chev}</button></div>
+  <h3>Acompanhamento</h3><div class="menu"><button type="button" data-dgo="progresso">${I.cal}Peso e resumo da dieta${I.chev}</button><button type="button" data-go="shape">${I.cam}Shape: fotos de evolução${I.chev}</button><button type="button" data-go="guia">${I.drop}Proteína e recuperação${I.chev}</button></div>
   <h3>Conta neste aparelho</h3><div class="menu"><button type="button" data-act="pin-set">${I.lock}${P.pin ? 'Trocar ou remover PIN' : 'Criar PIN de acesso'}${I.chev}</button><button type="button" data-act="switch">${I.swap}Trocar de perfil${I.chev}</button><button type="button" data-act="export">${I.dl}Exportar backup${I.chev}</button><label class="mi" for="imp">${I.ul}Importar backup${I.chev}</label><button type="button" class="danger" data-act="del-prof">${I.trash}Excluir este perfil</button></div>
   <input type="file" id="imp" accept="application/json,.json" hidden>
   <p class="tiny" style="margin-top:12px">Os perfis ficam guardados só neste aparelho e navegador. O PIN evita que outra pessoa abra seu perfil por engano, mas não é uma senha forte. Para usar em outro celular, exporte o backup e importe lá.</p></main>`;
@@ -455,7 +456,7 @@ function openPinSheet() {
   showSheet(); setTimeout(() => $('pin-new')?.focus(), 200);
 }
 function exportBackup() {
-  const out = { app: 'treino-trinca', v: 2, exported: new Date().toISOString(), root: { profiles: root.profiles }, data: Object.fromEntries(root.profiles.map(p => [p.id, LS.get(dataKey(p.id), blank())])) };
+  const out = { app: 'treino-trinca', v: 2, exported: new Date().toISOString(), root: { profiles: root.profiles }, data: Object.fromEntries(root.profiles.map(p => [p.id, LS.get(dataKey(p.id), blank())])), dieta: Object.fromEntries(root.profiles.map(p => [p.id, LS.get(NKEY(p.id), null)]).filter(x => x[1])) };
   const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }); const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = `treino-trinca-backup-${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   toast('Backup salvo. As fotos do Shape não entram no arquivo.');
@@ -463,8 +464,8 @@ function exportBackup() {
 async function importBackup(file) {
   try {
     const j = JSON.parse(await file.text()); if (j.app !== 'treino-trinca' || !j.root) throw 0;
-    let n = 0; j.root.profiles.forEach(p => { const i = root.profiles.findIndex(x => x.id === p.id); if (i >= 0) root.profiles[i] = p; else root.profiles.push(p); if (j.data[p.id]) LS.set(dataKey(p.id), j.data[p.id]); n++; });
-    saveRoot(); if (P) useProfile(P.id); toast(`${n} perfil(s) importado(s).`); render();
+    let n = 0; j.root.profiles.forEach(p => { const i = root.profiles.findIndex(x => x.id === p.id); if (i >= 0) root.profiles[i] = p; else root.profiles.push(p); if (j.data[p.id]) LS.set(dataKey(p.id), j.data[p.id]); if (j.dieta && j.dieta[p.id]) LS.set(NKEY(p.id), j.dieta[p.id]); n++; });
+    saveRoot(); dietReset(); if (P) useProfile(P.id); toast(`${n} perfil(s) importado(s).`); render();
   } catch (e) { toast('Arquivo de backup inválido.'); }
 }
 
@@ -591,7 +592,7 @@ document.addEventListener('click', async ev => {
     case 'pin-remove': P.pin = null; saveRoot(); closeSheet(); toast('PIN removido.'); render(); break;
     case 'switch': P = null; D = null; stopTimer(); try { sessionStorage.removeItem('tt2:unlocked'); } catch (e) { } st.who = null; try { history.replaceState(null, '', '#'); } catch (e) { } render(); window.scrollTo({ top: 0 }); break;
     case 'export': exportBackup(); break;
-    case 'del-prof': { if (!confirmSoft(b, `Toque de novo para excluir ${P.name} e todos os treinos`)) return; const id = P.id; root.profiles = root.profiles.filter(p => p.id !== id); if (root.legacy === id) delete root.legacy; saveRoot(); LS.del(dataKey(id)); try { (await IDB.all()).filter(x => x.pid === id).forEach(x => IDB.del(x.id)); } catch (e) { } P = null; D = null; st.who = null; render(); break; }
+    case 'del-prof': { if (!confirmSoft(b, `Toque de novo para excluir ${P.name} e todos os treinos`)) return; const id = P.id; root.profiles = root.profiles.filter(p => p.id !== id); if (root.legacy === id) delete root.legacy; saveRoot(); LS.del(dataKey(id)); LS.del(NKEY(id)); dietReset(); try { (await IDB.all()).filter(x => x.pid === id).forEach(x => IDB.del(x.id)); } catch (e) { } P = null; D = null; st.who = null; render(); break; }
     case 'shp-save': { const dr = shp.draft; const rec = { id: Date.now(), pid: P.id, date: $('shp-date').value || today(), kg: $('shp-kg').value, cint: $('shp-cint').value, photos: {} }; POSES.forEach(([k]) => { if (dr[k]) rec.photos[k] = dr[k]; }); try { await IDB.put(rec); shp = { draft: {}, a: null, b: rec.id }; toast('Registro salvo.'); } catch (e) { toast('Não foi possível salvar as fotos.'); } fillShape(); break; }
     case 'shp-del': if (!confirmSoft(b, '?')) return; await IDB.del(+ds.id); fillShape(); break;
   }
