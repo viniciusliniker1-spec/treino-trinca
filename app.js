@@ -634,5 +634,10 @@ render = function () { _render(); if (st.view === 'guia' && P) calcProt(); };
   if (last && (unlocked === last.id || (root.profiles.length === 1 && !last.pin))) useProfile(last.id);
   if (P && st.view === 'treino' && !wById(st.arg)) st.view = 'treinos';
   render();
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => { });
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    // Versão nova do app: recarrega uma vez para não misturar a página nova com scripts antigos do cache.
+    const hadCtrl = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadCtrl || reloaded) return; if (D && D.sess) { toast('App atualizado. Feche e abra de novo depois do treino.'); return; } reloaded = true; location.reload(); });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => { });
+  }
 })();
