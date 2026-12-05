@@ -1,7 +1,7 @@
 {
  "name": "Treino Trinca",
  "short_name": "Trinca",
- "description": "Monte seus treinos, siga o plano mês a mês e veja mais de 500 exercícios",
+ "description": "Monte seus treinos e sua dieta, siga o plano mês a mês e acompanhe calorias, macros, água e peso",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
