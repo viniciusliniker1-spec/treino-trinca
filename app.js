@@ -121,6 +121,18 @@ const saveD = () => P && LS.set(dataKey(P.id), D);
 const COLORS = ['#2346D6', '#E0487A', '#1C8A55', '#E07B1F', '#7A4FE0', '#0E9AA7', '#C3312B', '#3B4656'];
 const pinHash = (id, pin) => { let h = 2166136261; for (const c of id + ':' + pin) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 
+/* Foto de perfil: data URL JPEG pequena guardada no próprio perfil (entra no backup). */
+const okPhoto = u => typeof u === 'string' && u.length < 400000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
+const avStyle = p => `--c:${p.color}${okPhoto(p.photo) ? `;background-image:url(${p.photo})` : ''}`;
+const avTxt = p => okPhoto(p.photo) ? '' : esc((p.name.trim()[0]) || '?');
+const avCls = p => okPhoto(p.photo) ? ' ph' : '';
+async function avatarFrom(file) {
+  let bmp; try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { bmp = await createImageBitmap(file); }
+  const s = Math.min(bmp.width, bmp.height), N = 256, c = document.createElement('canvas'); c.width = c.height = N;
+  c.getContext('2d').drawImage(bmp, (bmp.width - s) / 2, (bmp.height - s) / 2, s, s, 0, 0, N, N);
+  return c.toDataURL('image/jpeg', 0.8);
+}
+
 /* Migra os dados do app antigo (treino ABC de um usuário só) para um perfil. */
 const LEGACY_ABC = [
   { name: 'Treino A · Peito, ombros e tríceps', ex: [['Incline_Dumbbell_Press', 3, '8–10', 90, 'Supino inclinado com halteres'], ['Machine_Bench_Press', 3, '8–12', 90, 'Supino reto na máquina'], ['Cable_Crossover', 3, '12–15', 60, 'Cross over na polia alta'], ['Machine_Shoulder_Military_Press', 3, '8–12', 90, 'Desenvolvimento de ombros na máquina'], ['Side_Lateral_Raise', 3, '12–15', 0, 'Elevação lateral com halteres'], ['Triceps_Pushdown_-_Rope_Attachment', 3, '10–12', 60, 'Tríceps na polia com corda'], ['Cable_Rope_Overhead_Triceps_Extension', 2, '12', 45, 'Tríceps francês na polia']] },
@@ -166,7 +178,7 @@ window.addEventListener('popstate', () => { readHash(); closeSheet(); render(); 
 let toastT = null;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
 function topbar(title, sub = '', back = null) {
-  return `<header class="top" id="top"><div class="wrap top-in">${back ? `<button type="button" class="back" data-act="back" data-to="${back}" aria-label="Voltar">${I.back}</button>` : ''}<h1>${sub ? `<small>${esc(sub)}</small>` : ''}${esc(title)}</h1>${P ? `<button type="button" class="av" style="--c:${P.color}" data-go="perfil" aria-label="Perfil de ${esc(P.name)}">${esc(P.name.trim()[0] || '?')}</button>` : ''}</div></header>`;
+  return `<header class="top" id="top"><div class="wrap top-in">${back ? `<button type="button" class="back" data-act="back" data-to="${back}" aria-label="Voltar">${I.back}</button>` : ''}<h1>${sub ? `<small>${esc(sub)}</small>` : ''}${esc(title)}</h1>${P ? `<button type="button" class="av${avCls(P)}" style="${avStyle(P)}" data-go="perfil" aria-label="Perfil de ${esc(P.name)}">${avTxt(P)}</button>` : ''}</div></header>`;
 }
 const wById = id => D.workouts.find(w => w.id === id);
 const nextW = () => D.workouts.length ? D.workouts[D.seq % D.workouts.length] : null;
@@ -195,14 +207,14 @@ function renderWho() {
   const w = st.who;
   if (w && w.mode === 'pin') {
     const p = root.profiles.find(x => x.id === w.id);
-    return `<div class="who view"><div class="who-brand">Treino Trinca</div><div style="display:grid;justify-items:center;gap:10px"><span class="av lg" style="--c:${p.color}">${esc(p.name[0])}</span><h2 style="margin:0">${esc(p.name)}</h2><p class="sub">Digite seu PIN</p></div>
+    return `<div class="who view"><div class="who-brand">Treino Trinca</div><div style="display:grid;justify-items:center;gap:10px"><span class="av lg${avCls(p)}" style="${avStyle(p)}">${avTxt(p)}</span><h2 style="margin:0">${esc(p.name)}</h2><p class="sub">Digite seu PIN</p></div>
     <div class="pin-dots" id="pinDots">${[0, 1, 2, 3].map(i => `<i class="${i < w.pin.length ? 'on' : ''}"></i>`).join('')}</div>
     <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-act="pin" data-n="${n}">${n}</button>`).join('')}<button type="button" data-act="who-back" style="font-size:15px">Voltar</button><button type="button" data-act="pin" data-n="0">0</button><button type="button" data-act="pin" data-n="del" aria-label="Apagar">⌫</button></div></div>`;
   }
   if (w && w.mode === 'new') return renderNewProfile();
   if (!root.profiles.length) { st.who = { mode: 'new', color: COLORS[0], days: 3, exp: 0, pin: '', first: true }; return renderNewProfile(); }
   return `<div class="who view"><div class="who-brand">Treino Trinca</div><h2>Quem vai treinar?</h2>
-  <div class="who-grid">${root.profiles.map(p => `<button type="button" class="who-p" data-act="who" data-id="${p.id}"><span class="av md" style="--c:${p.color}">${esc(p.name[0])}</span><b>${esc(p.name)}</b>${p.pin ? `<small>${I.lock}PIN</small>` : `<small>Mês ${planMonth(p)}</small>`}</button>`).join('')}
+  <div class="who-grid">${root.profiles.map(p => `<button type="button" class="who-p" data-act="who" data-id="${p.id}"><span class="av md${avCls(p)}" style="${avStyle(p)}">${avTxt(p)}</span><b>${esc(p.name)}</b>${p.pin ? `<small>${I.lock}PIN</small>` : `<small>Mês ${planMonth(p)}</small>`}</button>`).join('')}
   <button type="button" class="who-p who-add" data-act="who-new"><span class="av md">+</span><b>Novo perfil</b><small>&nbsp;</small></button></div>
   <p class="tiny" style="text-align:center">Os perfis ficam salvos neste aparelho. Para levar para outro celular, use Perfil › Exportar backup.</p></div>`;
 }
@@ -440,7 +452,8 @@ function askApply(m) {
 /* ---------- Perfil ---------- */
 function renderPerfil() {
   const m = planMonth(); const total = D.log.length;
-  return topbar('Perfil') + `<main class="wrap view"><div class="prof-h"><span class="av lg" style="--c:${P.color}">${esc(P.name[0])}</span><div class="grow"><h2>${esc(P.name)}</h2><div class="sub">${total} treino${total === 1 ? '' : 's'} registrado${total === 1 ? '' : 's'} · mês ${m} do plano</div></div></div>
+  return topbar('Perfil') + `<main class="wrap view"><div class="prof-h"><label class="av-edit" for="pf-photo" aria-label="${P.photo ? 'Trocar foto de perfil' : 'Adicionar foto de perfil'}"><span class="av lg${avCls(P)}" style="${avStyle(P)}">${avTxt(P)}</span><span class="av-cam">${I.cam}</span></label><div class="grow"><h2>${esc(P.name)}</h2><div class="sub">${total} treino${total === 1 ? '' : 's'} registrado${total === 1 ? '' : 's'} · mês ${m} do plano</div><div class="row av-acts"><label class="linkb" for="pf-photo">${P.photo ? 'Trocar foto' : 'Adicionar foto'}</label>${P.photo ? '<button type="button" class="linkb danger-t" data-act="pf-photo-del">Remover foto</button>' : ''}</div></div></div>
+  <input type="file" id="pf-photo" accept="image/*" hidden>
   <section class="sec"><div class="stack"><div class="field"><label for="pf-name">Nome</label><input class="inp" id="pf-name" maxlength="24" value="${esc(P.name)}"></div>
   <div class="field"><span class="lbl-s">Dias por semana</span><div class="seg">${[2, 3, 4, 5, 6].map(n => `<button type="button" data-act="pf-days" data-v="${n}" aria-pressed="${P.days === n}">${n}</button>`).join('')}</div></div>
   <div class="field"><span class="lbl-s">Cor</span><div class="colors">${COLORS.map(c => `<button type="button" data-act="pf-color" data-c="${c}" style="--c:${c}" aria-label="Cor" aria-pressed="${P.color === c}"></button>`).join('')}</div></div></div></section>
@@ -587,6 +600,7 @@ document.addEventListener('click', async ev => {
     case 'set-month': setPlanMonth(+ds.m); st.planM = null; toast(`Agora você está no mês ${ds.m}.`); render(); break;
     case 'pf-days': P.days = +ds.v; saveRoot(); render(); break;
     case 'pf-color': P.color = ds.c; saveRoot(); render(); break;
+    case 'pf-photo-del': delete P.photo; saveRoot(); toast('Foto removida.'); render(); break;
     case 'pin-set': openPinSheet(); break;
     case 'pin-save': { const v = ($('pin-new').value || '').trim(); if (!/^\d{4}$/.test(v)) { toast('Use 4 números.'); return; } P.pin = pinHash(P.id, v); saveRoot(); closeSheet(); toast('PIN salvo.'); render(); break; }
     case 'pin-remove': P.pin = null; saveRoot(); closeSheet(); toast('PIN removido.'); render(); break;
@@ -618,6 +632,7 @@ document.addEventListener('change', async e => {
   if (t.id === 'f-eq') { st.eq = t.value; st.lim = 40; refreshLib(); }
   if (t.id === 'f-cat') { st.cat = t.value; st.lim = 40; refreshLib(); }
   if (t.dataset.rest != null) { wById(st.arg).ex[+t.dataset.rest].d = +t.value; saveD(); }
+  if (t.id === 'pf-photo' && t.files[0]) { const f = t.files[0]; t.value = ''; try { const u = await avatarFrom(f); const old = P.photo; P.photo = u; if (saveRoot()) { toast('Foto de perfil salva.'); } else { if (old) P.photo = old; else delete P.photo; } } catch (x) { toast('Não foi possível ler a foto.'); } render(); }
   if (t.id === 'imp' && t.files[0]) { importBackup(t.files[0]); t.value = ''; }
   if (t.dataset.pose && t.files[0]) { try { shp.draft[t.dataset.pose] = await shrink(t.files[0]); } catch (x) { toast('Não foi possível ler a foto.'); } fillShape(); }
   if (t.id === 'cmpA') { shp.a = +t.value; fillShape(); } if (t.id === 'cmpB') { shp.b = +t.value; fillShape(); }
