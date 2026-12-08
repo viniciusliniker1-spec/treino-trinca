@@ -1,4 +1,4 @@
-/* Treino Trinca: perfis no aparelho, montador de treino, biblioteca, plano mês a mês. */
+/* Fit Building: perfis no aparelho, montador de treino, biblioteca, plano mês a mês. */
 'use strict';
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -471,7 +471,7 @@ function openPinSheet() {
 function exportBackup() {
   const out = { app: 'treino-trinca', v: 2, exported: new Date().toISOString(), root: { profiles: root.profiles }, data: Object.fromEntries(root.profiles.map(p => [p.id, LS.get(dataKey(p.id), blank())])), dieta: Object.fromEntries(root.profiles.map(p => [p.id, LS.get(NKEY(p.id), null)]).filter(x => x[1])) };
   const blob = new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }); const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = `treino-trinca-backup-${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  a.href = URL.createObjectURL(blob); a.download = `fit-building-backup-${today()}.json`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   toast('Backup salvo. As fotos do Shape não entram no arquivo.');
 }
 async function importBackup(file) {

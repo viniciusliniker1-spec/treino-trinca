@@ -1,4 +1,4 @@
-Treino Trinca (app instalável)
+Fit Building (app instalável, antes chamado Treino Trinca)
 
 Perfis por pessoa (com PIN opcional), montador de treino, biblioteca com 528 exercícios
 (imagens, músculos acionados, vídeos no YouTube), plano para iniciantes de 6 meses e dieta

@@ -1,4 +1,4 @@
-/* Treino Trinca · Dieta: diário alimentar, metas, dietas montadas, água e peso.
+/* Fit Building · Dieta: diário alimentar, metas, dietas montadas, água e peso.
    Carregado antes de app.js: só define funções e usa as globais do app (P, D, LS, go, render…) na hora da chamada. */
 'use strict';
 const TACO = window.TACO || [];

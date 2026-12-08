@@ -1,13 +1,14 @@
 {
- "name": "Treino Trinca",
- "short_name": "Trinca",
- "description": "Monte seus treinos e sua dieta, siga o plano mês a mês e acompanhe calorias, macros, água e peso",
+ "id": "./",
+ "name": "Fit Building",
+ "short_name": "Fit Building",
+ "description": "Treinos, plano mês a mês e dieta em um só app",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0E1217",
- "theme_color": "#0E1217",
+ "background_color": "#050B12",
+ "theme_color": "#050B12",
  "lang": "pt-BR",
  "icons": [
   {
