@@ -5,6 +5,9 @@ const TACO = window.TACO || [];
 const TACO_G = window.TACO_G || [];
 const TACO_POR = window.TACO_POR || {};
 const TMAP = Object.fromEntries(TACO.map(r => [String(r[0]), r]));
+const PREP = window.PREP || [], PREP_CAT = window.PREP_CAT || [], ALIAS = window.ALIAS || {};
+const PMAP = Object.fromEntries(PREP.map(r => [r[0], r]));
+const nFoods = () => TACO.length + PREP.length; // contagem mostrada na busca
 const MEALS = ['Café da manhã', 'Almoço', 'Lanche', 'Jantar', 'Ceia'];
 const NKEY = id => 'tt2:n:' + id;
 const nBlank = () => ({ meta: null, days: {}, peso: [], custom: [], prod: {}, recent: [], last: {}, planos: [] });
@@ -12,7 +15,7 @@ let N = null, NPID = null;
 function nd() { if (!P) return null; if (NPID !== P.id) { N = Object.assign(nBlank(), LS.get(NKEY(P.id), {})); NPID = P.id; } return N; }
 function dietReset() { N = null; NPID = null; }
 const saveN = () => { if (P && N && NPID === P.id) LS.set(NKEY(P.id), N); };
-const ns = { date: null, tab: 'busca', q: '', oq: '', ores: null, oerr: '', oload: false, target: null, food: null, item: null, stream: null };
+const ns = { date: null, tab: 'busca', q: '', oq: '', ores: null, oerr: '', oload: false, target: null, cat: null, food: null, item: null, stream: null };
 
 /* ---------- Números ---------- */
 const pnum = v => { const x = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(x) ? x : NaN; };
@@ -27,21 +30,35 @@ const dLabel = d => { const t = today(); if (d === t) return 'Hoje'; if (d === a
 function food(ref) {
   const k = ref[0], id = ref.slice(1);
   if (k === 't') { const r = TMAP[id]; return r && { r: ref, n: r[1], s: 'TACO · ' + (TACO_G[r[2]] || ''), v: [r[3], r[4], r[5], r[6], r[7], r[8]], por: TACO_POR[r[0]] || [], u: r[2] === 7 ? 'ml' : 'g' }; }
+  if (k === 'r') { const r = PMAP[id]; return r && { r: ref, n: r[1], s: 'Receita calculada (TACO) · ' + ((PREP_CAT[r[2]] || [])[1] || ''), v: [r[3], r[4], r[5], r[6], r[7], r[8]], por: [[r[9], r[10]]], u: 'g', ing: r[12] }; }
   if (k === 'c') { const c = nd().custom.find(x => x.id === id); return c && { r: ref, n: c.n, s: 'Meu alimento', v: c.v, por: c.por || [], u: 'g' }; }
   if (k === 'o') { const o = nd().prod[id]; return o && Object.assign({}, o, { r: ref }); }
   return null;
 }
 const stem = t => t.length > 3 ? t.replace(/(os|as|es|s)$/, '').replace(/[aoe]$/, '') : t;
+const wordsOf = t => norm(t).split(/[^a-z0-9]+/).filter(Boolean);
+// aplica os sinônimos ao termo digitado (ex.: aipim -> mandioca, pf -> prato feito)
+function applyAlias(raw) {
+  let s = ' ' + raw.join(' ') + ' ';
+  Object.keys(ALIAS).map(k => [wordsOf(k).join(' '), wordsOf(ALIAS[k]).join(' ')]).sort((a, b) => b[0].length - a[0].length).forEach(([k, v]) => { if (k !== v && s.includes(' ' + k + ' ')) s = s.replace(' ' + k + ' ', ' ' + v + ' '); });
+  return s.split(' ').filter(Boolean);
+}
+let PWORDS = null;
 let TWORDS = null; // índice de palavras, montado na primeira busca (norm vem do app.js)
 function matchWords(words, toks) { return toks.every(t => words.some(w => w.startsWith(t))); }
 function searchLocal(q) {
-  const raw = norm(q).split(/[^a-z0-9]+/).filter(Boolean); if (!raw.length) return recentFoods().slice(0, 25);
+  const raw = applyAlias(norm(q).split(/[^a-z0-9]+/).filter(Boolean)); if (!raw.length) return recentFoods().slice(0, 25);
   const toks = raw.map(stem); const wantRaw = raw.some(t => t.startsWith('cru')); const n = nd(); const rec = new Set(n.recent); const out = [];
-  const consider = (ref, name, words) => { if (!matchWords(words, toks)) return; const nn = norm(name); let s = nn.startsWith(raw[0]) ? 0 : words[0].startsWith(toks[0]) ? 1 : 2; if (rec.has(ref)) s -= 1.5; if (!wantRaw && words.some(w => w === 'cru' || w === 'crua')) s += 0.5; out.push([s, nn.length, ref]); };
+  const consider = (ref, name, words) => { if (!matchWords(words, toks)) return; const nn = norm(name); let s = nn.startsWith(raw[0]) ? 0 : words[0].startsWith(toks[0]) ? 1 : 2; if (rec.has(ref)) s -= 1.5; if (words.includes('po') && !raw.includes('po')) s += 0.3; if (!wantRaw && words.some(w => w === 'cru' || w === 'crua')) s += 0.5; out.push([s, nn.length, ref]); };
   n.custom.forEach(c => consider('c' + c.id, c.n, norm(c.n).split(/[^a-z0-9]+/).filter(Boolean)));
   Object.entries(n.prod).forEach(([code, o]) => consider('o' + code, o.n, norm(o.n + ' ' + (o.s || '')).split(/[^a-z0-9]+/).filter(Boolean)));
   if (!TWORDS) TWORDS = TACO.map(r => norm(r[1]).split(/[^a-z0-9]+/).filter(Boolean));
-  TACO.forEach((r, i) => consider('t' + r[0], r[1], TWORDS[i]));
+  TACO.forEach((r, i) => { if (!r[9]) consider('t' + r[0], r[1], TWORDS[i]); });
+  if (!PWORDS) PWORDS = PREP.map(r => [wordsOf(r[1]), wordsOf(r[1] + ' ' + r[11])]);
+  PREP.forEach((r, i) => { // preparos: acha por nome ou sinônimo; sinônimo ganha bônus de relevância
+    const [nw, aw] = PWORDS[i]; if (!matchWords(aw, toks)) return;
+    consider('r' + r[0], r[1], aw); const o = out[out.length - 1]; if (o && o[2] === 'r' + r[0] && !matchWords(nw, toks)) o[0] -= 0.7;
+  });
   return out.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 60).map(x => food(x[2])).filter(Boolean);
 }
 function recentFoods() { return nd().recent.map(food).filter(Boolean); }
@@ -126,6 +143,15 @@ function renderDiario() {
 
 /* ---------- Seletor de alimentos ---------- */
 function openPicker(target) { ns.target = target; ns.q = ''; drawPicker(); showSheet(); if (ns.tab === 'busca') setTimeout(() => $('nq')?.focus(), 250); }
+const NEMPTY = 'Nada encontrado na tabela. Tente outra palavra, veja em Produtos ou crie em Meus.';
+function catChips() { return `<div class="chips" style="margin-bottom:8px">${PREP_CAT.map((c, i) => `<button type="button" class="fchip" data-dact="pcat" data-v="${i}" aria-pressed="${ns.cat === i}">${esc(c[1])}</button>`).join('')}</div>`; }
+function nlistHtml() {
+  if (ns.q.trim()) return pickList(searchLocal(ns.q), NEMPTY);
+  const hint = `Digite para buscar entre ${nFoods()} alimentos e preparos brasileiros.`;
+  if (ns.cat != null) return catChips() + pickList(PREP.filter(r => r[2] === ns.cat).map(r => food('r' + r[0])), hint);
+  const rec = recentFoods().slice(0, 25);
+  return (PREP.length ? catChips() : '') + pickList(rec, hint);
+}
 function pickList(list, empty) {
   if (!list.length) return `<div class="empty"><p>${empty}</p></div>`;
   return list.map(f => `<button type="button" class="xr fr" data-dact="pick" data-ref="${esc(f.r)}"><div class="tx"><b>${esc(f.n)}</b><small>${n0(f.v[0])} kcal · P ${n1(f.v[1])} · C ${n1(f.v[2])} · G ${n1(f.v[3])} em 100 ${f.u || 'g'} · ${esc(f.s)}</small></div>${I.plus}</button>`).join('');
@@ -136,7 +162,7 @@ function drawPicker() {
   let h = `<div class="sh-h"><div class="grow"><span class="eyebrow">${tg.t === 'p' ? 'Montar dieta' : dLabel(tg.d)}</span><h3>Adicionar ${esc(where)}</h3></div><button type="button" class="icon-btn" data-close aria-label="Fechar">${I.close}</button></div>
   <div class="seg" style="margin-bottom:12px">${tabs.map(([k, l]) => `<button type="button" data-dact="ptab" data-v="${k}" aria-pressed="${ns.tab === k}">${l}</button>`).join('')}</div>`;
   if (tg.t === 'p') h += `<div class="field" style="margin-bottom:10px"><label for="pmeal">Refeição</label><select class="inp" id="pmeal">${MEALS.map((m, i) => `<option value="${i}" ${i === tg.m ? 'selected' : ''}>${m}</option>`).join('')}</select></div>`;
-  if (ns.tab === 'busca') h += `<input class="inp" id="nq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ex.: arroz, frango grelhado, ovo" value="${esc(ns.q)}"><div class="stack" id="nlist" style="margin-top:10px">${pickList(searchLocal(ns.q), ns.q ? 'Nada encontrado na tabela. Tente outra palavra, veja em Produtos ou crie em Meus.' : 'Digite para buscar entre 597 alimentos brasileiros.')}</div>`;
+  if (ns.tab === 'busca') h += `<input class="inp" id="nq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ex.: arroz, crepioca, ovo mexido, pf" value="${esc(ns.q)}"><div class="stack" id="nlist" style="margin-top:10px">${nlistHtml()}</div>`;
   if (ns.tab === 'rec') h += `<div class="stack">${pickList(recentFoods(), 'Os alimentos que você registrar aparecem aqui.')}</div>`;
   if (ns.tab === 'meus') { const cs = nd().custom; h += `<button type="button" class="btn block" data-dact="cnew">${I.plus}Criar alimento (whey, marmita, receita…)</button><div class="stack" style="margin-top:10px">${cs.length ? cs.map(c => `<div class="row"><button type="button" class="xr fr grow" data-dact="pick" data-ref="c${c.id}"><div class="tx"><b>${esc(c.n)}</b><small>${n0(c.v[0])} kcal · P ${n1(c.v[1])} · C ${n1(c.v[2])} · G ${n1(c.v[3])} em 100 g</small></div></button><button type="button" class="icon-btn" data-dact="cedit" data-id="${c.id}" aria-label="Editar">${I.edit}</button></div>`).join('') : '<div class="empty"><p>Cadastre alimentos que não estão na tabela, copiando os valores do rótulo.</p></div>'}</div>`; }
   if (ns.tab === 'online') {
@@ -209,6 +235,8 @@ function openPortion(f, item) {
   <div class="pmac" id="nmac"></div>
   <div class="field" style="margin-top:12px"><label for="nmeal">Refeição</label><select class="inp" id="nmeal">${MEALS.map((x, i) => `<option value="${i}" ${i === m ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
   <div class="stack" style="margin-top:14px"><button type="button" class="btn pri" data-dact="psave">${item ? 'Salvar alteração' : 'Adicionar'}</button>${item ? `<button type="button" class="btn danger" data-dact="pdel">${I.trash}Remover</button>` : ''}</div>
+  ${f.ing ? `<p class="ingl"><b>Ingredientes:</b> ${esc(f.ing)}</p>` : ''}
+  ${f.r[0] === 'r' ? '<p class="tiny" style="margin-top:6px">Receita caseira calculada com valores da TACO. Varia com a receita e o rendimento: pese quando puder.</p>' : ''}
   ${por.length && f.r[0] === 't' ? '<p class="tiny" style="margin-top:10px">Medidas caseiras aproximadas. Valores da TACO por 100 g.</p>' : ''}`;
   if (!item) $('nunit').value = String(u);
   showSheet(); updPortion();
@@ -379,6 +407,7 @@ document.addEventListener('click', ev => {
     case 'day': ns.date = +ds.v === 0 ? today() : addDays(d, +ds.v); render(); break;
     case 'add': openPicker({ t: 'd', d, m: +ds.m }); break;
     case 'padd': openPicker({ t: 'p', id: st.arg.slice(2), m: +ds.m }); break;
+    case 'pcat': { const i = +ds.v; ns.cat = ns.cat === i ? null : i; const l = $('nlist'); if (l) l.innerHTML = nlistHtml(); break; }
     case 'ptab': ns.tab = ds.v; drawPicker(); if (ds.v === 'busca') $('nq')?.focus(); break;
     case 'pick': { const ref = ds.ref; const f = food(ref) || (ref[0] === 'o' ? offCache[ref.slice(1)] : null); if (f) { if (ns.target.t === 'p' && $('pmeal')) ns.target.m = +$('pmeal').value; openPortion(f); } break; }
     case 'pback': drawPicker(); break;
@@ -405,7 +434,7 @@ document.addEventListener('click', ev => {
 function renderMetasKeep(m) { const n = nd(); const keep = n.meta; n.meta = m; const h = renderMetas(true); n.meta = keep; ns.mdraft = m; return h; }
 document.addEventListener('input', e => {
   const t = e.target; if (!P) return;
-  if (t.id === 'nq') { ns.q = t.value; const l = $('nlist'); if (l) l.innerHTML = pickList(searchLocal(ns.q), ns.q ? 'Nada encontrado na tabela. Tente outra palavra, veja em Produtos ou crie em Meus.' : 'Digite para buscar entre 597 alimentos brasileiros.'); return; }
+  if (t.id === 'nq') { ns.q = t.value; const l = $('nlist'); if (l) l.innerHTML = nlistHtml(); return; }
   if (t.id === 'nqty') { updPortion(); return; }
   if (t.closest && t.closest('#mForm')) { updMetaRes(); return; }
   if (t.dataset.plan) { const p = nd().planos.find(x => x.id === t.dataset.plan); if (p) { p.nome = t.value || 'Dieta'; saveN(); const h1 = document.querySelector('.top h1'); if (h1) h1.lastChild.textContent = p.nome; } }

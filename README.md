@@ -14,6 +14,8 @@ português em tools/nomes_pt.txt e passo a passo em português em tools/como_exe
 
 Dieta: alimentos da TACO (Tabela Brasileira de Composição de Alimentos, 4ª ed., NEPA/UNICAMP, 2011;
 reprodução permitida citando a fonte), gerados por `python3 tools/build_alimentos.py taco4.json`
-a partir do JSON de github.com/IgorFZ/taco-br. Funciona offline. Produtos de mercado e código de
+a partir do JSON de github.com/IgorFZ/taco-br, mais 254 preparos caseiros (crepioca, ovos mexidos,
+tapioca, cuscuz, pratos feitos, sopas etc.) calculados pela receita com os valores da TACO
+(`tools/preparos_spec.py`; o leite fluido, sem valores na TACO, é estimado pelo leite em pó). Funciona offline. Produtos de mercado e código de
 barras vêm da API aberta do Open Food Facts (precisa de internet). Os dados da dieta ficam em
 `tt2:n:<perfil>` no localStorage e entram no backup.
