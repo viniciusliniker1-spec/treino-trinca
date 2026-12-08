@@ -33,6 +33,16 @@ const I = {
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
   user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
   dumb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>',
+  apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-1.6-1.3-5.2-1.6-6.6 1.4S5 16.8 7.4 19.6c1.5 1.7 3 1.2 4.6.7 1.6.5 3.1 1 4.6-.7 2.4-2.8 3-7.2 1.6-10.2S13.600 6.700 12 8z"/><path d="M12 8c0-2.200 1-3.800 3-4.600"/></svg>',
+  layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.500l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16.500l9 5 9-5"/></svg>',
+  bars: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.8 3.500 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.500 2.500-4.500.200 1.500.800 2.300 1.500 2.500C11 9.500 11 6.500 12 3z"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  chk: '<svg viewBox="0 0 24 24"><rect x="2.500" y="2.500" width="19" height="19" rx="5" fill="currentColor"/><path d="M7.500 12.500l3 3 6-6.500" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.500a2.500 2.500 0 0 1 0 5H15.500M8 3v3M12 3v3"/></svg>',
+  fork: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.500-3 4-3 7v4h3"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg>',
   spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>'
 };
 
@@ -118,12 +128,30 @@ const dataKey = id => 'tt2:d:' + id;
 const blank = () => ({ workouts: [], seq: 0, log: [], loads: {}, sess: null, applied: 0 });
 let P = null, D = null; // perfil e dados do perfil atual
 const saveD = () => P && LS.set(dataKey(P.id), D);
-const COLORS = ['#2346D6', '#E0487A', '#1C8A55', '#E07B1F', '#7A4FE0', '#0E9AA7', '#C3312B', '#3B4656'];
+const COLORS = ['#1E8BFF', '#FF4F9A', '#22B573', '#FF9F1A', '#9B5CFF', '#14B8C8', '#FF4040']; // cor do app (azul da marca por padrão)
+const OLD_COLORS = ['#2346D6', '#E0487A', '#1C8A55', '#E07B1F', '#7A4FE0', '#0E9AA7', '#C3312B', '#3B4656'];
+// perfis antigos (cores velhas ou cinza) viram a cor nova mais próxima pela posição; cinza e desconhecidas viram azul
+const cmap = c => { if (COLORS.includes(c)) return c; const i = OLD_COLORS.indexOf(c); return i >= 0 && i < COLORS.length ? COLORS[i] : COLORS[0]; };
+function fixColors() { let ch = false; root.profiles.forEach(p => { const c = cmap(p.color); if (c !== p.color) { p.color = c; ch = true; } }); if (ch) saveRoot(); }
+function lum(hex) { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; }
+// A cor escolhida no Perfil vira o destaque do app inteiro; o azul padrão usa os valores do CSS.
+function applyAccent(c) {
+  const st = document.documentElement.style, ks = ['--accent', '--accent-2', '--accent-soft', '--accent-grad', '--accent-ink', '--line-strong', '--glow'];
+  c = cmap(c);
+  if (c === COLORS[0]) { ks.forEach(k => st.removeProperty(k)); return; }
+  const a2 = `color-mix(in srgb, ${c} 70%, white)`;
+  st.setProperty('--accent', c); st.setProperty('--accent-2', a2);
+  st.setProperty('--accent-soft', `color-mix(in srgb, ${c} 22%, #050B12)`);
+  st.setProperty('--accent-grad', `linear-gradient(90deg, color-mix(in srgb, ${c} 80%, black), ${a2})`);
+  st.setProperty('--accent-ink', lum(c) > .38 ? '#06121F' : '#FFFFFF');
+  st.setProperty('--line-strong', `color-mix(in srgb, ${c} 55%, #050B12)`);
+  st.setProperty('--glow', `0 0 0 1px color-mix(in srgb, ${c} 35%, transparent), 0 8px 28px -10px color-mix(in srgb, ${c} 45%, transparent)`);
+}
 const pinHash = (id, pin) => { let h = 2166136261; for (const c of id + ':' + pin) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 
 /* Foto de perfil: data URL JPEG pequena guardada no próprio perfil (entra no backup). */
 const okPhoto = u => typeof u === 'string' && u.length < 400000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
-const avStyle = p => `--c:${p.color}${okPhoto(p.photo) ? `;background-image:url(${p.photo})` : ''}`;
+const avStyle = p => `--c:${cmap(p.color)}${okPhoto(p.photo) ? `;background-image:url(${p.photo})` : ''}`;
 const avTxt = p => okPhoto(p.photo) ? '' : esc((p.name.trim()[0]) || '?');
 const avCls = p => okPhoto(p.photo) ? ' ph' : '';
 async function avatarFrom(file) {
@@ -154,6 +182,7 @@ function migrateLegacy() {
   root.profiles.push(p); root.last = p.id; root.legacy = p.id; saveRoot(); LS.set(dataKey(p.id), d);
 }
 migrateLegacy();
+fixColors();
 
 function useProfile(id) {
   P = root.profiles.find(p => p.id === id) || null;
@@ -164,7 +193,7 @@ function planMonth(p = P) { if (!p) return 1; return Math.max(1, Math.min(PLANO.
 function setPlanMonth(m) { P.start = addDays(today(), -(m - 1) * 30); saveRoot(); }
 
 /* ---------- Roteamento ---------- */
-let st = { view: 'hoje', arg: null, pick: null, q: '', g: '', eq: '', cat: 'forca', beg: false, pt: false, lim: 40, planM: null, who: null };
+let st = { reorder: false, view: 'hoje', arg: null, pick: null, q: '', g: '', eq: '', cat: 'forca', beg: false, pt: false, lim: 40, planM: null, who: null };
 function go(view, arg = null, push = true) {
   st.view = view; st.arg = arg;
   const h = '#' + view + (arg ? '/' + arg : '');
@@ -177,9 +206,24 @@ window.addEventListener('popstate', () => { readHash(); closeSheet(); render(); 
 /* ---------- Utilidades de interface ---------- */
 let toastT = null;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
-function topbar(title, sub = '', back = null) {
-  return `<header class="top" id="top"><div class="wrap top-in">${back ? `<button type="button" class="back" data-act="back" data-to="${back}" aria-label="Voltar">${I.back}</button>` : ''}<h1>${sub ? `<small>${esc(sub)}</small>` : ''}${esc(title)}</h1>${P ? `<button type="button" class="av${avCls(P)}" style="${avStyle(P)}" data-go="perfil" aria-label="Perfil de ${esc(P.name)}">${avTxt(P)}</button>` : ''}</div></header>`;
+const LOGO = '<img class="logo" src="icons/brand-lockup.png" alt="Fit Building" width="179" height="28">';
+function topbar(back = null) {
+  return `<header class="top" id="top"><div class="wrap top-in">${back ? `<button type="button" class="back" data-act="back" data-to="${back}" aria-label="Voltar">${I.back}</button>` : ''}${LOGO}<span class="sp"></span>${P ? `<button type="button" class="av${avCls(P)}" style="${avStyle(P)}" data-go="perfil" aria-label="Perfil de ${esc(P.name)}">${avTxt(P)}</button>` : ''}</div></header>`;
 }
+function pageHead(title, o = {}) {
+  let t = esc(title); if (o.accent) { const a = esc(o.accent); t = t.replace(a, `<span class="ac">${a}</span>`); }
+  return `<div class="ph">${o.eyebrow ? `<span class="eyebrow">${esc(o.eyebrow)}</span>` : ''}<h1>${t}</h1>${o.sub ? `<p class="ph-sub">${esc(o.sub)}</p>` : ''}</div>`;
+}
+const titleCase = t => t.replace(/\S+/g, (w, i) => i > 0 && ['e', 'de', 'da', 'do', 'das', 'dos', 'com'].includes(w.toLowerCase()) ? w.toLowerCase() : w[0].toUpperCase() + w.slice(1));
+// "Treino C · Pernas e abdômen" vira título "Treino C" e subtítulo "Pernas e Abdômen"; sem separador, o subtítulo vem dos grupos musculares
+function splitName(w) {
+  const n = (w.name || '').trim(); const m = n.match(/^(.*?)\s*(?:·|—|–|:|\s-\s)\s*(.+)$/);
+  if (m && m[1]) return { t: /^[A-Za-z]$/.test(m[1]) ? 'Treino ' + m[1].toUpperCase() : m[1], s: titleCase(m[2]) };
+  const g = wMuscles(w).slice(0, 3).map(x => GNAME[x]);
+  return { t: n || 'Treino', s: g.length > 1 ? g.slice(0, -1).join(', ') + ' e ' + g[g.length - 1] : (g[0] || '') };
+}
+const letterOf = (w, i) => { const l = (w.name || '').trim().split(/\s+/); const last = l[l.length - 1].split(/[·:\-—–]/)[0]; const t = splitName(w).t.split(/\s+/).pop(); return /^[A-Za-z]$/.test(t) ? t.toUpperCase() : /^[A-Za-z]$/.test(last) ? last.toUpperCase() : String.fromCharCode(65 + i % 26); };
+const DUMB_BG = '<svg class="hero-bg" viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="38" width="10" height="24" rx="3"/><rect x="20" y="26" width="16" height="48" rx="4"/><rect x="40" y="14" width="18" height="72" rx="5"/><path d="M58 50h44"/><rect x="102" y="14" width="18" height="72" rx="5"/><rect x="124" y="26" width="16" height="48" rx="4"/><rect x="144" y="38" width="10" height="24" rx="3"/></svg>';
 const wById = id => D.workouts.find(w => w.id === id);
 const nextW = () => D.workouts.length ? D.workouts[D.seq % D.workouts.length] : null;
 const estMin = w => Math.round(5 + w.ex.reduce((a, e) => a + e.s * (45 + (e.d || 60)), 0) / 60);
@@ -190,6 +234,7 @@ const restTxt = d => !d ? 'sem descanso' : (d < 60 || d % 60) ? d + ' s' : d / 6
 /* ---------- Render principal ---------- */
 function render() {
   const app = $('app');
+  applyAccent(P ? P.color : COLORS[0]);
   if (!P) { $('dock').hidden = true; document.body.classList.add('nodock'); app.innerHTML = renderWho(); return; }
   $('dock').hidden = false; document.body.classList.remove('nodock');
   const tab = { treino: 'treinos', shape: 'perfil', guia: 'perfil' }[st.view] || st.view;
@@ -207,24 +252,24 @@ function renderWho() {
   const w = st.who;
   if (w && w.mode === 'pin') {
     const p = root.profiles.find(x => x.id === w.id);
-    return `<div class="who view"><div class="who-brand">Treino Trinca</div><div style="display:grid;justify-items:center;gap:10px"><span class="av lg${avCls(p)}" style="${avStyle(p)}">${avTxt(p)}</span><h2 style="margin:0">${esc(p.name)}</h2><p class="sub">Digite seu PIN</p></div>
+    return `<div class="who view"><img class="who-brand" src="icons/brand-full.png" alt="Fit Building" width="480" height="324"><div style="display:grid;justify-items:center;gap:10px"><span class="av lg${avCls(p)}" style="${avStyle(p)}">${avTxt(p)}</span><h2 style="margin:0">${esc(p.name)}</h2><p class="sub">Digite seu PIN</p></div>
     <div class="pin-dots" id="pinDots">${[0, 1, 2, 3].map(i => `<i class="${i < w.pin.length ? 'on' : ''}"></i>`).join('')}</div>
     <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-act="pin" data-n="${n}">${n}</button>`).join('')}<button type="button" data-act="who-back" style="font-size:15px">Voltar</button><button type="button" data-act="pin" data-n="0">0</button><button type="button" data-act="pin" data-n="del" aria-label="Apagar">⌫</button></div></div>`;
   }
   if (w && w.mode === 'new') return renderNewProfile();
   if (!root.profiles.length) { st.who = { mode: 'new', color: COLORS[0], days: 3, exp: 0, pin: '', first: true }; return renderNewProfile(); }
-  return `<div class="who view"><div class="who-brand">Treino Trinca</div><h2>Quem vai treinar?</h2>
+  return `<div class="who view"><img class="who-brand" src="icons/brand-full.png" alt="Fit Building" width="480" height="324"><h2>Quem vai treinar?</h2>
   <div class="who-grid">${root.profiles.map(p => `<button type="button" class="who-p" data-act="who" data-id="${p.id}"><span class="av md${avCls(p)}" style="${avStyle(p)}">${avTxt(p)}</span><b>${esc(p.name)}</b>${p.pin ? `<small>${I.lock}PIN</small>` : `<small>Mês ${planMonth(p)}</small>`}</button>`).join('')}
   <button type="button" class="who-p who-add" data-act="who-new"><span class="av md">+</span><b>Novo perfil</b><small>&nbsp;</small></button></div>
   <p class="tiny" style="text-align:center">Os perfis ficam salvos neste aparelho. Para levar para outro celular, use Perfil › Exportar backup.</p></div>`;
 }
 function renderNewProfile() {
   const w = st.who;
-  return `<div class="who view" style="justify-content:flex-start"><div class="row" style="margin-bottom:18px">${root.profiles.length ? `<button type="button" class="back" data-act="who-back" aria-label="Voltar">${I.back}</button>` : ''}<div class="who-brand" style="margin:0;flex:1;text-align:${root.profiles.length ? 'left' : 'center'}">Treino Trinca</div></div>
+  return `<div class="who view" style="justify-content:flex-start"><div class="row" style="margin-bottom:18px">${root.profiles.length ? `<button type="button" class="back" data-act="who-back" aria-label="Voltar">${I.back}</button>` : ''}<img class="who-brand sm" src="icons/brand-full.png" alt="Fit Building" width="480" height="324" style="${root.profiles.length ? '' : 'margin:0 auto'}"></div>
   <h2 style="text-align:left">${w.first ? 'Bem-vindo! Crie seu perfil' : 'Novo perfil'}</h2><p class="sub">Cada pessoa tem os próprios treinos, cargas e histórico.</p>
   <form class="stack" id="newProf" style="margin-top:12px" autocomplete="off">
     <div class="field"><label for="np-name">Nome</label><input class="inp" id="np-name" maxlength="24" required placeholder="Como quer ser chamado" value="${esc(w.name || '')}"></div>
-    <div class="field"><span class="lbl-s">Cor</span><div class="colors">${COLORS.map(c => `<button type="button" data-act="np-color" data-c="${c}" style="--c:${c}" aria-label="Cor" aria-pressed="${w.color === c}"></button>`).join('')}</div></div>
+    <div class="field"><span class="lbl-s">Cor do app</span><div class="colors">${COLORS.map(c => `<button type="button" data-act="np-color" data-c="${c}" style="--c:${c}" aria-label="Cor" aria-pressed="${w.color === c}"></button>`).join('')}</div></div>
     <div class="field"><span class="lbl-s">Experiência com musculação</span><div class="seg">${['Nunca treinei', 'Até 6 meses', 'Mais de 6 meses'].map((t, i) => `<button type="button" data-act="np-exp" data-v="${i}" aria-pressed="${w.exp === i}">${t}</button>`).join('')}</div></div>
     <div class="field"><span class="lbl-s">Dias por semana</span><div class="seg">${[3, 4, 5].map(n => `<button type="button" data-act="np-days" data-v="${n}" aria-pressed="${w.days === n}">${n} dias</button>`).join('')}</div></div>
     <div class="field"><label for="np-pin">PIN de 4 números (opcional)</label><input class="inp" id="np-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Deixe vazio para entrar sem PIN" value="${esc(w.pin || '')}"></div>
@@ -262,30 +307,39 @@ function renderHoje() {
   const t0 = today(); const trainedDays = new Set(D.log.map(l => l.d));
   const wd = new Date(); const monday = addDays(t0, -((wd.getDay() + 6) % 7));
   const week = [...Array(7)].map((_, i) => { const d = addDays(monday, i); return `<div class="${trainedDays.has(d) ? 'on' : ''} ${d === t0 ? 'today' : ''}"><i>${trainedDays.has(d) ? '✓' : new Date(d + 'T12:00').getDate()}</i>${DNAME[(i + 1) % 7]}</div>`; }).join('');
-  const month30 = D.log.filter(l => daysBetween(l.d, t0) < 30).length;
   const thisWeek = D.log.filter(l => l.d >= monday).length;
-  let h = topbar('Olá, ' + P.name.split(' ')[0], new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })) + '<main class="wrap view">';
-  if (D.applied && D.applied < m && D.applied !== 99) h += `<div class="banner" style="margin-top:12px"><div class="grow"><b>Você chegou ao mês ${m} do plano</b><span>${esc(plan.titulo)}: ${esc(plan.divisao.toLowerCase())}.</span></div><button type="button" class="btn sm" data-act="plan-view" data-m="${m}">Ver</button></div>`;
+  const done = trainedDays.has(t0);
+  const kc = metas();
+  let h = topbar() + '<main class="wrap view">' + pageHead('Hoje');
+  h += `<p class="greet"><b>Olá, ${esc(P.name.split(' ')[0])}!</b><span>${done ? 'Treino de hoje feito. Bom descanso!' : 'Pronto para o treino de hoje?'}</span></p>`;
+  if (D.applied && D.applied < m && D.applied !== 99) h += `<div class="banner"><div class="grow"><b>Você chegou ao mês ${m} do plano</b><span>${esc(plan.titulo)}: ${esc(plan.divisao.toLowerCase())}.</span></div><button type="button" class="btn sm" data-act="plan-view" data-m="${m}">Ver</button></div>`;
   if (w) {
-    h += `<section class="sec"><div class="hero"><span class="eyebrow">Próximo treino</span><h2>${esc(w.name)}</h2>
-    <p>${w.ex.length} exercícios · ${wMuscles(w).slice(0, 4).map(g => GNAME[g]).join(', ')}</p>
-    <div class="thumbs">${w.ex.slice(0, 6).map(e => `<img src="${imgUrl(e.x)}" alt="" loading="lazy">`).join('')}</div>
-    <div class="meta"><div><b>${w.ex.reduce((a, e) => a + e.s, 0)}</b>séries</div><div><b>~${estMin(w)}</b>minutos</div><div><b>${(D.seq % D.workouts.length) + 1}/${D.workouts.length}</b>na sequência</div></div>
-    <div class="row"><button type="button" class="btn pri grow" data-act="start" data-id="${w.id}">${I.play}Começar treino</button>${D.workouts.length > 1 ? `<button type="button" class="btn ghost" style="color:inherit;border-color:rgba(255,255,255,.25)" data-act="pick-other">Trocar</button>` : ''}</div></div></section>`;
+    const sn = splitName(w);
+    h += `<section class="sec" style="padding-top:${D.applied && D.applied < m && D.applied !== 99 ? 12 : 0}px"><div class="hero">${DUMB_BG}<div class="hero-k">${I.dumb}${done ? 'Próximo treino' : 'Treino de Hoje'}</div><h2 class="wt">${esc(sn.t)}</h2>
+    <p class="ws">${esc(sn.s)}</p>
+    <div class="meta"><span>${I.dumb}${w.ex.length} exercícios</span><i></i><span>${I.clock}~${estMin(w)} min</span></div>
+    <button type="button" class="btn pri block" data-act="start" data-id="${w.id}">${I.play}Iniciar treino</button>${D.workouts.length > 1 ? `<button type="button" class="linkb" data-act="pick-other">Fazer outro treino</button>` : ''}</div></section>`;
   } else {
-    h += `<section class="sec"><div class="card"><span class="eyebrow">Comece aqui</span><h2>Monte seu treino</h2><p class="sub">Use o plano para iniciantes, que já vem pronto e evolui mês a mês, ou monte do zero com a biblioteca de exercícios.</p>
+    h += `<section class="sec" style="padding-top:0"><div class="card"><span class="eyebrow">Comece aqui</span><h2>Monte seu treino</h2><p class="sub">Use o plano para iniciantes, que já vem pronto e evolui mês a mês, ou monte do zero com a biblioteca de exercícios.</p>
     <div class="stack"><button type="button" class="btn pri" data-act="apply" data-m="${m}">${I.spark}Usar o plano do mês ${m}</button><button type="button" class="btn" data-act="new-w">${I.plus}Montar do zero</button></div></div></section>`;
   }
+  const own = D.applied === 99;
+  const pct = own ? 0 : Math.max(0, Math.min(100, Math.round(daysBetween(P.start, t0) / (PLANO.length * 30) * 100)));
+  h += own
+    ? `<div class="card pprog"><h4>Progresso do Plano</h4><p class="sub" style="margin:0">Plano pausado: você usa treinos próprios.</p><button type="button" class="linkb" data-go="plano" style="padding-left:0">Ver plano</button></div>`
+    : `<div class="card pprog"><h4>Progresso do Plano</h4><div class="row"><span class="grow">Mês <b>${m}</b> de ${PLANO.length}</span><b class="num">${pct}%</b></div><div class="bar"><span style="transform:scaleX(${pct / 100})"></span></div></div>`;
+  h += `<div class="trio"><div class="tile">${I.cal}<b class="num">${thisWeek}<small>/${P.days}</small></b><span>treinos na semana</span></div>
+  ${kc && kc.kcal ? `<button type="button" class="tile" data-go="dieta">${I.flame}<b class="num">${n0(kc.kcal)}</b><span>kcal (meta)</span></button>` : `<button type="button" class="tile" data-dgo="metas">${I.flame}<b>–</b><span>definir meta</span></button>`}
+  <div class="tile">${I.bars}<b class="num">Mês ${m}</b><span>${own ? 'treinos próprios' : 'em andamento'}</span></div></div>`;
   h += dietHojeCard();
-  h += `<section class="sec"><h3 style="margin-top:6px">Esta semana</h3><div class="week">${week}</div></section>
-  <section class="sec"><div class="stats"><div class="stat"><small>Semana</small><b class="num">${thisWeek}<span style="font-size:16px;color:var(--faint)">/${P.days}</span></b><span>treinos</span></div><div class="stat"><small>30 dias</small><b class="num">${month30}</b><span>treinos</span></div><div class="stat"><small>Plano</small><b class="num">Mês ${m}</b><span>${esc(plan.titulo)}</span></div></div></section>`;
+  h += `<section class="sec"><h3 style="margin-top:6px">Esta semana</h3><div class="week">${week}</div></section>`;
   if (D.log.length) h += `<section class="sec"><h3>Últimos treinos</h3><div class="card" style="padding:4px 16px">${D.log.slice(-5).reverse().map(l => `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="grow" style="font-weight:500">${esc(l.name)}</span><span class="sub">${l.dur ? l.dur + ' min · ' : ''}${fmtDate(l.d)}</span></div>`).join('')}</div></section>`;
   return h + '</main>';
 }
 function renderSession() {
-  const s = D.sess, w = wById(s.wid);
+  const s = D.sess, w = wById(s.wid), sn = splitName(w);
   const total = w.ex.reduce((a, e) => a + e.s, 0), done = w.ex.reduce((a, e, i) => a + (s.sets[i] || []).slice(0, e.s).filter(Boolean).length, 0);
-  let h = topbar(w.name, 'Treino em andamento', null) + `<main class="wrap view"><div class="prog"><div class="bar"><span style="transform:scaleX(${total ? done / total : 0})"></span></div><b class="num" id="cnt">${done}/${total}</b><span class="chip num" id="clock">${fmtT(Math.floor((Date.now() - s.start) / 1000))}</span></div>
+  let h = topbar() + `<main class="wrap view"><div class="ph"><span class="eyebrow" style="color:var(--fg);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px">Treino em andamento</span><h1 class="wt" style="font-size:26px">${esc(sn.t)}</h1><p class="ws" style="font-size:17px;font-weight:600">${esc(sn.s)}</p></div><div class="prog"><div class="bar"><span style="transform:scaleX(${total ? done / total : 0})"></span></div><b class="num" id="cnt">${done}/${total}</b><span class="pillt num" id="clock">${fmtT(Math.floor((Date.now() - s.start) / 1000))}</span></div>
   <p class="tiny">Toque na série quando terminar: o descanso começa sozinho. Toque na foto para ver a execução.</p>`;
   h += w.ex.map((e, i) => {
     const x = EX[e.x] || { n: e.x }; const sets = s.sets[i] || []; const c = sets.slice(0, e.s).filter(Boolean).length; const last = D.loads[e.x];
@@ -300,17 +354,23 @@ function renderSession() {
 function startSession(id) { D.sess = { wid: id, start: Date.now(), sets: {}, kg: {} }; saveD(); go('hoje'); }
 
 /* ---------- Treinos ---------- */
+function wFig(w) {
+  const p = new Set(), sc = new Set(); w.ex.forEach(e => { const x = EX[e.x]; if (!x) return; x.p.forEach(m => p.add(m)); x.s.forEach(m => sc.add(m)); });
+  p.forEach(m => sc.delete(m)); return `<div class="wk-fig" aria-hidden="true">${bodySvg([...p], [...sc])}</div>`;
+}
 function renderTreinos() {
   const nw = nextW();
-  let h = topbar('Meus treinos', P.name) + '<main class="wrap view">';
+  let h = topbar() + '<main class="wrap view">' + pageHead('Meus Treinos', { accent: 'Treinos' });
   if (!D.workouts.length) {
     h += `<div class="empty">${I.dumb}<p>Você ainda não tem treinos.</p></div><div class="stack"><button type="button" class="btn pri" data-act="apply" data-m="${planMonth()}">${I.spark}Usar o plano do mês ${planMonth()}</button><button type="button" class="btn" data-act="new-w">${I.plus}Montar do zero</button></div>`;
   } else {
-    h += `<p class="sub" style="margin-top:12px">Os treinos seguem em sequência. O app sempre mostra o próximo em Hoje, sem recomeçar na segunda-feira.</p>`;
-    h += D.workouts.map((w, i) => `<div class="wk-card"><div class="row"><span class="badge${w === nw ? ' next' : ''}">${i + 1}</span><div class="grow"><h4>${esc(w.name)}</h4><div class="sub">${w.ex.length} exercícios · ~${estMin(w)} min${w.plan ? ` · plano mês ${w.plan}` : ''}${w === nw ? ' · <b style="color:var(--fg)">próximo</b>' : ''}</div></div></div>
-      <div class="chips">${wMuscles(w).slice(0, 5).map(g => `<span class="chip">${GNAME[g]}</span>`).join('')}</div>
-      <div class="row" style="margin-top:12px"><button type="button" class="btn sm" data-act="edit-w" data-id="${w.id}">${I.edit}Editar</button><button type="button" class="btn sm pri" data-act="start" data-id="${w.id}">${I.play}Começar</button><span class="grow"></span><button type="button" class="icon-btn" data-act="w-up" data-i="${i}" aria-label="Mover para cima" ${i === 0 ? 'disabled' : ''}>${I.up}</button><button type="button" class="icon-btn" data-act="w-down" data-i="${i}" aria-label="Mover para baixo" ${i === D.workouts.length - 1 ? 'disabled' : ''}>${I.down}</button></div></div>`).join('');
-    h += `<div class="stack" style="margin-top:14px"><button type="button" class="btn" data-act="new-w">${I.plus}Novo treino</button></div>`;
+    h += `<p class="sub" style="margin-top:8px">Os treinos seguem em sequência. O app sempre mostra o próximo em Hoje, sem recomeçar na segunda-feira.</p>`;
+    h += `<div class="row" style="justify-content:flex-end;margin:-6px 0 6px"><button type="button" class="linkb" data-act="w-reorder">${st.reorder ? 'Pronto' : 'Reordenar'}</button></div>`;
+    h += D.workouts.map((w, i) => { const sn = splitName(w), nx = w === nw;
+      const ord = st.reorder ? `<div class="wk-ord"><button type="button" class="icon-btn" data-act="w-up" data-i="${i}" aria-label="Mover para cima" ${i === 0 ? 'disabled' : ''}>${I.up}</button><button type="button" class="icon-btn" data-act="w-down" data-i="${i}" aria-label="Mover para baixo" ${i === D.workouts.length - 1 ? 'disabled' : ''}>${I.down}</button></div>` : I.chev.replace('class="chev"', 'class="wk-chev"');
+      return `<div class="wk-card${nx ? ' next' : ''}" ${st.reorder ? '' : `data-act="edit-w" data-id="${w.id}" role="button" tabindex="0"`}>${st.reorder ? '' : wFig(w)}<div class="row"><span class="badge">${esc(letterOf(w, i))}</span><div class="grow" style="padding-right:${st.reorder ? 90 : 30}px"><h4 class="wt">${esc(sn.t)}</h4><p class="ws" style="margin:0">${esc(sn.s)}</p></div></div>
+      <div class="meta"><span>${I.dumb}${w.ex.length} exercícios</span><i></i><span>${I.clock}~${estMin(w)} min</span>${nx ? '<span class="pill-next">Próximo</span>' : ''}</div>${ord}</div>`; }).join('');
+    h += `<div class="stack" style="margin-top:14px"><button type="button" class="btn block" data-act="new-w">${I.plus}Novo treino</button></div>`;
     h += `<h3>Equilíbrio da semana</h3><p class="sub">Séries por semana em cada grupo muscular, treinando ${P.days}x. Para iniciantes, a faixa tracejada (6 a 12 séries) é um bom alvo.</p><div class="card">${volumeBars()}</div>`;
   }
   return h + '</main>';
@@ -328,7 +388,7 @@ function volumeBars() {
 function renderEditor() {
   const w = wById(st.arg); if (!w) { setTimeout(() => go('treinos'), 0); return ''; }
   const inW = new Set(w.ex.map(e => e.x));
-  let h = topbar(w.name || 'Novo treino', 'Editar treino', 'treinos') + `<main class="wrap view"><div class="field" style="margin-top:12px"><label for="w-name">Nome do treino</label><input class="inp" id="w-name" maxlength="40" value="${esc(w.name)}" data-wname="${w.id}" placeholder="Ex.: Treino A · Peito e tríceps"></div>`;
+  let h = topbar('treinos') + '<main class="wrap view">' + pageHead(w.name || 'Novo treino', { eyebrow: 'Editar treino' }) + `<div class="field" style="margin-top:12px"><label for="w-name">Nome do treino</label><input class="inp" id="w-name" maxlength="40" value="${esc(w.name)}" data-wname="${w.id}" placeholder="Ex.: Treino A · Peito e tríceps"></div>`;
   h += `<h3>Exercícios <span class="sub" style="font:500 14px var(--body);text-transform:none">${w.ex.length} · ~${estMin(w)} min</span></h3>`;
   if (!w.ex.length) h += `<div class="empty">${I.dumb}<p>Nenhum exercício ainda. Adicione pela biblioteca ou use as sugestões abaixo.</p></div>`;
   h += w.ex.map((e, i) => `<div class="ed-ex"><div class="xr" data-act="ex" data-id="${e.x}" role="button" tabindex="0">${thumb(e.x)}<div class="tx"><b>${i + 1}. ${esc(exName(e.x))}</b><small>${(EX[e.x]?.p || []).map(m => MPT[m]).join(', ')}</small></div></div>
@@ -349,7 +409,7 @@ function renderEditor() {
     h += `<p class="sub">Grupos com menos de 6 séries por semana somando todos os seus treinos. Toque em + para adicionar a este treino.</p>`;
     h += missing.slice(0, 4).map(g => { const opts = (SUG[g] || []).filter(id => !inW.has(id) && EX[id]).slice(0, 2); if (!opts.length) return ''; return `<div class="sug-g"><span>${GNAME[g]}</span><span class="chip warn">${Math.round(v[g] || 0)} séries/sem</span></div><div class="sug">${opts.map(id => `<div class="xr" data-act="ex" data-id="${id}" role="button" tabindex="0">${thumb(id)}<div class="tx"><b>${esc(exName(id))}</b><small>${LVN[EX[id].l]} · ${EQN[EX[id].e]}</small></div><button type="button" class="icon-btn add" data-act="sug-add" data-x="${id}" aria-label="Adicionar">${I.plus}</button></div>`).join('')}</div>`; }).join('');
   } else h += `<div class="note">Sua semana está equilibrada: todos os grupos principais têm pelo menos 6 séries por semana.</div>`;
-  h += `<div class="stack" style="margin-top:22px"><button type="button" class="btn" data-act="start" data-id="${w.id}" ${w.ex.length ? '' : 'disabled'}>${I.play}Começar este treino</button><button type="button" class="btn ghost danger" data-act="w-del" data-id="${w.id}">${I.trash}Excluir treino</button></div></main>`;
+  h += `<div class="stack" style="margin-top:22px"><button type="button" class="btn pri" data-act="start" data-id="${w.id}" ${w.ex.length ? '' : 'disabled'}>${I.play}Iniciar treino</button><button type="button" class="btn ghost danger" data-act="w-del" data-id="${w.id}">${I.trash}Excluir treino</button></div></main>`;
   return h;
 }
 function newWorkout() { const n = D.workouts.length; const w = { id: uid(), name: 'Treino ' + String.fromCharCode(65 + n % 26), plan: 0, ex: [] }; D.workouts.push(w); saveD(); go('treino', w.id); }
@@ -383,7 +443,7 @@ function libList(list) {
 }
 function renderLib() {
   const list = libFilter(); const pw = st.pick ? wById(st.pick) : null;
-  let h = topbar(pw ? 'Adicionar exercícios' : 'Exercícios', pw ? pw.name : `${EXS.length} exercícios`, pw ? 'pickdone' : null) + `<main class="wrap view"><div class="lib-tools"><div class="search">${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>'}<input class="inp" type="search" id="q" placeholder="Buscar: supino, glúteo, polia…" value="${esc(st.q)}" enterkeyhint="search" autocomplete="off"></div>
+  let h = topbar(pw ? 'pickdone' : null) + '<main class="wrap view">' + pageHead(pw ? 'Adicionar exercícios' : 'Exercícios', { sub: pw ? pw.name : '' }) + `<div class="lib-tools"><div class="search">${I.search}<input class="inp" type="search" id="q" placeholder="Buscar: supino, glúteo, polia…" value="${esc(st.q)}" enterkeyhint="search" autocomplete="off"></div>
   <div class="scroller" style="margin-top:10px">${[['', 'Todos']].concat(GROUPS.map(g => [g[0], g[1]])).map(([k, l]) => `<button type="button" class="fchip" data-act="f-g" data-v="${k}" aria-pressed="${st.g === k}">${l}</button>`).join('')}</div>
   <div class="row" style="margin-top:8px;gap:8px"><select class="inp" id="f-eq" style="height:40px;font-size:14px" aria-label="Equipamento"><option value="">Qualquer equipamento</option>${Object.entries(EQN).map(([k, l]) => `<option value="${k}" ${st.eq === k ? 'selected' : ''}>${l}</option>`).join('')}</select><select class="inp" id="f-cat" style="height:40px;font-size:14px;max-width:150px" aria-label="Tipo">${Object.entries(CATN).map(([k, l]) => `<option value="${k}" ${st.cat === k ? 'selected' : ''}>${l}</option>`).join('')}<option value="" ${!st.cat ? 'selected' : ''}>Todos os tipos</option></select></div>
   <div class="scroller" style="margin-top:8px"><button type="button" class="fchip" data-act="f-beg" aria-pressed="${st.beg}">Para iniciante</button><button type="button" class="fchip" data-act="f-pt" aria-pressed="${st.pt}">Passo a passo em português</button></div></div>
@@ -431,11 +491,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet'
 /* ---------- Plano ---------- */
 function renderPlano() {
   const cur = planMonth(); const m = st.planM || cur; const p = PLANO[m - 1];
-  let h = topbar('Plano iniciante', '6 meses, um degrau por mês') + `<main class="wrap view"><section class="sec"><div class="months" role="group" aria-label="Mês do plano">${PLANO.map(x => `<button type="button" data-act="plan-m" data-m="${x.mes}" aria-pressed="${x.mes === m}" class="${x.mes === cur ? 'cur' : ''}"><b>${x.mes}</b><small>${x.mes === cur ? 'Atual' : 'Mês'}</small></button>`).join('')}</div>
+  let h = topbar() + '<main class="wrap view">' + pageHead('Plano Iniciante', { accent: 'Iniciante', sub: '6 meses, um degrau por mês' }) + `<section class="sec" style="padding-top:12px"><div class="months" role="group" aria-label="Mês do plano">${PLANO.map(x => `<button type="button" data-act="plan-m" data-m="${x.mes}" aria-pressed="${x.mes === m}" class="${x.mes === cur ? 'cur' : ''}"><b>${x.mes}</b><small>${x.mes === cur ? 'Atual' : 'Mês'}</small></button>`).join('')}</div>
   <div class="timeline">${PLANO.map(x => `<i class="${x.mes <= cur ? 'on' : ''}"></i>`).join('')}</div><p class="tiny">Você está no mês ${cur}. Começou em ${fmtDate(P.start)}/${P.start.slice(0, 4)}.</p></section>
-  <section class="sec"><span class="eyebrow">Mês ${m}</span><h2>${esc(p.titulo)}</h2><p class="sub" style="font-weight:600;color:var(--fg)">${esc(p.divisao)}</p><p>${esc(p.objetivo)}</p>
-  <div class="card"><ul class="plain">${p.regras.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div></section>
-  <section class="sec"><h3 style="margin-top:4px">Treinos do mês</h3>${p.treinos.map(t => `<div class="pw"><h4>${esc(t.nome)}</h4>${t.ex.map(([x, s, r]) => `<button type="button" class="pw-l" data-act="ex" data-id="${x}"><img src="${imgUrl(x)}" alt="" loading="lazy"><span>${esc(exName(x))}</span><em>${s} × ${esc(r)}</em></button>`).join('')}</div>`).join('')}</section>
+  <section class="sec"><span class="eyebrow">Mês ${m}</span><h2 style="font-size:26px">${esc(p.titulo)}</h2><p class="sub" style="font-weight:600;color:var(--fg)">${esc(p.divisao)}</p><p>${esc(p.objetivo)}</p>
+  <div class="card"><ul class="checks">${p.regras.map(r => `<li>${I.chk}<span>${esc(r)}</span></li>`).join('')}</ul></div></section>
+  <section class="sec"><h3 style="margin-top:4px">Treinos do Mês</h3>${p.treinos.map((t, ti) => { const wl = { name: t.nome, ex: t.ex.map(([x, s, r, d]) => ({ x, s, r, d })) }, sn = splitName(wl); return `<details class="pw"><summary><span class="badge">${esc(letterOf(wl, ti))}</span><div><b>${esc(sn.t)}</b><small>${esc(sn.s)}</small></div>${I.chev}</summary><div class="pw-b">${t.ex.map(([x, s, r]) => `<button type="button" class="pw-l" data-act="ex" data-id="${x}"><img src="${imgUrl(x)}" alt="" loading="lazy"><span>${esc(exName(x))}</span><em>${s} × ${esc(r)}</em></button>`).join('')}</div></details>`; }).join('')}</section>
   <div class="stack" style="margin-top:16px"><button type="button" class="btn pri" data-act="apply-ask" data-m="${m}">${I.spark}Usar o mês ${m} nos meus treinos</button>${m !== cur ? `<button type="button" class="btn" data-act="set-month" data-m="${m}">Marcar mês ${m} como o meu mês atual</button>` : ''}</div>
   <h3>Como progredir</h3><div class="card"><ol class="steps"><li><b>Dupla progressão:</b> quando fizer o número máximo de repetições em todas as séries com boa técnica, suba um pouco a carga (1 a 2 kg nos braços, 2 a 5 kg nas pernas).</li><li>Não conseguiu o mínimo da faixa? Mantenha ou reduza a carga.</li><li>Avance de mês quando treinou pelo menos 10 vezes no mês atual. Se faltou muito, repita o mês.</li><li>Dor articular ou cansaço que não passa: semana mais leve (metade das séries) e fale com um profissional.</li></ol></div>
   <p class="tiny" style="margin-top:12px">O plano é um ponto de partida para adultos saudáveis. Ajuste com o professor da academia à sua técnica, mobilidade e condições de saúde.</p></main>`;
@@ -452,15 +512,21 @@ function askApply(m) {
 /* ---------- Perfil ---------- */
 function renderPerfil() {
   const m = planMonth(); const total = D.log.length;
-  return topbar('Perfil') + `<main class="wrap view"><div class="prof-h"><label class="av-edit" for="pf-photo" aria-label="${P.photo ? 'Trocar foto de perfil' : 'Adicionar foto de perfil'}"><span class="av lg${avCls(P)}" style="${avStyle(P)}">${avTxt(P)}</span><span class="av-cam">${I.cam}</span></label><div class="grow"><h2>${esc(P.name)}</h2><div class="sub">${total} treino${total === 1 ? '' : 's'} registrado${total === 1 ? '' : 's'} · mês ${m} do plano</div><div class="row av-acts"><label class="linkb" for="pf-photo">${P.photo ? 'Trocar foto' : 'Adicionar foto'}</label>${P.photo ? '<button type="button" class="linkb danger-t" data-act="pf-photo-del">Remover foto</button>' : ''}</div></div></div>
+  const av = `<span class="av lg${avCls(P)}" style="${avStyle(P)}">${avTxt(P)}</span><span class="av-cam">${I.cam}</span>`;
+  return topbar() + `<main class="wrap view">${pageHead('Perfil')}<div class="prof-h">${P.photo ? `<button type="button" class="av-edit" data-act="pf-photo-menu" aria-label="Foto de perfil">${av}</button>` : `<label class="av-edit" for="pf-photo" aria-label="Adicionar foto de perfil">${av}</label>`}<div class="grow"><h2>${esc(P.name)}</h2><div class="sub">${total} treino${total === 1 ? '' : 's'} registrado${total === 1 ? '' : 's'} · mês ${m} do plano</div></div></div>
   <input type="file" id="pf-photo" accept="image/*" hidden>
-  <section class="sec"><div class="stack"><div class="field"><label for="pf-name">Nome</label><input class="inp" id="pf-name" maxlength="24" value="${esc(P.name)}"></div>
+  <section class="sec"><div class="stack"><div class="field"><label for="pf-name">Nome</label><div class="inp-wrap"><input class="inp" id="pf-name" maxlength="24" value="${esc(P.name)}">${I.edit}</div></div>
   <div class="field"><span class="lbl-s">Dias por semana</span><div class="seg">${[2, 3, 4, 5, 6].map(n => `<button type="button" data-act="pf-days" data-v="${n}" aria-pressed="${P.days === n}">${n}</button>`).join('')}</div></div>
-  <div class="field"><span class="lbl-s">Cor</span><div class="colors">${COLORS.map(c => `<button type="button" data-act="pf-color" data-c="${c}" style="--c:${c}" aria-label="Cor" aria-pressed="${P.color === c}"></button>`).join('')}</div></div></div></section>
+  <div class="field"><span class="lbl-s">Cor do app</span><div class="colors">${COLORS.map(c => `<button type="button" data-act="pf-color" data-c="${c}" style="--c:${c}" aria-label="Cor do app" aria-pressed="${cmap(P.color) === c}"></button>`).join('')}</div></div></div></section>
   <h3>Acompanhamento</h3><div class="menu"><button type="button" data-dgo="progresso">${I.cal}Peso e resumo da dieta${I.chev}</button><button type="button" data-go="shape">${I.cam}Shape: fotos de evolução${I.chev}</button><button type="button" data-go="guia">${I.drop}Proteína e recuperação${I.chev}</button></div>
   <h3>Conta neste aparelho</h3><div class="menu"><button type="button" data-act="pin-set">${I.lock}${P.pin ? 'Trocar ou remover PIN' : 'Criar PIN de acesso'}${I.chev}</button><button type="button" data-act="switch">${I.swap}Trocar de perfil${I.chev}</button><button type="button" data-act="export">${I.dl}Exportar backup${I.chev}</button><label class="mi" for="imp">${I.ul}Importar backup${I.chev}</label><button type="button" class="danger" data-act="del-prof">${I.trash}Excluir este perfil</button></div>
   <input type="file" id="imp" accept="application/json,.json" hidden>
   <p class="tiny" style="margin-top:12px">Os perfis ficam guardados só neste aparelho e navegador. O PIN evita que outra pessoa abra seu perfil por engano, mas não é uma senha forte. Para usar em outro celular, exporte o backup e importe lá.</p></main>`;
+}
+function openPhotoMenu() {
+  $('shIn').innerHTML = `<div class="sh-h"><div class="grow"><span class="eyebrow">Perfil</span><h3>Foto de perfil</h3></div><button type="button" class="icon-btn" data-close aria-label="Fechar">${I.close}</button></div>
+  <div class="stack"><label class="btn" for="pf-photo" data-close>${I.cam}Trocar foto</label><button type="button" class="btn danger" data-act="pf-photo-del" data-close-after="1">${I.trash}Remover foto</button><button type="button" class="btn ghost" data-close>Cancelar</button></div>`;
+  showSheet();
 }
 function openPinSheet() {
   $('shIn').innerHTML = `<div class="sh-h"><div class="grow"><span class="eyebrow">Acesso</span><h3>${P.pin ? 'Trocar PIN' : 'Criar PIN'}</h3></div><button type="button" class="icon-btn" data-close aria-label="Fechar">${I.close}</button></div>
@@ -478,14 +544,14 @@ async function importBackup(file) {
   try {
     const j = JSON.parse(await file.text()); if (j.app !== 'treino-trinca' || !j.root) throw 0;
     let n = 0; j.root.profiles.forEach(p => { const i = root.profiles.findIndex(x => x.id === p.id); if (i >= 0) root.profiles[i] = p; else root.profiles.push(p); if (j.data[p.id]) LS.set(dataKey(p.id), j.data[p.id]); if (j.dieta && j.dieta[p.id]) LS.set(NKEY(p.id), j.dieta[p.id]); n++; });
-    saveRoot(); dietReset(); if (P) useProfile(P.id); toast(`${n} perfil(s) importado(s).`); render();
+    fixColors(); saveRoot(); dietReset(); if (P) useProfile(P.id); toast(`${n} perfil(s) importado(s).`); render();
   } catch (e) { toast('Arquivo de backup inválido.'); }
 }
 
 /* ---------- Guia: proteína ---------- */
 function renderGuia() {
   const kg = P.peso || '';
-  return topbar('Proteína e recuperação', '', 'perfil') + `<main class="wrap view"><section class="sec"><span class="eyebrow">Proteger o músculo</span><h2>Proteína</h2><p>Treino faz o estímulo, mas quem constrói o músculo é a alimentação, o sono e o descanso.</p>
+  return topbar('perfil') + '<main class="wrap view">' + pageHead('Proteína e recuperação', { eyebrow: 'Proteger o músculo' }) + `<section class="sec" style="padding-top:6px"><h2>Proteína</h2><p>Treino faz o estímulo, mas quem constrói o músculo é a alimentação, o sono e o descanso.</p>
   <div class="card"><div class="row"><label for="peso" style="font-weight:600">Seu peso</label><input class="inp" id="peso" type="number" inputmode="decimal" min="30" max="250" step="0.5" placeholder="80" value="${esc(kg)}" style="width:110px"><span class="sub">kg</span></div><div class="calc" id="calc"></div><p class="tiny" style="margin:8px 0 0">Com bastante gordura para perder? Use o peso-alvo na conta.</p></div>
   <h3>Na prática</h3><ul class="plain"><li>Divida em <b>3 a 4 refeições de 30 a 45 g</b> de proteína.</li><li>Fontes fáceis: ovos, frango, carne, peixe, iogurte, queijo cottage, whey.</li><li>Durma de 7 a 9 horas. É quando o corpo se recupera.</li><li>Beba água ao longo do dia e mais nos dias de treino.</li><li>Creatina monohidratada (3 a 5 g/dia) ajuda força e desempenho. Confirme com seu médico ou nutricionista.</li></ul></section>
   <section class="sec"><span class="eyebrow">Com acompanhamento</span><h2>Usa tirzepatida ou outro GLP-1?</h2><ul class="plain"><li>Com a fome menor, o maior risco é comer pouca proteína e perder músculo junto com a gordura. Coma a proteína primeiro.</li><li><b>Dose e ajustes são do seu médico.</b> Este app não substitui esse acompanhamento.</li><li>Perda alvo de 0,5 a 1% do peso por semana. Mais rápido que isso costuma levar músculo.</li><li>Coma algo com proteína e carboidrato 1 a 2 h antes do treino.</li></ul>
@@ -504,7 +570,7 @@ const IDB = {
 const POSES = [['frente', 'Frente'], ['lado', 'Lado'], ['costas', 'Costas']];
 let shp = { draft: {}, a: null, b: null }, urls = [];
 const blobUrl = b => { const u = URL.createObjectURL(b); urls.push(u); return u; };
-function renderShape() { return topbar('Shape', 'Fotos de evolução', 'perfil') + '<main class="wrap view" id="shapeMain"><p class="sub" style="margin-top:14px">Carregando…</p></main>'; }
+function renderShape() { return topbar('perfil') + '<main class="wrap view">' + pageHead('Shape', { sub: 'Fotos de evolução' }) + '<div id="shapeMain"><p class="sub" style="margin-top:14px">Carregando…</p></div></main>'; }
 async function shapeList() { let list = await IDB.all(); const mine = []; for (const x of list) { if (!x.pid && root.legacy) { x.pid = root.legacy; await IDB.put(x); } if (x.pid === P.id) mine.push(x); } return mine; }
 async function fillShape() {
   urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
@@ -578,6 +644,7 @@ document.addEventListener('click', async ev => {
     case 'ex': openEx(ds.id); break;
     case 'new-w': newWorkout(); break;
     case 'edit-w': go('treino', ds.id); break;
+    case 'w-reorder': st.reorder = !st.reorder; render(); break;
     case 'w-up': case 'w-down': { const i = +ds.i, j = a === 'w-up' ? i - 1 : i + 1; const nw = nextW(); [D.workouts[i], D.workouts[j]] = [D.workouts[j], D.workouts[i]]; D.seq = D.workouts.indexOf(nw); saveD(); render(); break; }
     case 'w-del': { if (!confirmSoft(b, 'Toque de novo para excluir')) return; const nw = nextW(); D.workouts = D.workouts.filter(w => w.id !== ds.id); D.seq = Math.max(0, D.workouts.indexOf(nw)); if (D.sess && D.sess.wid === ds.id) D.sess = null; saveD(); go('treinos'); break; }
     case 's-inc': case 's-dec': { const w = wById(st.arg); const e = w.ex[+ds.i]; e.s = Math.max(1, Math.min(10, e.s + (a === 's-inc' ? 1 : -1))); saveD(); render(); break; }
@@ -600,7 +667,8 @@ document.addEventListener('click', async ev => {
     case 'set-month': setPlanMonth(+ds.m); st.planM = null; toast(`Agora você está no mês ${ds.m}.`); render(); break;
     case 'pf-days': P.days = +ds.v; saveRoot(); render(); break;
     case 'pf-color': P.color = ds.c; saveRoot(); render(); break;
-    case 'pf-photo-del': delete P.photo; saveRoot(); toast('Foto removida.'); render(); break;
+    case 'pf-photo-menu': openPhotoMenu(); break;
+    case 'pf-photo-del': closeSheet(); delete P.photo; saveRoot(); toast('Foto removida.'); render(); break;
     case 'pin-set': openPinSheet(); break;
     case 'pin-save': { const v = ($('pin-new').value || '').trim(); if (!/^\d{4}$/.test(v)) { toast('Use 4 números.'); return; } P.pin = pinHash(P.id, v); saveRoot(); closeSheet(); toast('PIN salvo.'); render(); break; }
     case 'pin-remove': P.pin = null; saveRoot(); closeSheet(); toast('PIN removido.'); render(); break;
@@ -621,7 +689,7 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q') { clearTimeout(qT); qT = setTimeout(() => { st.q = t.value; st.lim = 40; refreshLib(); }, 120); return; }
   if (t.dataset.kg != null && D.sess) { D.sess.kg[+t.dataset.kg] = t.value; saveD(); return; }
-  if (t.dataset.wname) { const w = wById(t.dataset.wname); w.name = t.value; saveD(); const h1 = document.querySelector('.top h1'); if (h1) h1.lastChild.textContent = t.value || 'Novo treino'; return; }
+  if (t.dataset.wname) { const w = wById(t.dataset.wname); w.name = t.value; saveD(); const h1 = document.querySelector('.ph h1'); if (h1) h1.textContent = t.value || 'Novo treino'; return; }
   if (t.dataset.rep != null) { wById(st.arg).ex[+t.dataset.rep].r = t.value; saveD(); return; }
   if (t.id === 'pf-name') { const v = t.value.trim(); if (v) { P.name = v; saveRoot(); } return; }
   if (t.id === 'peso') { P.peso = t.value; saveRoot(); calcProt(); return; }

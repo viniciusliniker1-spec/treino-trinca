@@ -105,13 +105,14 @@ function renderDieta() {
 }
 function ring(val, max) {
   const r = 46, c = 2 * Math.PI * r, k = max ? Math.min(1, val / max) : 0, over = max && val > max;
-  return `<svg class="ring" viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="${r}" class="rb"/>${k > 0 ? `<circle cx="54" cy="54" r="${r}" class="rf${over ? ' over' : ''}" stroke-dasharray="${(k * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 54 54)"/>` : ''}</svg>`;
+  return `<svg class="ring" viewBox="0 0 108 108" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient></defs><circle cx="54" cy="54" r="${r}" class="rb"/>${k > 0 ? `<circle cx="54" cy="54" r="${r}" class="rf${over ? ' over' : ''}" stroke-dasharray="${(k * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 54 54)"/>` : ''}</svg>`;
 }
-function mbar(label, v, t, cls) { const k = t ? Math.min(1, v / t) : 0; return `<div class="mb ${cls}"><div class="row"><b>${label}</b><span class="grow"></span><span class="num">${n0(v)}${t ? ` <em>/ ${n0(t)} g</em>` : ' g'}</span></div><div class="mb-b"><span style="transform:scaleX(${k})"></span></div></div>`; }
+function mbar(label, v, t, cls) { const k = t ? Math.min(1, v / t) : 0; return `<div class="mb ${cls}"><div class="row">${{ p: I.dumb, c: I.flame, g: I.drop }[cls] || ''}<b>${label}</b><span class="grow"></span><span class="num">${n0(v)}${t ? ` <em>/ ${n0(t)} g</em>` : ' g'}</span></div><div class="mb-b"><span style="transform:scaleX(${k})"></span></div></div>`; }
 function itemRow(i, act, extra = '') {
   const t = mac(i.v, i.g);
   return `<button type="button" class="fi" data-dact="${act}" data-id="${i.id}"${extra}><div class="grow"><b>${esc(i.n)}</b><small>${esc(qtyTxt(i))} · P ${n0(t[1])} · C ${n0(t[2])} · G ${n0(t[3])}</small></div><span class="num">${n0(t[0])}</span></button>`;
 }
+const dMealIcon = mi => [I.cup, I.fork, I.apple, I.layers, I.moon][mi] || I.fork;
 const qtyTxt = i => i.u > 0 && i.ul ? `${n1(i.q)} × ${i.ul} (${n0(i.g)} g)` : `${n0(i.g)} ${i.uu || 'g'}`;
 function summaryCard(tot, t, pre = '') {
   if (!t) return `<div class="card"><span class="eyebrow">Comece aqui</span><h2>Defina sua meta</h2><p class="sub">Calculamos calorias, proteína, carboidrato e gordura pelo seu peso, altura, idade, treinos da semana e objetivo (trincar, manter ou ganhar).</p><button type="button" class="btn pri block" data-dgo="metas">${I.spark}Calcular minhas metas</button>${pre}</div>`;
@@ -123,18 +124,18 @@ function summaryCard(tot, t, pre = '') {
 function renderDiario() {
   const d = ns.date || today(); const n = nd(); const day = dayOf(d, false); const t = metas(); const tot = sumItems(day.it);
   const treino = D.log.filter(l => l.d === d);
-  let h = topbar('Dieta', P.name) + `<main class="wrap view"><div class="dnav"><button type="button" class="icon-btn" data-dact="day" data-v="-1" aria-label="Dia anterior">${I.back}</button><button type="button" class="dnav-d" data-dact="day" data-v="0"><b>${dLabel(d)}</b><small>${new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}</small></button><button type="button" class="icon-btn" data-dact="day" data-v="1" aria-label="Próximo dia" style="transform:scaleX(-1)">${I.back}</button></div>`;
+  let h = topbar() + '<main class="wrap view">' + pageHead('Dieta') + `<div class="dnav"><button type="button" class="icon-btn" data-dact="day" data-v="-1" aria-label="Dia anterior">${I.back}</button><button type="button" class="dnav-d" data-dact="day" data-v="0"><b>${dLabel(d)}</b><small>${new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })}</small></button><button type="button" class="icon-btn" data-dact="day" data-v="1" aria-label="Próximo dia" style="transform:scaleX(-1)">${I.back}</button></div>`;
   h += `<section class="sec" style="padding-top:8px">${summaryCard(tot, t, treino.length ? `<div class="chips" style="margin-top:12px"><span class="chip ok">${I.dumb}Dia de treino: ${esc(treino[0].name)}</span></div>` : '')}</section>`;
   const yday = n.days[addDays(d, -1)];
   h += MEALS.map((m, mi) => {
     const its = day.it.filter(i => i.m === mi); const k = sumItems(its)[0];
     const copy = !its.length && yday && yday.it.some(i => i.m === mi);
-    return `<section class="meal"><div class="meal-h"><h4>${m}</h4><span class="num sub">${its.length ? n0(k) + ' kcal' : ''}</span><button type="button" class="btn sm" data-dact="add" data-m="${mi}" aria-label="Adicionar em ${m}">${I.plus}Adicionar</button></div>
+    return `<section class="meal"><div class="meal-h">${dMealIcon(mi)}<h4>${m}</h4><span class="num sub">${its.length ? n0(k) + ' kcal' : ''}</span><button type="button" class="btn sm" data-dact="add" data-m="${mi}" aria-label="Adicionar em ${m}">${I.plus}Adicionar</button></div>
     ${its.map(i => itemRow(i, 'item')).join('')}${copy ? `<button type="button" class="linkb" data-dact="copy-meal" data-m="${mi}">Repetir o ${m.toLowerCase()} de ontem</button>` : ''}</section>`;
   }).join('');
   const agua = day.agua || 0, am = t ? t.agua : 2500;
-  h += `<section class="meal"><div class="meal-h"><h4>Água</h4><span class="num sub">${n1(agua / 1000)} de ${n1(am / 1000)} L</span></div><div class="cups">${[...Array(Math.max(8, Math.ceil(am / 250)))].map((_, i) => `<i class="${i < agua / 250 ? 'on' : ''}"></i>`).join('')}</div>
-  <div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-dact="agua" data-v="-250" aria-label="Tirar 250 ml">−</button><button type="button" class="btn sm grow" data-dact="agua" data-v="250">${I.drop}+ 250 ml</button><button type="button" class="btn sm grow" data-dact="agua" data-v="500">+ 500 ml</button></div></section>`;
+  h += `<section class="meal"><div class="meal-h">${I.drop}<h4>Água</h4><span class="num sub">${n1(agua / 1000)} de ${n1(am / 1000)} L</span></div><div class="cups">${[...Array(Math.max(8, Math.ceil(am / 250)))].map((_, i) => `<i class="${i < agua / 250 ? 'on' : ''}"></i>`).join('')}</div>
+  <div class="row agua"><button type="button" class="btn sm" data-dact="agua" data-v="-250" aria-label="Tirar 250 ml">−</button><button type="button" class="btn sm grow" data-dact="agua" data-v="250">${I.drop}+ 250 ml</button><button type="button" class="btn sm grow" data-dact="agua" data-v="500">+ 500 ml</button></div></section>`;
   const planos = n.planos;
   h += `<h3>Atalhos</h3><div class="menu">${planos.length ? `<button type="button" data-dact="apply-ask">${I.spark}Aplicar uma dieta montada neste dia${I.chev}</button>` : ''}<button type="button" data-dgo="planos">${I.edit}Minhas dietas (montar plano de refeições)${I.chev}</button><button type="button" data-dgo="progresso">${I.cal}Peso e resumo da semana${I.chev}</button><button type="button" data-dgo="metas">${I.user}Metas e cálculo${I.chev}</button>${n.days[addDays(d, -1)]?.it.length ? `<button type="button" data-dact="copy-day">${I.swap}Copiar tudo do dia anterior${I.chev}</button>` : ''}${day.it.length ? `<button type="button" data-dact="save-plan">${I.dl}Salvar este dia como dieta${I.chev}</button>` : ''}</div>
   <p class="tiny" style="margin-top:12px">Alimentos: Tabela Brasileira de Composição de Alimentos (TACO, 4ª ed., NEPA/UNICAMP). Produtos industrializados: Open Food Facts (precisa de internet). Medidas caseiras são aproximadas: pese quando puder.</p></main>`;
@@ -285,7 +286,7 @@ function renderMetas(keep) {
   const n = nd(); const m = Object.assign(defaultMeta(), n.meta || {}); ns.mdraft = m; const peso = pesoAtual();
   if (!keep && peso > 0) m.peso = String(peso).replace('.', ',');
   const seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button type="button" data-dact="mset" data-k="${k}" data-v="${v}" aria-pressed="${String(m[k]) === String(v)}">${l}</button>`).join('')}</div>`;
-  let h = topbar('Metas', 'Dieta', 'dieta') + `<main class="wrap view"><form id="mForm" class="stack" style="margin-top:12px" autocomplete="off">
+  let h = topbar('dieta') + '<main class="wrap view">' + pageHead('Metas', { eyebrow: 'Dieta' }) + `<form id="mForm" class="stack" style="margin-top:12px" autocomplete="off">
   <div class="field"><span class="lbl-s">Sexo (para o cálculo do gasto)</span>${seg('sexo', [['m', 'Masculino'], ['f', 'Feminino']])}</div>
   <div class="cgrid"><div class="field"><label for="m-idade">Idade</label><input class="inp num" id="m-idade" inputmode="numeric" value="${esc(m.idade)}" placeholder="anos"></div><div class="field"><label for="m-alt">Altura (cm)</label><input class="inp num" id="m-alt" inputmode="numeric" value="${esc(m.alt)}" placeholder="175"></div>
   <div class="field"><label for="m-peso">Peso atual (kg)</label><input class="inp num" id="m-peso" inputmode="decimal" value="${esc(m.peso || '')}" placeholder="80"></div><div class="field"><label for="m-alvo">Peso meta (kg)</label><input class="inp num" id="m-alvo" inputmode="decimal" value="${esc(String(m.alvo || '').replace('.', ','))}" placeholder="opcional"></div></div>
@@ -346,7 +347,7 @@ function weeklyRate(pts) {
 }
 function renderProgresso() {
   const n = nd(); const pts = n.peso.slice(-90); const cur = pts[pts.length - 1]; const first = pts[0]; const rate = weeklyRate(pts); const t = metas(); const alvo = pnum(n.meta?.alvo);
-  let h = topbar('Peso e semana', 'Dieta', 'dieta') + `<main class="wrap view"><section class="sec"><form id="pForm" class="row"><input class="inp num grow" id="npeso" inputmode="decimal" placeholder="Peso de hoje (kg)" value="${cur && cur.d === today() ? esc(String(cur.kg).replace('.', ',')) : ''}"><button type="submit" class="btn pri">Salvar peso</button></form><p class="tiny">Pese de manhã, em jejum, depois do banheiro. Olhe a tendência, não o dia.</p></section>`;
+  let h = topbar('dieta') + '<main class="wrap view">' + pageHead('Peso e semana', { eyebrow: 'Dieta' }) + `<section class="sec"><form id="pForm" class="row"><input class="inp num grow" id="npeso" inputmode="decimal" placeholder="Peso de hoje (kg)" value="${cur && cur.d === today() ? esc(String(cur.kg).replace('.', ',')) : ''}"><button type="submit" class="btn pri">Salvar peso</button></form><p class="tiny">Pese de manhã, em jejum, depois do banheiro. Olhe a tendência, não o dia.</p></section>`;
   h += `<section class="sec"><div class="stats"><div class="stat"><small>Atual</small><b class="num">${cur ? n1(cur.kg) : '–'}</b><span>kg</span></div><div class="stat"><small>Desde ${first ? fmtDate(first.d) : 'início'}</small><b class="num">${cur && first ? (cur.kg - first.kg > 0 ? '+' : '') + n1(cur.kg - first.kg) : '–'}</b><span>kg</span></div><div class="stat"><small>Ritmo</small><b class="num">${rate == null ? '–' : (rate > 0 ? '+' : '') + n1(rate)}</b><span>${rate == null ? 'kg/semana' : `kg/sem · ${n1(Math.abs(rate) / cur.kg * 100)}%`}</span></div></div>
   ${rate != null && n.meta && n.meta.obj === 'perder' && !n.meta.manual ? `<p class="sub" style="margin-top:8px">${rate > -cur.kg * 0.003 ? 'Perda abaixo do planejado nas últimas semanas. Confira se está registrando tudo antes de cortar mais calorias.' : rate < -cur.kg * 0.012 ? 'Perda mais rápida que 1% por semana. Vale subir um pouco as calorias para proteger o músculo.' : 'Ritmo dentro do planejado. Siga assim.'}</p>` : ''}
   <div class="card" style="margin-top:10px">${weightChart(pts, alvo)}</div></section>`;
@@ -366,16 +367,16 @@ function renderProgresso() {
 function planCard(p, t) { const s = sumItems(p.it); return `<button type="button" class="wk-card dpl" data-dgo="p-${p.id}"><div class="row"><div class="grow"><h4>${esc(p.nome)}</h4><div class="sub">${p.it.length} alimentos · ${n0(s[0])} kcal · P ${n0(s[1])} · C ${n0(s[2])} · G ${n0(s[3])}</div></div>${I.chev}</div>${t ? `<div class="mb-b" style="margin-top:10px"><span style="transform:scaleX(${Math.min(1, s[0] / t.kcal)})"></span></div>` : ''}</button>`; }
 function renderPlanos() {
   const n = nd(); const t = metas();
-  let h = topbar('Minhas dietas', 'Plano de refeições', 'dieta') + `<main class="wrap view"><p class="sub" style="margin-top:12px">Monte a dieta uma vez (por exemplo, "Dia de treino" e "Dia de descanso") e aplique no diário com um toque. Depois é só ajustar o que mudou.</p>`;
+  let h = topbar('dieta') + '<main class="wrap view">' + pageHead('Minhas dietas', { eyebrow: 'Plano de refeições' }) + `<p class="sub" style="margin-top:12px">Monte a dieta uma vez (por exemplo, "Dia de treino" e "Dia de descanso") e aplique no diário com um toque. Depois é só ajustar o que mudou.</p>`;
   h += n.planos.length ? `<div class="stack">${n.planos.map(p => planCard(p, t)).join('')}</div>` : `<div class="empty">${I.edit}<p>Nenhuma dieta montada ainda.</p></div>`;
   return h + `<div class="stack" style="margin-top:14px"><button type="button" class="btn pri" data-dact="plan-new">${I.plus}Nova dieta</button></div></main>`;
 }
 function renderDietaPlano(id) {
   const n = nd(); const p = n.planos.find(x => x.id === id); if (!p) { setTimeout(() => go('dieta', 'planos'), 0); return ''; }
   const t = metas(); const tot = sumItems(p.it);
-  let h = topbar(p.nome, 'Montar dieta', 'dieta" data-dto="planos') + `<main class="wrap view"><div class="field" style="margin-top:12px"><label for="pl-name">Nome da dieta</label><input class="inp" id="pl-name" maxlength="40" value="${esc(p.nome)}" data-plan="${p.id}"></div>
+  let h = topbar('dieta" data-dto="planos') + '<main class="wrap view">' + pageHead(p.nome, { eyebrow: 'Montar dieta' }) + `<div class="field" style="margin-top:12px"><label for="pl-name">Nome da dieta</label><input class="inp" id="pl-name" maxlength="40" value="${esc(p.nome)}" data-plan="${p.id}"></div>
   <section class="sec">${summaryCard(tot, t)}</section>`;
-  h += MEALS.map((m, mi) => { const its = p.it.filter(i => i.m === mi); return `<section class="meal"><div class="meal-h"><h4>${m}</h4><span class="num sub">${its.length ? n0(sumItems(its)[0]) + ' kcal' : ''}</span><button type="button" class="btn sm" data-dact="padd" data-m="${mi}">${I.plus}Adicionar</button></div>${its.map(i => itemRow(i, 'pitem')).join('')}</section>`; }).join('');
+  h += MEALS.map((m, mi) => { const its = p.it.filter(i => i.m === mi); return `<section class="meal"><div class="meal-h">${dMealIcon(mi)}<h4>${m}</h4><span class="num sub">${its.length ? n0(sumItems(its)[0]) + ' kcal' : ''}</span><button type="button" class="btn sm" data-dact="padd" data-m="${mi}">${I.plus}Adicionar</button></div>${its.map(i => itemRow(i, 'pitem')).join('')}</section>`; }).join('');
   h += `<div class="stack" style="margin-top:16px"><button type="button" class="btn pri" data-dact="plan-apply" data-id="${p.id}">${I.spark}Aplicar no diário de ${dLabel(ns.date || today()).toLowerCase()}</button><button type="button" class="btn" data-dact="plan-dup" data-id="${p.id}">${I.swap}Duplicar</button><button type="button" class="btn ghost danger" data-dact="plan-del" data-id="${p.id}">${I.trash}Excluir dieta</button></div>
   ${t ? `<p class="tiny" style="margin-top:10px">Diferença para a meta: ${n0(tot[0] - t.kcal)} kcal · proteína ${n0(tot[1] - t.p)} g.</p>` : ''}</main>`;
   return h;
@@ -437,7 +438,7 @@ document.addEventListener('input', e => {
   if (t.id === 'nq') { ns.q = t.value; const l = $('nlist'); if (l) l.innerHTML = nlistHtml(); return; }
   if (t.id === 'nqty') { updPortion(); return; }
   if (t.closest && t.closest('#mForm')) { updMetaRes(); return; }
-  if (t.dataset.plan) { const p = nd().planos.find(x => x.id === t.dataset.plan); if (p) { p.nome = t.value || 'Dieta'; saveN(); const h1 = document.querySelector('.top h1'); if (h1) h1.lastChild.textContent = p.nome; } }
+  if (t.dataset.plan) { const p = nd().planos.find(x => x.id === t.dataset.plan); if (p) { p.nome = t.value || 'Dieta'; saveN(); const h1 = document.querySelector('.ph h1'); if (h1) h1.textContent = p.nome; } }
 });
 document.addEventListener('change', e => {
   const t = e.target; if (!P) return;
