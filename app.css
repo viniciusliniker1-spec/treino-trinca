@@ -155,7 +155,7 @@ ul.checks svg{width:20px;height:20px;flex:none;color:var(--accent);margin-top:1p
 .greet span{color:var(--muted);font-size:14.5px}
 .hero{position:relative;overflow:hidden;border:1px solid var(--line-strong);border-radius:var(--r3);padding:18px;background:linear-gradient(160deg,#0D2236 0%,#09131E 70%)}
 .hero > *{position:relative}
-.hero-bg{position:absolute!important;right:-26px;top:6px;width:190px;height:auto;color:var(--accent-2);opacity:.13;transform:rotate(-18deg);pointer-events:none}
+.hero-bg{position:absolute!important;right:-6px;top:10px;width:128px;height:auto;opacity:.92;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
 .hero-k{display:flex;align-items:center;gap:8px;font:700 16px/1 var(--display);margin-bottom:14px}
 .hero-k svg{width:22px;height:22px;color:var(--accent-2)}
 .wt{font:800 22px/1.1 var(--display);letter-spacing:-.01em;text-transform:uppercase;margin:0;overflow-wrap:anywhere}
@@ -216,8 +216,8 @@ button.tile{cursor:pointer}
 .wk-card .wt{font-size:19px}
 .wk-card .ws{font-size:14.5px}
 .wk-card .meta{margin:10px 0 0;flex-wrap:wrap}
-.wk-fig{position:absolute;right:30px;top:0;bottom:0;width:104px;opacity:.5;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}
-.wk-fig svg{position:absolute;right:0;top:50%;transform:translateY(-50%);height:96px;width:auto}
+.wk-fig{position:absolute;right:30px;top:0;bottom:0;width:104px;opacity:.7;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.wk-fig img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
 .wk-chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--fg)}
 .wk-ord{display:flex;gap:6px;position:absolute;right:12px;top:12px}
 .pill-next{display:inline-flex;align-items:center;height:20px;padding:0 9px;border-radius:99px;border:1px solid var(--accent-2);color:var(--accent-2);font-size:11px;font-weight:600}
