@@ -223,7 +223,7 @@ function splitName(w) {
   return { t: n || 'Treino', s: g.length > 1 ? g.slice(0, -1).join(', ') + ' e ' + g[g.length - 1] : (g[0] || '') };
 }
 const letterOf = (w, i) => { const l = (w.name || '').trim().split(/\s+/); const last = l[l.length - 1].split(/[·:\-—–]/)[0]; const t = splitName(w).t.split(/\s+/).pop(); return /^[A-Za-z]$/.test(t) ? t.toUpperCase() : /^[A-Za-z]$/.test(last) ? last.toUpperCase() : String.fromCharCode(65 + i % 26); };
-const DUMB_BG = '<svg class="hero-bg" viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="38" width="10" height="24" rx="3"/><rect x="20" y="26" width="16" height="48" rx="4"/><rect x="40" y="14" width="18" height="72" rx="5"/><path d="M58 50h44"/><rect x="102" y="14" width="18" height="72" rx="5"/><rect x="124" y="26" width="16" height="48" rx="4"/><rect x="144" y="38" width="10" height="24" rx="3"/></svg>';
+const heroImg = done => `<img class="hero-bg" src="img/fb-${done ? 'anilhas' : 'halteres'}.webp" alt="" aria-hidden="true" width="260" height="203" decoding="async">`;
 const wById = id => D.workouts.find(w => w.id === id);
 const nextW = () => D.workouts.length ? D.workouts[D.seq % D.workouts.length] : null;
 const estMin = w => Math.round(5 + w.ex.reduce((a, e) => a + e.s * (45 + (e.d || 60)), 0) / 60);
@@ -315,7 +315,7 @@ function renderHoje() {
   if (D.applied && D.applied < m && D.applied !== 99) h += `<div class="banner"><div class="grow"><b>Você chegou ao mês ${m} do plano</b><span>${esc(plan.titulo)}: ${esc(plan.divisao.toLowerCase())}.</span></div><button type="button" class="btn sm" data-act="plan-view" data-m="${m}">Ver</button></div>`;
   if (w) {
     const sn = splitName(w);
-    h += `<section class="sec" style="padding-top:${D.applied && D.applied < m && D.applied !== 99 ? 12 : 0}px"><div class="hero">${DUMB_BG}<div class="hero-k">${I.dumb}${done ? 'Próximo treino' : 'Treino de Hoje'}</div><h2 class="wt">${esc(sn.t)}</h2>
+    h += `<section class="sec" style="padding-top:${D.applied && D.applied < m && D.applied !== 99 ? 12 : 0}px"><div class="hero">${heroImg(done)}<div class="hero-k">${I.dumb}${done ? 'Próximo treino' : 'Treino de Hoje'}</div><h2 class="wt">${esc(sn.t)}</h2>
     <p class="ws">${esc(sn.s)}</p>
     <div class="meta"><span>${I.dumb}${w.ex.length} exercícios</span><i></i><span>${I.clock}~${estMin(w)} min</span></div>
     <button type="button" class="btn pri block" data-act="start" data-id="${w.id}">${I.play}Iniciar treino</button>${D.workouts.length > 1 ? `<button type="button" class="linkb" data-act="pick-other">Fazer outro treino</button>` : ''}</div></section>`;
@@ -354,10 +354,14 @@ function renderSession() {
 function startSession(id) { D.sess = { wid: id, start: Date.now(), sets: {}, kg: {} }; saveD(); go('hoje'); }
 
 /* ---------- Treinos ---------- */
-function wFig(w) {
-  const p = new Set(), sc = new Set(); w.ex.forEach(e => { const x = EX[e.x]; if (!x) return; x.p.forEach(m => p.add(m)); x.s.forEach(m => sc.add(m)); });
-  p.forEach(m => sc.delete(m)); return `<div class="wk-fig" aria-hidden="true">${bodySvg([...p], [...sc])}</div>`;
+function wGrupo(w) {
+  const sc = { tronco: 0, costas: 0, frente: 0, post: 0 };
+  const map = { chest: 'tronco', shoulders: 'tronco', triceps: 'tronco', abdominals: 'tronco', lats: 'costas', 'middle back': 'costas', 'lower back': 'costas', traps: 'costas', biceps: 'costas', forearms: 'costas', quadriceps: 'frente', adductors: 'frente', abductors: 'frente', hamstrings: 'post', glutes: 'post', calves: 'post' };
+  w.ex.forEach(e => { const x = EX[e.x]; if (!x) return; x.p.forEach(m => { if (map[m]) sc[map[m]] += 2; }); x.s.forEach(m => { if (map[m]) sc[map[m]] += 1; }); });
+  const k = Object.keys(sc).sort((a, b) => sc[b] - sc[a])[0];
+  return { tronco: 'tronco', costas: 'costas', frente: 'pernas-frente', post: 'pernas-costas' }[k];
 }
+function wFig(w) { return `<div class="wk-fig" aria-hidden="true"><img src="img/fb-${wGrupo(w)}.webp" alt="" decoding="async" loading="lazy"></div>`; }
 function renderTreinos() {
   const nw = nextW();
   let h = topbar() + '<main class="wrap view">' + pageHead('Meus Treinos', { accent: 'Treinos' });
