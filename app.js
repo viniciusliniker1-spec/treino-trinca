@@ -125,7 +125,7 @@ const ROOT_KEY = 'tt2:root';
 let root = LS.get(ROOT_KEY, null) || { v: 1, profiles: [], last: null };
 const saveRoot = () => LS.set(ROOT_KEY, root);
 const dataKey = id => 'tt2:d:' + id;
-const blank = () => ({ workouts: [], seq: 0, log: [], loads: {}, sess: null, applied: 0 });
+const blank = () => ({ workouts: [], seq: 0, log: [], loads: {}, sess: null, applied: 0, arch: [] });
 let P = null, D = null; // perfil e dados do perfil atual
 const saveD = () => P && LS.set(dataKey(P.id), D);
 const COLORS = ['#1E8BFF', '#FF4F9A', '#22B573', '#FF9F1A', '#9B5CFF', '#14B8C8', '#FF4040']; // cor do app (azul da marca por padrão)
@@ -193,7 +193,7 @@ function planMonth(p = P) { if (!p) return 1; return Math.max(1, Math.min(PLANO.
 function setPlanMonth(m) { P.start = addDays(today(), -(m - 1) * 30); saveRoot(); }
 
 /* ---------- Roteamento ---------- */
-let st = { reorder: false, view: 'hoje', arg: null, pick: null, q: '', g: '', eq: '', cat: 'forca', beg: false, pt: false, lim: 40, planM: null, who: null };
+let st = { reorder: false, view: 'hoje', arg: null, pick: null, q: '', g: '', eq: '', cat: 'forca', beg: false, pt: false, lim: 40, planM: null, who: null, pf: { d: 0, n: 0, o: '' }, qz: { d: 0, x: -1 }, catD: 0 };
 function go(view, arg = null, push = true) {
   st.view = view; st.arg = arg;
   const h = '#' + view + (arg ? '/' + arg : '');
@@ -259,7 +259,7 @@ function renderWho() {
   if (w && w.mode === 'new') return renderNewProfile();
   if (!root.profiles.length) { st.who = { mode: 'new', color: COLORS[0], days: 3, exp: 0, pin: '', first: true }; return renderNewProfile(); }
   return `<div class="who view"><img class="who-brand" src="icons/brand-full.png" alt="Fit Building" width="480" height="324"><h2>Quem vai treinar?</h2>
-  <div class="who-grid">${root.profiles.map(p => `<button type="button" class="who-p" data-act="who" data-id="${p.id}"><span class="av md${avCls(p)}" style="${avStyle(p)}">${avTxt(p)}</span><b>${esc(p.name)}</b>${p.pin ? `<small>${I.lock}PIN</small>` : `<small>Mês ${planMonth(p)}</small>`}</button>`).join('')}
+  <div class="who-grid">${root.profiles.map(p => `<button type="button" class="who-p" data-act="who" data-id="${p.id}"><span class="av md${avCls(p)}" style="${avStyle(p)}">${avTxt(p)}</span><b>${esc(p.name)}</b>${p.pin ? `<small>${I.lock}PIN</small>` : `<small>${esc(progLabel(p))}</small>`}</button>`).join('')}
   <button type="button" class="who-p who-add" data-act="who-new"><span class="av md">+</span><b>Novo perfil</b><small>&nbsp;</small></button></div>
   <p class="tiny" style="text-align:center">Os perfis ficam salvos neste aparelho. Para levar para outro celular, use Perfil › Exportar backup.</p></div>`;
 }
@@ -273,7 +273,8 @@ function renderNewProfile() {
     <div class="field"><span class="lbl-s">Experiência com musculação</span><div class="seg">${['Nunca treinei', 'Até 6 meses', 'Mais de 6 meses'].map((t, i) => `<button type="button" data-act="np-exp" data-v="${i}" aria-pressed="${w.exp === i}">${t}</button>`).join('')}</div></div>
     <div class="field"><span class="lbl-s">Dias por semana</span><div class="seg">${[3, 4, 5].map(n => `<button type="button" data-act="np-days" data-v="${n}" aria-pressed="${w.days === n}">${n} dias</button>`).join('')}</div></div>
     <div class="field"><label for="np-pin">PIN de 4 números (opcional)</label><input class="inp" id="np-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Deixe vazio para entrar sem PIN" value="${esc(w.pin || '')}"></div>
-    <div class="note">Vamos montar seus treinos pelo <b>plano para iniciantes</b>, começando no mês ${[1, 2, 4][w.exp]}. Você pode editar tudo depois.</div>
+    <div class="field"><label for="np-plan">Plano de treino</label><select class="inp" id="np-plan"><option value="ini6">Plano Iniciante (recomendado)</option>${CAT.filter(p => p.id !== 'ini6').map(p => `<option value="${p.id}"${w.plan === p.id ? ' selected' : ''}>${esc(p.nome)} · ${catDiasTxt(p)}</option>`).join('')}</select></div>
+    <div class="note">Padrão: <b>plano para iniciantes</b>, começando no mês ${[1, 2, 4][w.exp]}. Outro plano ajusta seus dias por semana. Você troca de plano quando quiser na aba <b>Planos</b>.</div>
     <button type="submit" class="btn pri block">Criar perfil</button>
   </form></div>`;
 }
@@ -285,7 +286,9 @@ function createProfile() {
   const p = { id: uid(), name, color: w.color, pin: null, created: today(), start: addDays(today(), -(m - 1) * 30), days: w.days };
   if (pin) p.pin = pinHash(p.id, pin);
   root.profiles.push(p); saveRoot(); LS.set(dataKey(p.id), blank());
-  useProfile(p.id); applyMonth(m, true); st.who = null; go('hoje');
+  useProfile(p.id); const pl = CATBY[$('np-plan').value];
+  if (pl && pl.id !== 'ini6') { const dd = pl.diasOpc && pl.diasOpc.includes(w.days) ? w.days : pl.dias; applyCatalog(pl.id, true, dd); st.who = null; go('hoje'); toast(`Perfil criado. Seus treinos do ${catShort(pl)} estão prontos.`); return; }
+  applyMonth(m, true); st.who = null; go('hoje');
   toast(`Perfil criado. Seus treinos do mês ${m} estão prontos.`);
 }
 
@@ -294,7 +297,7 @@ function applyMonth(m, silent) {
   const plan = PLANO[m - 1]; if (!plan) return;
   const custom = D.workouts.filter(w => !w.plan);
   const fromPlan = plan.treinos.map(t => ({ id: uid(), name: t.nome, plan: m, ex: t.ex.map(([x, s, r, d]) => ({ x, s, r, d })) }));
-  D.workouts = [...fromPlan, ...custom]; D.seq = 0; D.applied = m; saveD();
+  D.workouts = [...fromPlan, ...custom]; D.seq = 0; D.applied = m; if (D.sess && !wById(D.sess.wid)) D.sess = null; if (P.prog) { delete P.prog; saveRoot(); } saveD();
   if (!silent) toast(`Mês ${m} aplicado: ${fromPlan.length} treinos prontos.`);
 }
 
@@ -312,10 +315,11 @@ function renderHoje() {
   const kc = metas();
   let h = topbar() + '<main class="wrap view">' + pageHead('Hoje');
   h += `<p class="greet"><b>Olá, ${esc(P.name.split(' ')[0])}!</b><span>${done ? 'Treino de hoje feito. Bom descanso!' : 'Pronto para o treino de hoje?'}</span></p>`;
-  if (D.applied && D.applied < m && D.applied !== 99) h += `<div class="banner"><div class="grow"><b>Você chegou ao mês ${m} do plano</b><span>${esc(plan.titulo)}: ${esc(plan.divisao.toLowerCase())}.</span></div><button type="button" class="btn sm" data-act="plan-view" data-m="${m}">Ver</button></div>`;
+  const lateMes = typeof D.applied === 'number' && D.applied && D.applied < m && D.applied !== 99 && !usesProg(P);
+  if (lateMes) h += `<div class="banner"><div class="grow"><b>Você chegou ao mês ${m} do plano</b><span>${esc(plan.titulo)}: ${esc(plan.divisao.toLowerCase())}.</span></div><button type="button" class="btn sm" data-act="plan-view" data-m="${m}">Ver</button></div>`;
   if (w) {
     const sn = splitName(w);
-    h += `<section class="sec" style="padding-top:${D.applied && D.applied < m && D.applied !== 99 ? 12 : 0}px"><div class="hero">${heroImg(done)}<div class="hero-k">${I.dumb}${done ? 'Próximo treino' : 'Treino de Hoje'}</div><h2 class="wt">${esc(sn.t)}</h2>
+    h += `<section class="sec" style="padding-top:${lateMes ? 12 : 0}px"><div class="hero">${heroImg(done)}<div class="hero-k">${I.dumb}${done ? 'Próximo treino' : 'Treino de Hoje'}</div><h2 class="wt">${esc(sn.t)}</h2>
     <p class="ws">${esc(sn.s)}</p>
     <div class="meta"><span>${I.dumb}${w.ex.length} exercícios</span><i></i><span>${I.clock}~${estMin(w)} min</span></div>
     <button type="button" class="btn pri block" data-act="start" data-id="${w.id}">${I.play}Iniciar treino</button>${D.workouts.length > 1 ? `<button type="button" class="linkb" data-act="pick-other">Fazer outro treino</button>` : ''}</div></section>`;
@@ -323,14 +327,15 @@ function renderHoje() {
     h += `<section class="sec" style="padding-top:0"><div class="card"><span class="eyebrow">Comece aqui</span><h2>Monte seu treino</h2><p class="sub">Use o plano para iniciantes, que já vem pronto e evolui mês a mês, ou monte do zero com a biblioteca de exercícios.</p>
     <div class="stack"><button type="button" class="btn pri" data-act="apply" data-m="${m}">${I.spark}Usar o plano do mês ${m}</button><button type="button" class="btn" data-act="new-w">${I.plus}Montar do zero</button></div></div></section>`;
   }
-  const own = D.applied === 99;
+  const own = D.applied === 99 && !usesProg(P);
   const pct = own ? 0 : Math.max(0, Math.min(100, Math.round(daysBetween(P.start, t0) / (PLANO.length * 30) * 100)));
-  h += own
-    ? `<div class="card pprog"><h4>Progresso do Plano</h4><p class="sub" style="margin:0">Plano pausado: você usa treinos próprios.</p><button type="button" class="linkb" data-go="plano" style="padding-left:0">Ver plano</button></div>`
+  if (usesProg(P)) { const cp = CATBY[P.prog.id], av = progAviso(); h += `<button type="button" class="card pprog" data-act="plan-open" data-id="${cp.id}" style="text-align:left;width:100%"><h4>Progresso do Plano</h4><div class="row"><span class="grow"><b>${esc(catShort(cp))}</b> · semana <b>${progWeek(P)}</b></span><span class="tiny">${catDiasTxt(cp)}</span></div>${av ? `<p class="sub" style="margin:6px 0 0">${esc(av)}</p>` : ''}</button>`; }
+  else h += own
+    ? `<div class="card pprog"><h4>Progresso do Plano</h4><p class="sub" style="margin:0">Plano pausado: você usa treinos próprios.</p><button type="button" class="linkb" data-go="plano" style="padding-left:0">Ver planos</button></div>`
     : `<div class="card pprog"><h4>Progresso do Plano</h4><div class="row"><span class="grow">Mês <b>${m}</b> de ${PLANO.length}</span><b class="num">${pct}%</b></div><div class="bar"><span style="transform:scaleX(${pct / 100})"></span></div></div>`;
   h += `<div class="trio"><div class="tile">${I.cal}<b class="num">${thisWeek}<small>/${P.days}</small></b><span>treinos na semana</span></div>
   ${kc && kc.kcal ? `<button type="button" class="tile" data-go="dieta">${I.flame}<b class="num">${n0(kc.kcal)}</b><span>kcal (meta)</span></button>` : `<button type="button" class="tile" data-dgo="metas">${I.flame}<b>–</b><span>definir meta</span></button>`}
-  <div class="tile">${I.bars}<b class="num">Mês ${m}</b><span>${own ? 'treinos próprios' : 'em andamento'}</span></div></div>`;
+  <div class="tile">${I.bars}<b class="num">${usesProg(P) ? 'Sem. ' + progWeek(P) : 'Mês ' + m}</b><span>${own ? 'treinos próprios' : 'em andamento'}</span></div></div>`;
   h += dietHojeCard();
   h += `<section class="sec"><h3 style="margin-top:6px">Esta semana</h3><div class="week">${week}</div></section>`;
   if (D.log.length) h += `<section class="sec"><h3>Últimos treinos</h3><div class="card" style="padding:4px 16px">${D.log.slice(-5).reverse().map(l => `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="grow" style="font-weight:500">${esc(l.name)}</span><span class="sub">${l.dur ? l.dur + ' min · ' : ''}${fmtDate(l.d)}</span></div>`).join('')}</div></section>`;
@@ -492,10 +497,120 @@ function closeSheet() { $('sheet').hidden = true; document.body.style.overflow =
 $('sheet').addEventListener('click', e => { if (e.target.id === 'sheet' || e.target.closest('[data-close]')) closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); if (e.key === 'Enter' && e.target.matches('[role=button]')) e.target.click(); });
 
+/* ---------- Catálogo de planos ---------- */
+const CAT = (window.PLANOS || []).filter(p => !p.pendente);
+const CATBY = Object.fromEntries(CAT.map(p => [p.id, p]));
+const OBJN = { hipertrofia: 'Hipertrofia', definicao: 'Definição', forca: 'Força', saude: 'Saúde' };
+const catDias = p => p.diasOpc || (p.id === 'ini6' ? [3, 4, 5] : [p.dias]);
+const catDiasTxt = p => { const d = catDias(p); return d.length > 1 ? `${d[0]} a ${d[d.length - 1]} dias` : `${d[0]} dias`; };
+const catShort = p => p.nome.split(' (')[0];
+const catTreinos = p => p.id === 'ini6' ? PLANO[0].treinos : p.treinos;
+const curPlanId = () => (P.prog && CATBY[P.prog.id]) ? P.prog.id : (D.applied === 99 ? null : 'ini6');
+const progWeek = p => Math.max(1, Math.floor(daysBetween(p.prog.start, today()) / 7) + 1);
+const usesProg = p => !!(p.prog && CATBY[p.prog.id]);
+function progLabel(p = P) { return usesProg(p) ? `${catShort(CATBY[p.prog.id])} · semana ${progWeek(p)}` : `Mês ${planMonth(p)}`; }
+function progAviso(p = P) {
+  if (!usesProg(p) || p.prog.id !== 'gbr') return '';
+  const w = progWeek(p);
+  if (w % 8 === 0) return 'Semana de deload: use cargas mais leves e menos séries para recuperar.';
+  if (w > 1 && w % 8 === 1) return 'Começa um ciclo novo de 8 semanas: volte às cargas das semanas 1 e 2.';
+  return '';
+}
+function applyCatalog(id, keepOwn, dias) {
+  const pl = CATBY[id]; if (!pl || id === 'ini6') return false;
+  const own = D.workouts.filter(w => !w.plan);
+  if (!keepOwn && own.length) { const at = today(); D.arch = [...(D.arch || []), ...own.map(w => ({ ...w, arq: at }))]; }
+  const fresh = pl.treinos.map(t => ({ id: uid(), name: t.nome, plan: id, ex: t.ex.map(([x, s, r, d, note]) => note ? { x, s, r, d, note } : { x, s, r, d }) }));
+  D.workouts = [...fresh, ...(keepOwn ? own : [])]; D.seq = 0; D.applied = id;
+  if (D.sess && !wById(D.sess.wid)) D.sess = null;
+  P.days = dias || pl.dias; P.prog = { id, start: today() };
+  saveRoot(); saveD(); return true;
+}
+function restoreArch(id) {
+  const w = (D.arch || []).find(x => x.id === id); if (!w) return;
+  D.arch = D.arch.filter(x => x.id !== id); const { arq, ...rest } = w; D.workouts.push({ ...rest, plan: 0 }); saveD();
+}
+function planCard(p, cur) {
+  const orig = p.fonte.tipo === 'original';
+  return `<button type="button" class="pc${p.id === cur ? ' cur' : ''}" data-act="plan-open" data-id="${p.id}"><div class="pc-h"><b>${esc(p.nome)}</b>${p.id === cur ? '<span class="pill-next">Seu plano</span>' : ''}</div><p>${esc(p.resumo)}</p>
+  <div class="chips"><span class="chip p">${catDiasTxt(p)}</span><span class="chip">${LVN[p.nivel]}</span><span class="chip">~${p.min} min</span><span class="chip${orig ? ' ok' : ''}">${orig ? 'Programa original' : 'Montado pelo app'}</span></div></button>`;
+}
+function renderCatalogo() {
+  const f = st.pf, cur = curPlanId();
+  const list = CAT.filter(p => p.id !== cur && (!f.d || catDias(p).includes(f.d)) && (!f.n || p.nivel === f.n) && (!f.o || (p.objetivo || []).includes(f.o)));
+  const chip = (k, v, l) => `<button type="button" class="fchip" data-act="pf-f" data-k="${k}" data-v="${v}" aria-pressed="${f[k] === v}">${l}</button>`;
+  let h = topbar() + '<main class="wrap view">' + pageHead('Planos', { sub: 'Escolha um plano pronto. Seus treinos e cargas ficam guardados.' });
+  h += `<section class="sec" style="padding-top:12px"><button type="button" class="btn block" data-act="plan-open" data-id="quiz">${I.spark}Qual plano é para mim?</button></section>`;
+  h += `<section class="sec" style="padding-top:0"><span class="lbl-s">Dias por semana</span><div class="scroller">${[3, 4, 5, 6].map(n => chip('d', n, n + ' dias')).join('')}</div>
+  <span class="lbl-s" style="display:block;margin-top:8px">Nível</span><div class="scroller">${[1, 2, 3].map(n => chip('n', n, LVN[n])).join('')}</div>
+  <span class="lbl-s" style="display:block;margin-top:8px">Objetivo</span><div class="scroller">${['hipertrofia', 'definicao', 'forca'].map(o => chip('o', o, OBJN[o])).join('')}</div></section>`;
+  if (cur) h += `<section class="sec" style="padding-top:0"><h3 style="margin-top:0">Seu plano</h3>${planCard(CATBY[cur], cur)}${usesProg(P) ? `<p class="tiny" style="margin-top:6px">${esc(progLabel())}. Começou em ${fmtDate(P.prog.start)}.</p>${progAviso() ? `<div class="note" style="margin-top:6px">${esc(progAviso())}</div>` : ''}` : ''}</section>`;
+  else h += `<section class="sec" style="padding-top:0"><div class="note">Você usa <b>treinos próprios</b>. Escolha um plano abaixo quando quiser; seus treinos ficam guardados.</div></section>`;
+  h += `<section class="sec" style="padding-top:0"><h3 style="margin-top:0">${f.d || f.n || f.o ? 'Planos que combinam' : 'Todos os planos'}</h3>${list.length ? list.map(p => planCard(p, cur)).join('') : '<div class="empty"><p>Nenhum plano com esses filtros. Toque de novo no filtro para tirar.</p></div>'}</section>`;
+  if ((D.arch || []).length) h += `<section class="sec" style="padding-top:0"><h3 style="margin-top:0">Arquivados</h3><p class="sub">Treinos que você montou e guardou ao trocar de plano. Nada foi apagado.</p>${D.arch.map(w => `<div class="card arq"><div class="grow"><b>${esc(w.name)}</b><small>${w.ex.length} exercícios · guardado em ${fmtDate(w.arq)}</small></div><button type="button" class="btn sm" data-act="arch-restore" data-id="${w.id}">Restaurar</button></div>`).join('')}</section>`;
+  return h + '</main>';
+}
+function renderPlanoDet(p) {
+  const cur = curPlanId() === p.id, orig = p.fonte.tipo === 'original';
+  const fonte = p.fonte.url ? `<a href="${esc(p.fonte.url)}" target="_blank" rel="noopener noreferrer">${esc(p.fonte.nome)}</a>` : esc(p.fonte.nome);
+  let h = topbar('plano') + '<main class="wrap view">' + pageHead(p.nome, { eyebrow: cur ? 'Seu plano' : 'Plano' });
+  h += `<div class="chips" style="margin-top:8px"><span class="chip p">${catDiasTxt(p)}</span><span class="chip">${LVN[p.nivel]}</span><span class="chip">~${p.min} min por treino</span>${(p.objetivo || []).map(o => `<span class="chip">${OBJN[o] || o}</span>`).join('')}</div>
+  <section class="sec" style="padding-top:12px"><p>${esc(p.resumo)}</p>
+  <div class="card"><ul class="kv"><li><span>Dias sugeridos</span><b>${esc((p.semana || []).join(', '))}</b></li><li><span>Duração</span><b>${esc(p.duracao || '')}</b></li><li><span>Fonte</span><b>${orig ? 'Programa original: ' : 'Montado pelo app: '}${fonte}</b></li>${cur && usesProg(P) ? `<li><span>Você está na</span><b>semana ${progWeek(P)}</b></li>` : ''}</ul></div>
+  ${orig ? '' : '<p class="tiny" style="margin-top:8px">Este plano foi montado pelo app com base nas diretrizes citadas acima. Não é o programa de nenhum autor.</p>'}</section>`;
+  if (cur && progAviso()) h += `<div class="note">${esc(progAviso())}</div>`;
+  h += `<section class="sec"><h3 style="margin-top:4px">Regras</h3><div class="card"><ul class="checks">${(p.regras || []).map(r => `<li>${I.chk}<span>${esc(r)}</span></li>`).join('')}</ul></div></section>`;
+  h += `<section class="sec"><h3 style="margin-top:4px">Treinos</h3>${p.treinos.map((t, ti) => { const wl = { name: t.nome, ex: t.ex.map(([x, s, r, d]) => ({ x, s, r, d })) }, sn = splitName(wl); return `<details class="pw"><summary><span class="badge">${esc(letterOf(wl, ti))}</span><div><b>${esc(sn.t)}</b><small>${esc(sn.s)}</small></div>${I.chev}</summary><div class="pw-b">${t.ex.map(([x, s, r, d, nt]) => `<button type="button" class="pw-l" data-act="ex" data-id="${x}"><img src="${imgUrl(x)}" alt="" loading="lazy"><span>${esc(exName(x))}${nt ? `<small class="pw-n">${esc(nt)}</small>` : ''}</span><em>${s} × ${esc(r)}</em></button>`).join('')}</div></details>`; }).join('')}</section>`;
+  if ((p.objetivo || []).includes('definicao')) h += `<div class="note">Secando? Mantenha as cargas. Se a recuperação cair, tire uma série dos isolados. Cardio na esteira, bicicleta ou elíptico.</div>`;
+  h += cur ? `<div class="stack" style="margin-top:16px"><button type="button" class="btn" data-act="cat-ask" data-id="${p.id}">Recomeçar este plano</button></div>` : `<div class="stack" style="margin-top:16px"><button type="button" class="btn pri" data-act="cat-ask" data-id="${p.id}">${I.spark}Usar este plano</button></div>`;
+  return h + '</main>';
+}
+const QZ_X = ['Menos de 6 meses', '6 meses a 2 anos', 'Mais de 2 anos'];
+function quizPick(d, x) {
+  let main;
+  if (x === 0) main = 'ini6'; else if (d <= 3) main = 'fb3'; else if (d === 4) main = 'ul4'; else if (d === 5) main = x === 2 ? 'phat' : 'ulppl5'; else main = 'ppl6';
+  const cand = { 2: ['ppl3', 'abc'], 3: ['ppl3', 'abc'], 4: ['phul', 'abcd', 'gbr'], 5: ['ulppl5', 'abcde', 'abc'], 6: ['abcde', 'ulppl5'] }[d] || [];
+  if (x === 0) cand.unshift('ppl3', 'abc');
+  const ok = id => id !== main && CATBY[id] && CATBY[id].nivel <= x + 1 && (catDias(CATBY[id]).includes(d) || CATBY[id].dias <= d + 1);
+  const alts = [...new Set(cand)].filter(ok).slice(0, 2);
+  return { main, alts };
+}
+function renderQuiz() {
+  const q = st.qz, done = q.d && q.x >= 0, r = done ? quizPick(q.d, q.x) : null;
+  let h = topbar('plano') + '<main class="wrap view">' + pageHead('Qual plano é para mim?', { sub: 'Duas perguntas e o app recomenda um plano.' });
+  h += `<section class="sec" style="padding-top:12px"><div class="field"><span class="lbl-s">Quantos dias por semana você pode treinar?</span><div class="seg">${[2, 3, 4, 5, 6].map(n => `<button type="button" data-act="qz-d" data-v="${n}" aria-pressed="${q.d === n}">${n}</button>`).join('')}</div></div>
+  <div class="field" style="margin-top:14px"><span class="lbl-s">Há quanto tempo você treina?</span><div class="seg">${QZ_X.map((t, i) => `<button type="button" data-act="qz-x" data-v="${i}" aria-pressed="${q.x === i}">${t}</button>`).join('')}</div></div></section>`;
+  if (r) {
+    h += `<section class="sec"><span class="eyebrow">Recomendado</span>${planCard(CATBY[r.main], curPlanId())}${q.d === 2 ? '<p class="tiny">Com 2 dias, faça os treinos em sequência (A, B, C…): o plano continua valendo, só leva mais dias para completar a volta.</p>' : ''}
+    ${r.alts.length ? `<h3>Outras opções</h3>${r.alts.map(id => planCard(CATBY[id], curPlanId())).join('')}` : ''}</section>`;
+  }
+  return h + '</main>';
+}
+function askCatalog(id) {
+  const p = CATBY[id]; if (!p) return;
+  const own = D.workouts.filter(w => !w.plan).length, opc = p.diasOpc;
+  if (!opc || !opc.includes(st.catD)) st.catD = p.dias;
+  $('shIn').innerHTML = `<div class="sh-h"><div class="grow"><span class="eyebrow">Plano</span><h3>Usar ${esc(catShort(p))}?</h3></div><button type="button" class="icon-btn" data-close aria-label="Fechar">${I.close}</button></div>
+  <p>Vamos criar ${p.treinos.length} treinos do ${esc(catShort(p))} e mudar seus dias por semana para ${opc ? 'o que você escolher abaixo' : p.dias}. ${(p.semana || []).length ? `Dias sugeridos: ${esc(p.semana.join(', '))}. ` : ''}Cargas e histórico não mudam.</p>
+  ${opc ? `<div class="field" style="margin:8px 0"><span class="lbl-s">Dias por semana</span><div class="seg">${opc.map(n => `<button type="button" data-act="cat-days" data-id="${p.id}" data-v="${n}" aria-pressed="${st.catD === n}">${n} dias</button>`).join('')}</div></div>` : ''}
+  ${own ? `<p>Seus ${own} treinos montados por você: escolha o que fazer com eles. Se continuarem, entram na sequência depois dos treinos do plano.</p>
+  <div class="stack" style="margin-top:12px"><button type="button" class="btn pri" data-act="cat-apply" data-id="${p.id}" data-keep="1">Usar e manter meus treinos</button><button type="button" class="btn" data-act="cat-apply" data-id="${p.id}" data-keep="0">Usar e mandar os meus para Arquivados</button><button type="button" class="btn ghost" data-close>Cancelar</button></div>
+  <p class="tiny" style="margin-top:8px">Arquivados ficam guardados na aba Planos, com botão para restaurar.</p>`
+    : `<div class="stack" style="margin-top:12px"><button type="button" class="btn pri" data-act="cat-apply" data-id="${p.id}" data-keep="1">Usar este plano</button><button type="button" class="btn ghost" data-close>Cancelar</button></div>`}`;
+  showSheet();
+}
+
 /* ---------- Plano ---------- */
 function renderPlano() {
+  const a = st.arg;
+  if (a === 'quiz') return renderQuiz();
+  if (a && a !== 'ini6' && CATBY[a]) return renderPlanoDet(CATBY[a]);
+  if (a !== 'ini6') return renderCatalogo();
+  return renderPlanoIni();
+}
+function renderPlanoIni() {
   const cur = planMonth(); const m = st.planM || cur; const p = PLANO[m - 1];
-  let h = topbar() + '<main class="wrap view">' + pageHead('Plano Iniciante', { accent: 'Iniciante', sub: '6 meses, um degrau por mês' }) + `<section class="sec" style="padding-top:12px"><div class="months" role="group" aria-label="Mês do plano">${PLANO.map(x => `<button type="button" data-act="plan-m" data-m="${x.mes}" aria-pressed="${x.mes === m}" class="${x.mes === cur ? 'cur' : ''}"><b>${x.mes}</b><small>${x.mes === cur ? 'Atual' : 'Mês'}</small></button>`).join('')}</div>
+  let h = topbar('plano') + '<main class="wrap view">' + pageHead('Plano Iniciante', { accent: 'Iniciante', sub: '6 meses, um degrau por mês' }) + `<section class="sec" style="padding-top:12px"><div class="months" role="group" aria-label="Mês do plano">${PLANO.map(x => `<button type="button" data-act="plan-m" data-m="${x.mes}" aria-pressed="${x.mes === m}" class="${x.mes === cur ? 'cur' : ''}"><b>${x.mes}</b><small>${x.mes === cur ? 'Atual' : 'Mês'}</small></button>`).join('')}</div>
   <div class="timeline">${PLANO.map(x => `<i class="${x.mes <= cur ? 'on' : ''}"></i>`).join('')}</div><p class="tiny">Você está no mês ${cur}. Começou em ${fmtDate(P.start)}/${P.start.slice(0, 4)}.</p></section>
   <section class="sec"><span class="eyebrow">Mês ${m}</span><h2 style="font-size:26px">${esc(p.titulo)}</h2><p class="sub" style="font-weight:600;color:var(--fg)">${esc(p.divisao)}</p><p>${esc(p.objetivo)}</p>
   <div class="card"><ul class="checks">${p.regras.map(r => `<li>${I.chk}<span>${esc(r)}</span></li>`).join('')}</ul></div></section>
@@ -517,7 +632,7 @@ function askApply(m) {
 function renderPerfil() {
   const m = planMonth(); const total = D.log.length;
   const av = `<span class="av lg${avCls(P)}" style="${avStyle(P)}">${avTxt(P)}</span><span class="av-cam">${I.cam}</span>`;
-  return topbar() + `<main class="wrap view">${pageHead('Perfil')}<div class="prof-h">${P.photo ? `<button type="button" class="av-edit" data-act="pf-photo-menu" aria-label="Foto de perfil">${av}</button>` : `<label class="av-edit" for="pf-photo" aria-label="Adicionar foto de perfil">${av}</label>`}<div class="grow"><h2>${esc(P.name)}</h2><div class="sub">${total} treino${total === 1 ? '' : 's'} registrado${total === 1 ? '' : 's'} · mês ${m} do plano</div></div></div>
+  return topbar() + `<main class="wrap view">${pageHead('Perfil')}<div class="prof-h">${P.photo ? `<button type="button" class="av-edit" data-act="pf-photo-menu" aria-label="Foto de perfil">${av}</button>` : `<label class="av-edit" for="pf-photo" aria-label="Adicionar foto de perfil">${av}</label>`}<div class="grow"><h2>${esc(P.name)}</h2><div class="sub">${total} treino${total === 1 ? '' : 's'} registrado${total === 1 ? '' : 's'} · ${usesProg(P) ? esc(progLabel()) : 'mês ' + m + ' do plano'}</div></div></div>
   <input type="file" id="pf-photo" accept="image/*" hidden>
   <section class="sec"><div class="stack"><div class="field"><label for="pf-name">Nome</label><div class="inp-wrap"><input class="inp" id="pf-name" maxlength="24" value="${esc(P.name)}">${I.edit}</div></div>
   <div class="field"><span class="lbl-s">Dias por semana</span><div class="seg">${[2, 3, 4, 5, 6].map(n => `<button type="button" data-act="pf-days" data-v="${n}" aria-pressed="${P.days === n}">${n}</button>`).join('')}</div></div>
@@ -630,7 +745,7 @@ document.addEventListener('click', async ev => {
     case 'who': { const p = root.profiles.find(x => x.id === ds.id); if (p.pin) { st.who = { mode: 'pin', id: p.id, pin: '' }; render(); } else { useProfile(p.id); st.who = null; go('hoje'); } break; }
     case 'who-new': st.who = { mode: 'new', color: COLORS[root.profiles.length % COLORS.length], days: 3, exp: 0, pin: '' }; render(); break;
     case 'who-back': st.who = null; render(); break;
-    case 'np-color': case 'np-exp': case 'np-days': { const w = st.who; w.name = $('np-name').value; w.pin = $('np-pin').value; if (a === 'np-color') w.color = ds.c; if (a === 'np-exp') w.exp = +ds.v; if (a === 'np-days') w.days = +ds.v; render(); break; }
+    case 'np-color': case 'np-exp': case 'np-days': { const w = st.who; w.name = $('np-name').value; w.pin = $('np-pin').value; w.plan = $('np-plan').value; if (a === 'np-color') w.color = ds.c; if (a === 'np-exp') w.exp = +ds.v; if (a === 'np-days') w.days = +ds.v; render(); break; }
     case 'pin': { const w = st.who; if (ds.n === 'del') w.pin = w.pin.slice(0, -1); else if (w.pin.length < 4) w.pin += ds.n; render(); if (w.pin.length === 4) { const p = root.profiles.find(x => x.id === w.id); if (pinHash(p.id, w.pin) === p.pin) { useProfile(p.id); st.who = null; go('hoje'); } else { setTimeout(() => { w.pin = ''; render(); const d = $('pinDots'); d && d.classList.add('err'); }, 150); } } break; }
     case 'start': if (D.sess && D.sess.wid !== ds.id) { if (!confirmSoft(b, 'Já tem um treino em andamento. Toque de novo para trocar.')) return; } startSession(ds.id); break;
     case 'pick-other': $('shIn').innerHTML = `<div class="sh-h"><div class="grow"><span class="eyebrow">Hoje</span><h3>Qual treino?</h3></div><button type="button" class="icon-btn" data-close aria-label="Fechar">${I.close}</button></div><div class="stack">${D.workouts.map((w, i) => `<button type="button" class="xr" data-act="seq" data-i="${i}"><span class="badge">${i + 1}</span><div class="tx"><b>${esc(w.name)}</b><small>${w.ex.length} exercícios · ~${estMin(w)} min</small></div></button>`).join('')}</div>`; showSheet(); break;
@@ -665,7 +780,15 @@ document.addEventListener('click', async ev => {
     case 'f-beg': st.beg = !st.beg; b.setAttribute('aria-pressed', st.beg); st.lim = 40; refreshLib(); break;
     case 'f-pt': st.pt = !st.pt; b.setAttribute('aria-pressed', st.pt); st.lim = 40; refreshLib(); break;
     case 'plan-m': st.planM = +ds.m; render(); break;
-    case 'plan-view': st.planM = +ds.m; go('plano'); break;
+    case 'plan-view': st.planM = +ds.m; go('plano', 'ini6'); break;
+    case 'plan-open': go('plano', ds.id); window.scrollTo({ top: 0 }); break;
+    case 'pf-f': { const k = ds.k, v = k === 'o' ? ds.v : +ds.v; st.pf[k] = st.pf[k] === v ? (k === 'o' ? '' : 0) : v; const y = scrollY; render(); scrollTo(0, y); break; }
+    case 'qz-d': st.qz.d = st.qz.d === +ds.v ? 0 : +ds.v; render(); break;
+    case 'qz-x': st.qz.x = st.qz.x === +ds.v ? -1 : +ds.v; render(); break;
+    case 'cat-ask': st.catD = 0; askCatalog(ds.id); break;
+    case 'cat-days': st.catD = +ds.v; askCatalog(ds.id); break;
+    case 'cat-apply': { const nome = catShort(CATBY[ds.id]); if (applyCatalog(ds.id, ds.keep === '1', st.catD)) { closeSheet(); go('treinos'); toast(`${nome} aplicado: ${D.workouts.filter(w => w.plan === ds.id).length} treinos prontos.`); } break; }
+    case 'arch-restore': restoreArch(ds.id); toast('Treino restaurado em Meus Treinos.'); render(); break;
     case 'apply-ask': askApply(+ds.m); break;
     case 'apply': applyMonth(+ds.m); if (ds.closeAfter) closeSheet(); if (planMonth() < +ds.m) setPlanMonth(+ds.m); go('treinos'); break;
     case 'set-month': setPlanMonth(+ds.m); st.planM = null; toast(`Agora você está no mês ${ds.m}.`); render(); break;
