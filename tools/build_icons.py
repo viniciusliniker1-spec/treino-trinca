@@ -77,13 +77,13 @@ def icon(size, full):
     return base.resize((size, size), Image.LANCZOS).convert('RGB')
 
 
-icon(512, True).save(ICONS / 'icon-512.png', optimize=True)
-icon(192, True).save(ICONS / 'icon-192.png', optimize=True)
-icon(180, True).save(ICONS / 'apple-touch-icon.png', optimize=True)
-icon(512, False).save(ICONS / 'icon-maskable-512.png', optimize=True)
+icon(512, True).save(ICONS / 'icon-512-v2.png', optimize=True)
+icon(192, True).save(ICONS / 'icon-192-v2.png', optimize=True)
+icon(180, True).save(ICONS / 'apple-touch-icon-v2.png', optimize=True)
+icon(512, False).save(ICONS / 'icon-maskable-512-v2.png', optimize=True)
 # favicon: só a marca, um pouco maior para ler em 32 px
 fav = glow_bg(128); place(fav, with_alpha(MARK), 118)
-fav.resize((32, 32), Image.LANCZOS).convert('RGB').save(ICONS / 'favicon-32.png', optimize=True)
+fav.resize((32, 32), Image.LANCZOS).convert('RGB').save(ICONS / 'favicon-32-v2.png', optimize=True)
 
 # Recortes transparentes para dentro do app
 def scale_h(img, h):
@@ -101,7 +101,7 @@ lock.save(ICONS / 'brand-lockup.png', optimize=True)
 full = with_alpha(ALL); full.resize((480, round(full.height * 480 / full.width)), Image.LANCZOS).save(ICONS / 'brand-full.png', optimize=True)
 
 # Prévia do maskable com o círculo seguro de 80%
-prev = Image.open(ICONS / 'icon-maskable-512.png').convert('RGBA')
+prev = Image.open(ICONS / 'icon-maskable-512-v2.png').convert('RGBA')
 mask = Image.new('L', prev.size, 0); ImageDraw.Draw(mask).ellipse((51, 51, 461, 461), fill=255)
 bg = Image.new('RGBA', prev.size, (60, 70, 85, 255)); bg.paste(prev, (0, 0), mask)
 bg.convert('RGB').save(ROOT / 'tools' / 'brand' / 'maskable-preview.png', optimize=True)
