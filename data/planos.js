@@ -34,6 +34,18 @@ window.PLANOS = [
       { nome: 'Inferior B', ex: [['Leg_Press', 3, '10–12', 120], ['Barbell_Hip_Thrust', 3, '8–12', 90], ['Split_Squat_with_Dumbbells', 2, '10 cada perna', 75], ['Seated_Leg_Curl', 3, '10–12', 60], ['Seated_Calf_Raise', 3, '12–15', 45], ['Hanging_Leg_Raise', 3, '10–15', 45]] }
     ] },
 
+  /* ---------- Upper/Lower Loud (montado, baseado em evidência, aparelhos da Loud Fit) ---------- */
+  { id: 'ul4-loud', nome: 'Upper/Lower Loud', nivel: 2, objetivo: ['hipertrofia', 'definicao'], dias: 4, semana: ['Seg', 'Ter', 'Qui', 'Sex'],
+    duracao: 'ciclos de 6 semanas (5 normais + 1 deload)', min: 60,
+    fonte: { tipo: 'montado', nome: 'Schoenfeld 2016 e 2019, Pelland 2024, Refalo 2023, Maeo 2021 e 2023, Kinoshita 2023, ACSM 2026' },
+    resumo: 'Superior e inferior, cada músculo 2x por semana, com os aparelhos da Loud Fit Vila Industrial e exercícios que alongam o músculo sob carga. ~60 min.',
+    regras: ['Seg Superior A, Ter Inferior A, Qui Superior B, Sex Inferior B', '1 a 2 repetições sobrando; no último set dos isolados pode ir até 0–1', 'Dupla progressão: bateu o topo da faixa em todas as séries, sobe a carga', 'Semana 6: deload (mesmas cargas, metade das séries)', 'Secando: mantenha as cargas; se a recuperação cair, tire 1 série dos isolados'],
+    treinos: [
+      { nome: 'Superior A', ex: [['Incline_Dumbbell_Press', 3, '6–10', 150], ['Leverage_Iso_Row', 3, '8–12', 120, 'peito apoiado'], ['Machine_Bench_Press', 3, '8–12', 90], ['Wide-Grip_Lat_Pulldown', 3, '8–12', 90], ['Side_Lateral_Raise', 3, '12–15', 60], ['Cable_Rope_Overhead_Triceps_Extension', 3, '10–12', 60, 'acima da cabeça: alonga a cabeça longa'], ['Alternate_Incline_Dumbbell_Curl', 2, '10–12', 60]] },
+      { nome: 'Inferior A', ex: [['Hack_Squat', 3, '6–10', 180, 'ocupado? Smith'], ['Romanian_Deadlift', 3, '8–10', 150, 'barra ou halteres'], ['Leg_Extensions', 3, '10–15', 90], ['Seated_Leg_Curl', 3, '10–12', 90, 'sentado cresce mais que deitado'], ['Standing_Calf_Raises', 3, '10–15', 60, '1 s parado embaixo; sem aparelho, no Smith'], ['Cable_Crunch', 3, '10–15', 60]] },
+      { nome: 'Superior B', ex: [['Machine_Shoulder_Military_Press', 3, '6–10', 120], ['V-Bar_Pulldown', 3, '8–12', 90], ['Cable_Crossover', 3, '10–15', 90], ['Seated_Cable_Rows', 3, '8–12', 90], ['Reverse_Machine_Flyes', 2, '12–15', 60], ['Side_Lateral_Raise', 3, '12–15', 60], ['Triceps_Pushdown_-_Rope_Attachment', 2, '10–15', 0, 'bi-set com o próximo'], ['Hammer_Curls', 2, '10–12', 60]] },
+      { nome: 'Inferior B', ex: [['Leg_Press', 3, '8–12', 150], ['Barbell_Hip_Thrust', 3, '8–12', 120, 'barra ou Smith'], ['Split_Squat_with_Dumbbells', 2, '8–12 cada perna', 90, 'búlgaro'], ['Lying_Leg_Curls', 3, '10–12', 90, 'sem mesa flexora: cadeira flexora'], ['Calf_Press_On_The_Leg_Press_Machine', 3, '12–15', 60], ['Hanging_Leg_Raise', 3, '10–15', 60]] }
+    ] },
   /* ---------- 4. Upper/Lower do Lucas Lopes: PENDENTE (sem fonte acessível) ---------- */
   { id: 'ul4-ll', nome: 'Upper/Lower Natural (@lucaslopesnutri)', pendente: true, nivel: 2, objetivo: ['hipertrofia'], dias: 4,
     fonte: { tipo: 'original', nome: 'Lucas Lopes (@lucaslopesnutri)', url: 'https://www.instagram.com/lucaslopesnutri/' },
