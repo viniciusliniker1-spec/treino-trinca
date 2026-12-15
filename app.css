@@ -353,6 +353,17 @@ button.tile{cursor:pointer}
 .timer .lbl span{display:block;text-transform:none;letter-spacing:0;color:var(--fg);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .timer .ctl{display:flex;gap:6px}
 .timer .ctl button{height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:13px}
+.timer .ctl #tPip{width:36px;padding:0;display:grid;place-items:center;color:var(--accent-2)}
+.timer .ctl #tPip[hidden]{display:none}
+.timer .ctl #tPip svg{width:18px;height:18px}
+.timer .ctl #tPip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--line-strong)}
+.timer.end .ctl #tPip{color:#fff}
+.menu .sw{margin-left:auto;position:relative;width:42px;height:24px;border-radius:99px;background:var(--sunken);border:1px solid var(--line-strong);flex:none;transition:background .2s}
+.menu .sw::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:transform .2s var(--ease),background .2s}
+.menu [aria-checked="true"] .sw{background:var(--accent);border-color:var(--accent)}
+.menu [aria-checked="true"] .sw::after{transform:translateX(18px);background:#fff}
+.timer .lbl{overflow:hidden}
+@media (max-width:420px){.timer{gap:8px;padding:10px 10px}.timer .t{font-size:28px;min-width:60px}.timer .ctl{gap:4px}.timer .ctl button{padding:0 7px;font-size:12.5px}.timer .ctl #tPip{width:32px;padding:0}}
 .timer-prog{position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:9px;background:var(--sunken)}
 .timer-prog span{display:block;height:100%;background:var(--accent-grad);transform-origin:left;border-radius:9px}
 .timer.end{background:var(--ok);border-color:var(--ok);color:#fff}

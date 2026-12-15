@@ -244,6 +244,7 @@ function render() {
   if (st.view === 'biblioteca') setupLibObserver();
   if (st.view === 'shape') fillShape();
   if (st.view === 'hoje' && D.sess) startClock();
+  restRestore();
 }
 window.addEventListener('scroll', () => { const t = $('top'); if (t) t.classList.toggle('scrolled', scrollY > 4); }, { passive: true });
 
@@ -638,9 +639,15 @@ function renderPerfil() {
   <div class="field"><span class="lbl-s">Dias por semana</span><div class="seg">${[2, 3, 4, 5, 6].map(n => `<button type="button" data-act="pf-days" data-v="${n}" aria-pressed="${P.days === n}">${n}</button>`).join('')}</div></div>
   <div class="field"><span class="lbl-s">Cor do app</span><div class="colors">${COLORS.map(c => `<button type="button" data-act="pf-color" data-c="${c}" style="--c:${c}" aria-label="Cor do app" aria-pressed="${cmap(P.color) === c}"></button>`).join('')}</div></div></div></section>
   <h3>Acompanhamento</h3><div class="menu"><button type="button" data-dgo="progresso">${I.cal}Peso e resumo da dieta${I.chev}</button><button type="button" data-go="shape">${I.cam}Shape: fotos de evolução${I.chev}</button><button type="button" data-go="guia">${I.drop}Proteína e recuperação${I.chev}</button></div>
+  ${restPrefs()}
   <h3>Conta neste aparelho</h3><div class="menu"><button type="button" data-act="pin-set">${I.lock}${P.pin ? 'Trocar ou remover PIN' : 'Criar PIN de acesso'}${I.chev}</button><button type="button" data-act="switch">${I.swap}Trocar de perfil${I.chev}</button><button type="button" data-act="export">${I.dl}Exportar backup${I.chev}</button><label class="mi" for="imp">${I.ul}Importar backup${I.chev}</label><button type="button" class="danger" data-act="del-prof">${I.trash}Excluir este perfil</button></div>
   <input type="file" id="imp" accept="application/json,.json" hidden>
   <p class="tiny" style="margin-top:12px">Os perfis ficam guardados só neste aparelho e navegador. O PIN evita que outra pessoa abra seu perfil por engano, mas não é uma senha forte. Para usar em outro celular, exporte o backup e importe lá.</p></main>`;
+}
+function restPrefs() {
+  const sup = 'Notification' in window, on = restNotifOn(), blocked = sup && Notification.permission === 'denied';
+  return `<h3>Preferências</h3>${sup ? `<div class="menu"><button type="button" data-act="rn-toggle" role="switch" aria-checked="${on}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg>Avisos do descanso fora do app<span class="sw" aria-hidden="true"></span></button></div>` : ''}
+  <p class="tiny" style="margin-top:10px">${blocked ? 'As notificações estão bloqueadas neste navegador. Libere nas configurações do site para ver o tempo de descanso com o app fechado. ' : ''}Mostra o tempo na barra de notificações enquanto você usa outro app. ${pipOk() ? 'O botão de janela flutuante no cronômetro (Minimizar) abre uma janelinha com a contagem por cima de outros apps.' : ''}</p>`;
 }
 function openPhotoMenu() {
   $('shIn').innerHTML = `<div class="sh-h"><div class="grow"><span class="eyebrow">Perfil</span><h3>Foto de perfil</h3></div><button type="button" class="icon-btn" data-close aria-label="Fechar">${I.close}</button></div>
@@ -716,21 +723,114 @@ async function shrink(file) {
 }
 
 /* ---------- Timer de descanso ---------- */
-let tEnd = 0, tDur = 0, tInt = null, actx = null, wl = null;
+let tEnd = 0, tDur = 0, tInt = null, actx = null, wl = null, tLabel = '';
 function beep() { if (!actx) return; const t0 = actx.currentTime; [0, .22, .44].forEach((o, i) => { const os = actx.createOscillator(), g = actx.createGain(); os.type = 'sine'; os.frequency.value = i === 2 ? 1320 : 880; g.gain.setValueAtTime(.0001, t0 + o); g.gain.exponentialRampToValueAtTime(.35, t0 + o + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + o + .18); os.connect(g).connect(actx.destination); os.start(t0 + o); os.stop(t0 + o + .2); }); }
+/* Persistência: D.sess.rest = { end, dur, label } sobrevive a recarga/fechamento do app */
+function restSave() { try { if (D && D.sess) { D.sess.rest = { end: tEnd, dur: tDur, label: tLabel }; saveD(); } } catch (e) { } }
+function restDrop() { try { if (D && D.sess && D.sess.rest) { delete D.sess.rest; saveD(); } } catch (e) { } }
+/* Notificações (precisam do service worker) */
+function restNotifOn() { try { return 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem('tt2:restnotif') !== '0'; } catch (e) { return false; } }
+function restSW(fn) { try { if ('serviceWorker' in navigator) navigator.serviceWorker.ready.then(fn).catch(() => { }); } catch (e) { } }
+const restClock = ms => { const d = new Date(ms), p = n => String(n).padStart(2, '0'); return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); };
+let rnLast = 0;
+function restNotify(force) {
+  try {
+    if (!document.hidden || !tInt || !restNotifOn()) return;
+    const now = Date.now(); if (!force && now - rnLast < 5000) return; rnLast = now;
+    const left = Math.max(0, Math.ceil((tEnd - now) / 1000)), lb = tLabel;
+    restSW(r => r.showNotification('Descanso · ' + fmtT(left), { tag: 'fb-rest', body: 'Termina às ' + restClock(tEnd) + ' · ' + lb, silent: true, renotify: false, icon: 'icons/icon-192-v2.png', badge: 'icons/favicon-32-v2.png', actions: [{ action: 'plus', title: '+15 s' }, { action: 'skip', title: 'Pular' }] }));
+  } catch (e) { }
+}
+function restNotifyEnd() {
+  try {
+    if (!document.hidden || !restNotifOn()) return; const lb = tLabel;
+    restSW(r => r.showNotification('Bora! Descanso acabou', { tag: 'fb-rest', body: lb, renotify: true, silent: false, vibrate: [300, 150, 300, 150, 300], requireInteraction: true, icon: 'icons/icon-192-v2.png', badge: 'icons/favicon-32-v2.png' }));
+  } catch (e) { }
+}
+function restClearNotifs() { restSW(r => r.getNotifications({ tag: 'fb-rest' }).then(l => l.forEach(n => n.close())).catch(() => { })); }
+/* Janela flutuante (Picture-in-Picture) */
+const pipOk = () => { try { return !!(document.pictureInPictureEnabled && HTMLCanvasElement.prototype.captureStream); } catch (e) { return false; } };
+let pipCv = null, pipVid = null, pipInt = null;
+function pipDraw() {
+  const c = pipCv; if (!c) return; const g = c.getContext('2d'), W = 320, H = 180;
+  const act = !$('timer').hidden && tEnd, left = act ? (tEnd - Date.now()) / 1000 : 0, end = act && left <= 0;
+  g.clearRect(0, 0, W, H); g.fillStyle = end ? '#F58220' : '#050B12'; g.fillRect(0, 0, W, H);
+  const fnt = 'Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (!end) { const gr = g.createRadialGradient(W, 0, 0, W, 0, 220); gr.addColorStop(0, '#0A2A4A'); gr.addColorStop(1, 'rgba(10,42,74,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
+  g.fillStyle = end ? '#FFFFFF' : '#9AA8B8'; g.font = '600 13px ' + fnt; g.fillText(end ? 'DESCANSO ACABOU' : 'DESCANSO', W / 2, 22);
+  if (end) { g.fillStyle = '#FFFFFF'; g.font = '800 76px ' + fnt; g.fillText('BORA', W / 2, 86); }
+  else if (act) { g.fillStyle = '#F2F6FA'; g.font = '800 70px ' + fnt; g.fillText(fmtT(Math.ceil(left)), W / 2, 84); }
+  else { g.fillStyle = '#22B8FF'; g.font = '800 54px ' + fnt; g.fillText('Pronto', W / 2, 78); }
+  g.font = '500 15px ' + fnt; g.fillStyle = end ? '#FFFFFF' : '#9AA8B8';
+  let tx = act ? tLabel : 'toque a série no app'; while (tx.length > 3 && g.measureText(tx).width > W - 28) tx = tx.slice(0, -2); if (act && tx !== tLabel) tx = tx.trim() + '…';
+  g.fillText(tx, W / 2, 133);
+  if (act) { const bw = W - 40; g.fillStyle = end ? 'rgba(255,255,255,.35)' : '#16304A'; g.fillRect(20, 156, bw, 8); const f = end ? 0 : Math.max(0, Math.min(1, left / tDur)); if (f > 0) { const lg = g.createLinearGradient(20, 0, 20 + bw, 0); lg.addColorStop(0, '#0A6CFF'); lg.addColorStop(1, '#22B8FF'); g.fillStyle = lg; g.fillRect(20, 156, bw * f, 8); } }
+}
+function pipPrep() {
+  if (pipVid || !pipOk()) return;
+  try {
+    pipCv = document.createElement('canvas'); pipCv.width = 320; pipCv.height = 180; pipDraw();
+    pipVid = document.createElement('video'); pipVid.muted = true; pipVid.defaultMuted = true; pipVid.playsInline = true; pipVid.setAttribute('playsinline', ''); pipVid.setAttribute('aria-hidden', 'true'); pipVid.tabIndex = -1;
+    pipVid.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
+    pipVid.srcObject = pipCv.captureStream(4); document.body.appendChild(pipVid);
+    pipVid.addEventListener('enterpictureinpicture', () => { clearInterval(pipInt); pipInt = setInterval(pipDraw, 250); pipDraw(); pipMedia(true); $('tPip').setAttribute('aria-pressed', 'true'); });
+    pipVid.addEventListener('leavepictureinpicture', () => { clearInterval(pipInt); pipInt = null; pipMedia(false); const b = $('tPip'); if (b) b.setAttribute('aria-pressed', 'false'); });
+    pipVid.play().catch(() => { });
+  } catch (e) { pipVid = null; }
+}
+function pipMedia(on) {
+  try {
+    if (!('mediaSession' in navigator)) return;
+    const ms = navigator.mediaSession;
+    if (on) { ms.metadata = new MediaMetadata({ title: 'Descanso', artist: 'Fit Building' }); ms.setActionHandler('nexttrack', () => restPlus()); ms.setActionHandler('previoustrack', () => restSkip()); }
+    else { ms.metadata = null; ms.setActionHandler('nexttrack', null); ms.setActionHandler('previoustrack', null); }
+  } catch (e) { }
+}
+function pipClose() { try { if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => { }); } catch (e) { } }
+function pipToggle() {
+  try {
+    if (document.pictureInPictureElement) { document.exitPictureInPicture().catch(() => { }); return; }
+    pipPrep(); if (!pipVid) return; pipDraw();
+    const go = () => pipVid.requestPictureInPicture().catch(() => toast('Não foi possível abrir a janela flutuante.'));
+    const p = pipVid.play(); p && p.catch && p.catch(() => { });
+    if (pipVid.readyState >= 1) go(); else pipVid.addEventListener('loadedmetadata', go, { once: true });
+  } catch (e) { }
+}
 function tick() {
-  const left = Math.ceil((tEnd - Date.now()) / 1000); $('tTime').textContent = fmtT(Math.max(0, left)); $('tProg').style.transform = `scaleX(${Math.max(0, Math.min(1, left / tDur))})`;
-  if (left <= 0) { clearInterval(tInt); tInt = null; $('tTime').textContent = 'Bora'; $('timer').classList.add('end'); beep(); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { } setTimeout(stopTimer, 4000); }
+  const now = Date.now(), left = Math.ceil((tEnd - now) / 1000); $('tTime').textContent = fmtT(Math.max(0, left)); $('tProg').style.transform = `scaleX(${Math.max(0, Math.min(1, left / tDur))})`;
+  if (left <= 0) {
+    if (now - tEnd > 30000) { stopTimer(); return; } // acabou há muito tempo enquanto estava fora: sem beep atrasado
+    clearInterval(tInt); tInt = null; $('tTime').textContent = 'Bora'; $('timer').classList.add('end'); pipDraw(); beep(); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { } restNotifyEnd(); setTimeout(() => stopTimer(true), 4000); return;
+  }
+  restNotify(false);
 }
 async function startTimer(sec, label) {
-  tDur = sec; tEnd = Date.now() + sec * 1000; $('tWhat').textContent = label; const t = $('timer'); t.hidden = false; t.classList.remove('end'); clearInterval(tInt); tInt = setInterval(tick, 250); tick();
+  try { if ('Notification' in window && Notification.permission === 'default' && !localStorage.getItem('tt2:restnotif-asked') && localStorage.getItem('tt2:restnotif') !== '0') { localStorage.setItem('tt2:restnotif-asked', '1'); Notification.requestPermission().catch(() => { }); } } catch (e) { }
+  tDur = sec; tEnd = Date.now() + sec * 1000; tLabel = label; $('tWhat').textContent = label; const t = $('timer'); t.hidden = false; t.classList.remove('end'); clearInterval(tInt); tInt = setInterval(tick, 250); tick(); restSave(); pipPrep();
   try { if ('wakeLock' in navigator && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) { }
 }
-function stopTimer() { clearInterval(tInt); tInt = null; $('timer').hidden = true; $('timer').classList.remove('end'); try { wl && wl.release(); } catch (e) { } wl = null; }
-$('tPlus').onclick = () => { tEnd += 15000; tDur += 15; tick(); };
-$('tMinus').onclick = () => { tEnd = Math.max(Date.now() + 1000, tEnd - 15000); tick(); };
-$('tSkip').onclick = stopTimer;
-document.addEventListener('visibilitychange', () => { if (!document.hidden && tInt) tick(); });
+function stopTimer(keepEnd) { clearInterval(tInt); tInt = null; $('timer').hidden = true; $('timer').classList.remove('end'); try { wl && wl.release(); } catch (e) { } wl = null; restDrop(); if (!(keepEnd === true && document.hidden)) restClearNotifs(); pipDraw(); }
+function restPlus() { if (!tInt) return; tEnd += 15000; tDur += 15; restSave(); tick(); restNotify(true); }
+function restSkip() { stopTimer(); }
+/* Restaura o descanso depois de recarregar ou reabrir o app */
+function restRestore() {
+  try {
+    if (!D || !D.sess || !D.sess.rest || !$('timer').hidden) return;
+    const r = D.sess.rest, late = Date.now() - r.end;
+    if (!(r.end > 0) || !(r.dur > 0) || late > 30000) { restDrop(); return; }
+    tEnd = r.end; tDur = r.dur; tLabel = r.label || ''; $('tWhat').textContent = tLabel; const t = $('timer'); t.hidden = false; pipPrep();
+    if (late >= 0) { $('tTime').textContent = 'Bora'; $('tProg').style.transform = 'scaleX(0)'; t.classList.add('end'); setTimeout(() => stopTimer(true), 4000); }
+    else { t.classList.remove('end'); clearInterval(tInt); tInt = setInterval(tick, 250); tick(); try { if ('wakeLock' in navigator && !wl) navigator.wakeLock.request('screen').then(x => { wl = x; x.addEventListener('release', () => { wl = null; }); }).catch(() => { }); } catch (e) { } }
+  } catch (e) { }
+}
+$('tPlus').onclick = restPlus;
+$('tMinus').onclick = () => { tEnd = Math.max(Date.now() + 1000, tEnd - 15000); restSave(); tick(); };
+$('tSkip').onclick = restSkip;
+if (pipOk()) { $('tPip').hidden = false; $('tPip').onclick = pipToggle; }
+document.addEventListener('visibilitychange', () => { if (document.hidden) restNotify(true); else { restClearNotifs(); if (tInt) tick(); } });
+window.addEventListener('pageshow', () => { if (tInt) tick(); });
+window.addEventListener('focus', () => { if (tInt) tick(); });
+try { if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { const d = e.data; if (d && d.type === 'rest') { if (d.op === 'plus') restPlus(); else if (d.op === 'skip') restSkip(); } }); } catch (e) { }
 document.addEventListener('pointerdown', () => { if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } else if (actx.state === 'suspended') actx.resume(); }, { passive: true });
 
 /* ---------- Eventos ---------- */
@@ -758,8 +858,8 @@ document.addEventListener('click', async ev => {
       break; }
     case 'finish': { if (!armFinish) { armFinish = true; b.textContent = 'Toque de novo para confirmar'; setTimeout(() => { armFinish = false; const f = $('finish'); if (f) f.textContent = 'Concluir treino'; }, 4000); return; }
       armFinish = false; const s = D.sess, w = wById(s.wid); let sets = 0; w.ex.forEach((e, i) => { if (s.kg[i]) D.loads[e.x] = s.kg[i]; sets += (s.sets[i] || []).filter(Boolean).length; });
-      D.log.push({ d: today(), wid: w.id, name: w.name, sets, dur: Math.round((Date.now() - s.start) / 60000) }); const idx = D.workouts.indexOf(w); D.seq = (idx + 1) % D.workouts.length; D.sess = null; saveD(); stopTimer(); go('hoje'); toast(`Treino concluído: ${sets} série${sets === 1 ? '' : 's'}. Boa!`); break; }
-    case 'cancel-sess': if (!confirmSoft(b, 'Toque de novo para cancelar (nada é salvo)')) return; D.sess = null; saveD(); stopTimer(); render(); break;
+      D.log.push({ d: today(), wid: w.id, name: w.name, sets, dur: Math.round((Date.now() - s.start) / 60000) }); const idx = D.workouts.indexOf(w); D.seq = (idx + 1) % D.workouts.length; D.sess = null; saveD(); stopTimer(); pipClose(); go('hoje'); toast(`Treino concluído: ${sets} série${sets === 1 ? '' : 's'}. Boa!`); break; }
+    case 'cancel-sess': if (!confirmSoft(b, 'Toque de novo para cancelar (nada é salvo)')) return; D.sess = null; saveD(); stopTimer(); pipClose(); render(); break;
     case 'ex': openEx(ds.id); break;
     case 'new-w': newWorkout(); break;
     case 'edit-w': go('treino', ds.id); break;
@@ -796,10 +896,11 @@ document.addEventListener('click', async ev => {
     case 'pf-color': P.color = ds.c; saveRoot(); render(); break;
     case 'pf-photo-menu': openPhotoMenu(); break;
     case 'pf-photo-del': closeSheet(); delete P.photo; saveRoot(); toast('Foto removida.'); render(); break;
+    case 'rn-toggle': { try { if (restNotifOn()) { localStorage.setItem('tt2:restnotif', '0'); } else { localStorage.setItem('tt2:restnotif', '1'); if (Notification.permission === 'default') await Notification.requestPermission(); if (Notification.permission !== 'granted') toast('Permita as notificações nas configurações do navegador.'); } } catch (x) { } render(); break; }
     case 'pin-set': openPinSheet(); break;
     case 'pin-save': { const v = ($('pin-new').value || '').trim(); if (!/^\d{4}$/.test(v)) { toast('Use 4 números.'); return; } P.pin = pinHash(P.id, v); saveRoot(); closeSheet(); toast('PIN salvo.'); render(); break; }
     case 'pin-remove': P.pin = null; saveRoot(); closeSheet(); toast('PIN removido.'); render(); break;
-    case 'switch': P = null; D = null; stopTimer(); try { sessionStorage.removeItem('tt2:unlocked'); } catch (e) { } st.who = null; try { history.replaceState(null, '', '#'); } catch (e) { } render(); window.scrollTo({ top: 0 }); break;
+    case 'switch': P = null; D = null; stopTimer(); pipClose(); try { sessionStorage.removeItem('tt2:unlocked'); } catch (e) { } st.who = null; try { history.replaceState(null, '', '#'); } catch (e) { } render(); window.scrollTo({ top: 0 }); break;
     case 'export': exportBackup(); break;
     case 'del-prof': { if (!confirmSoft(b, `Toque de novo para excluir ${P.name} e todos os treinos`)) return; const id = P.id; root.profiles = root.profiles.filter(p => p.id !== id); if (root.legacy === id) delete root.legacy; saveRoot(); LS.del(dataKey(id)); LS.del(NKEY(id)); dietReset(); try { (await IDB.all()).filter(x => x.pid === id).forEach(x => IDB.del(x.id)); } catch (e) { } P = null; D = null; st.who = null; render(); break; }
     case 'shp-save': { const dr = shp.draft; const rec = { id: Date.now(), pid: P.id, date: $('shp-date').value || today(), kg: $('shp-kg').value, cint: $('shp-cint').value, photos: {} }; POSES.forEach(([k]) => { if (dr[k]) rec.photos[k] = dr[k]; }); try { await IDB.put(rec); shp = { draft: {}, a: null, b: rec.id }; toast('Registro salvo.'); } catch (e) { toast('Não foi possível salvar as fotos.'); } fillShape(); break; }
