@@ -644,10 +644,11 @@ function renderPerfil() {
   <input type="file" id="imp" accept="application/json,.json" hidden>
   <p class="tiny" style="margin-top:12px">Os perfis ficam guardados só neste aparelho e navegador. O PIN evita que outra pessoa abra seu perfil por engano, mas não é uma senha forte. Para usar em outro celular, exporte o backup e importe lá.</p></main>`;
 }
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function restPrefs() {
   const sup = 'Notification' in window, on = restNotifOn(), blocked = sup && Notification.permission === 'denied';
   return `<h3>Preferências</h3>${sup ? `<div class="menu"><button type="button" data-act="rn-toggle" role="switch" aria-checked="${on}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg>Avisos do descanso fora do app<span class="sw" aria-hidden="true"></span></button></div>` : ''}
-  <p class="tiny" style="margin-top:10px">${blocked ? 'As notificações estão bloqueadas neste navegador. Libere nas configurações do site para ver o tempo de descanso com o app fechado. ' : ''}Mostra o tempo na barra de notificações enquanto você usa outro app. ${pipOk() ? 'O botão de janela flutuante no cronômetro (Minimizar) abre uma janelinha com a contagem por cima de outros apps.' : ''}</p>`;
+  <p class="tiny" style="margin-top:10px">${blocked ? 'As notificações estão bloqueadas neste navegador. Libere nas configurações do site para ver o tempo de descanso com o app fechado. ' : ''}${sup ? 'Mostra o tempo na barra de notificações enquanto você usa outro app. ' : ''}${pipOk() ? 'O botão de janela flutuante no cronômetro (Minimizar) abre uma janelinha com a contagem por cima de outros apps.' : ''}${isIOS() ? ' No iPhone, o iOS pausa o app logo que você sai dele: deixe a janela flutuante aberta para a contagem e o aviso de fim continuarem. A contagem nunca se perde, porque é calculada pelo relógio.' : ''}</p>`;
 }
 function openPhotoMenu() {
   $('shIn').innerHTML = `<div class="sh-h"><div class="grow"><span class="eyebrow">Perfil</span><h3>Foto de perfil</h3></div><button type="button" class="icon-btn" data-close aria-label="Fechar">${I.close}</button></div>
@@ -749,7 +750,9 @@ function restNotifyEnd() {
 }
 function restClearNotifs() { restSW(r => r.getNotifications({ tag: 'fb-rest' }).then(l => l.forEach(n => n.close())).catch(() => { })); }
 /* Janela flutuante (Picture-in-Picture) */
-const pipOk = () => { try { return !!(document.pictureInPictureEnabled && HTMLCanvasElement.prototype.captureStream); } catch (e) { return false; } };
+const pipWk = () => { try { return typeof HTMLVideoElement.prototype.webkitSetPresentationMode === 'function' && !!HTMLVideoElement.prototype.hasOwnProperty('webkitSupportsPresentationMode'); } catch (e) { return false; } };
+const pipOk = () => { try { return !!((document.pictureInPictureEnabled || pipWk()) && HTMLCanvasElement.prototype.captureStream); } catch (e) { return false; } };
+const pipIsOpen = () => { try { return !!(document.pictureInPictureElement || (pipVid && pipVid.webkitPresentationMode === 'picture-in-picture')); } catch (e) { return false; } };
 let pipCv = null, pipVid = null, pipInt = null;
 function pipDraw() {
   const c = pipCv; if (!c) return; const g = c.getContext('2d'), W = 320, H = 180;
@@ -773,8 +776,11 @@ function pipPrep() {
     pipVid = document.createElement('video'); pipVid.muted = true; pipVid.defaultMuted = true; pipVid.playsInline = true; pipVid.setAttribute('playsinline', ''); pipVid.setAttribute('aria-hidden', 'true'); pipVid.tabIndex = -1;
     pipVid.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
     pipVid.srcObject = pipCv.captureStream(4); document.body.appendChild(pipVid);
-    pipVid.addEventListener('enterpictureinpicture', () => { clearInterval(pipInt); pipInt = setInterval(pipDraw, 250); pipDraw(); pipMedia(true); $('tPip').setAttribute('aria-pressed', 'true'); });
-    pipVid.addEventListener('leavepictureinpicture', () => { clearInterval(pipInt); pipInt = null; pipMedia(false); const b = $('tPip'); if (b) b.setAttribute('aria-pressed', 'false'); });
+    const pipOn = () => { clearInterval(pipInt); pipInt = setInterval(pipDraw, 250); pipDraw(); pipMedia(true); $('tPip').setAttribute('aria-pressed', 'true'); };
+    const pipOff = () => { clearInterval(pipInt); pipInt = null; pipMedia(false); const b = $('tPip'); if (b) b.setAttribute('aria-pressed', 'false'); };
+    pipVid.addEventListener('enterpictureinpicture', pipOn); pipVid.addEventListener('leavepictureinpicture', pipOff);
+    /* iPhone/iPad (Safari): API própria do WebKit */
+    pipVid.addEventListener('webkitpresentationmodechanged', () => { pipVid.webkitPresentationMode === 'picture-in-picture' ? pipOn() : pipOff(); });
     pipVid.play().catch(() => { });
   } catch (e) { pipVid = null; }
 }
@@ -786,14 +792,18 @@ function pipMedia(on) {
     else { ms.metadata = null; ms.setActionHandler('nexttrack', null); ms.setActionHandler('previoustrack', null); }
   } catch (e) { }
 }
-function pipClose() { try { if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => { }); } catch (e) { } }
+function pipClose() { try { if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => { }); else if (pipVid && pipVid.webkitPresentationMode === 'picture-in-picture') pipVid.webkitSetPresentationMode('inline'); } catch (e) { } }
 function pipToggle() {
   try {
-    if (document.pictureInPictureElement) { document.exitPictureInPicture().catch(() => { }); return; }
+    if (pipIsOpen()) { pipClose(); return; }
     pipPrep(); if (!pipVid) return; pipDraw();
-    const go = () => pipVid.requestPictureInPicture().catch(() => toast('Não foi possível abrir a janela flutuante.'));
+    const fail = () => toast('Não foi possível abrir a janela flutuante.');
+    const go = () => { try { pipVid.requestPictureInPicture().catch(fail); } catch (e) { fail(); } };
     const p = pipVid.play(); p && p.catch && p.catch(() => { });
-    if (pipVid.readyState >= 1) go(); else pipVid.addEventListener('loadedmetadata', go, { once: true });
+    /* O iPhone exige a chamada dentro do toque: sem esperar metadados, usa a API do WebKit */
+    if (document.pictureInPictureEnabled && pipVid.readyState >= 1) go();
+    else if (pipWk()) { try { pipVid.webkitSetPresentationMode('picture-in-picture'); } catch (e) { fail(); } }
+    else if (document.pictureInPictureEnabled) pipVid.addEventListener('loadedmetadata', go, { once: true });
   } catch (e) { }
 }
 function tick() {
