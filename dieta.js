@@ -452,5 +452,5 @@ document.addEventListener('submit', e => {
   if (t.id === 'barForm') { e.preventDefault(); offBarcode($('nbar').value); }
   if (t.id === 'cForm') { e.preventDefault(); saveCustom(t); }
   if (t.id === 'mForm') { e.preventDefault(); saveMetas(); }
-  if (t.id === 'pForm') { e.preventDefault(); const kg = pnum($('npeso').value); if (!(kg > 30 && kg < 300)) { toast('Digite o peso em kg.'); return; } logPeso(kg); toast('Peso salvo.'); render(); }
+  if (t.id === 'pForm') { e.preventDefault(); const kg = pnum($('npeso').value); if (!(kg > 30 && kg < 300)) { toast('Digite o peso em kg.'); return; } logPeso(kg); const na = evCheck(); toast('Peso salvo.' + evAchTxt(na)); render(); }
 });

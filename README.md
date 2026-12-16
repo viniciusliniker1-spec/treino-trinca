@@ -6,6 +6,14 @@ Perfis por pessoa (com PIN opcional), montador de treino, biblioteca com 528 exe
 
 Publique esta pasta em qualquer hospedagem com HTTPS (GitHub Pages, Netlify, Vercel) e instale pelo navegador do celular.
 
+Registro de treino por série: carga e repetições de cada série (com sugestão da última vez), recordes (maior carga e 1RM estimado), histórico por exercício com gráfico e resumo ao concluir. Fica em `D.log[].ex` (`[{x, s:[[kg, reps]]}]`) e entra no backup.
+
+Bi-set de verdade: `bs: 1` num exercício do treino liga ele ao próximo (editor com chave "Bi-set com o próximo"). Na sessão o grupo vira um cartão com séries alternadas por rodada (A1, B1, A2, B2) e o descanso só começa depois do último exercício da rodada. Cardio (esteira, bicicleta ergométrica, elíptico) em `D.cardio` com kcal estimada por MET (2024 Compendium) × peso × horas.
+
+Compartilhar: card do treino (1080×1920) e card de conquista desenhados em canvas no próprio aparelho (sem servidor), enviados pela folha de compartilhamento do sistema (`navigator.share` com arquivo) ou, onde não houver, por prévia + download; botões no resumo do treino, em Últimos treinos e nas conquistas.
+
+Constância e evolução: sequência semanal (semanas de segunda a domingo com treinos em pelo menos P.days dias), tela Evolução (calendário do mês com treino, cardio e dieta; gráficos de peso, medidas, treinos e volume por semana; conquistas em `D.ach`). Medidas do Shape (cintura, braço, peito, abdômen, quadril, coxa) podem ser salvas sem fotos e são copiadas para `D.meas`, que entra no backup (as fotos não).
+
 Os dados ficam no aparelho (localStorage e IndexedDB). Para trocar de celular, use Perfil > Exportar backup.
 
 Biblioteca: gerada por `python3 tools/build_library.py exercises.json`, a partir do
