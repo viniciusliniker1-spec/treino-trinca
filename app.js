@@ -318,13 +318,12 @@ function applyMonth(m, silent) {
 
 /* ---------- Cardio ---------- */
 /* D.cardio = [{ id, d, t: 'esteira'|'bike'|'eliptico', min, int: 1|2|3, kcal }]
-   kcal = MET × peso (kg) × horas. MET por intensidade [leve, moderada, forte], baseados no
-   2024 Adult Compendium of Physical Activities (pacompendium.com), categorias:
-   esteira: caminhada ~5 km/h = 3,5 · caminhada rápida ~6,5 km/h = 5,0 · corrida ~9,7 km/h = 9,8
-   bicicleta ergométrica: 30-50 W = 3,5 · 90-100 W = 6,8 · 101-160 W = 8,8
-   elíptico: leve = 4,0 · moderado = 5,5 · forte = 7,5 (valores aproximados; a categoria não tem faixas tão finas)
-   Os valores foram escolhidos de memória: conferir os códigos exatos no site antes de tratar como referência. */
-const CD = { esteira: { n: 'Esteira', met: [3.5, 5, 9.8] }, bike: { n: 'Bicicleta ergométrica', met: [3.5, 6.8, 8.8] }, eliptico: { n: 'Elíptico', met: [4, 5.5, 7.5] } };
+   kcal = MET × peso (kg) × horas. MET por intensidade [leve, moderada, forte], conferidos no
+   2024 Adult Compendium of Physical Activities (pacompendium.com) em 16/12/2026:
+   esteira: 17355 caminhada 3,0-3,4 mph (~5 km/h) = 3,8 · 17361 caminhada 4,0-4,4 mph (~6,5 km/h) = 5,8 · 12020 trote = 7,5
+   bicicleta ergométrica: 01214 50 W = 4,0 · 01220 90-100 W = 6,0 · 01228 126-150 W = 8,0
+   elíptico: 02048 moderado = 5,0 · 02049 vigoroso = 9,0 · leve = 4,0 (estimativa: o Compendium não tem código leve) */
+const CD = { esteira: { n: 'Esteira', met: [3.8, 5.8, 7.5] }, bike: { n: 'Bicicleta ergométrica', met: [4, 6, 8] }, eliptico: { n: 'Elíptico', met: [4, 5, 9] } };
 const CDI = ['Leve', 'Moderada', 'Forte'];
 let cdr = { t: 'esteira', int: 2 };
 function cdPeso() { let w = NaN; try { w = pesoAtual(); } catch (e) { } return w > 0 ? { kg: w, est: false } : { kg: 75, est: true }; }
