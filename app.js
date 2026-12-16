@@ -394,7 +394,7 @@ function renderHoje() {
   h += `<div class="menu"><button type="button" data-act="cd-new">${I.pulse}<span class="grow">Registrar cardio${cdWeek.length ? `<small class="mi-s">${cdWeek.length} nesta semana · ${cdWeek.reduce((a, c) => a + c.min, 0)} min · ~${n0(cdWeek.reduce((a, c) => a + c.kcal, 0))} kcal</small>` : '<small class="mi-s">Esteira, bicicleta ou elíptico</small>'}</span>${I.chev}</button></div>`;
   if (D.log.length || D.cardio.length) {
     const items = D.log.map(l => ({ d: l.d, k: 't', l })).concat(D.cardio.map(c => ({ d: c.d, k: 'c', c }))).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : 0).slice(0, 6);
-    h += `<section class="sec"><h3>Últimos treinos</h3><div class="card" style="padding:4px 16px">${items.map(x => x.k === 't' ? `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="grow" style="font-weight:500">${esc(x.l.name)}</span><span class="sub">${x.l.dur ? x.l.dur + ' min · ' : ''}${fmtDate(x.l.d)}</span></div>`
+    h += `<section class="sec"><h3>Últimos treinos</h3><div class="card" style="padding:4px 16px">${items.map(x => x.k === 't' ? `<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="grow" style="font-weight:500">${esc(x.l.name)}</span><span class="sub">${x.l.dur ? x.l.dur + ' min · ' : ''}${fmtDate(x.l.d)}</span><button type="button" class="icon-btn" data-act="sh-log" data-i="${D.log.indexOf(x.l)}" aria-label="Compartilhar ${esc(x.l.name)}">${shIc}</button></div>`
       : `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="grow" style="font-weight:500">Cardio · ${CD[x.c.t] ? esc(CD[x.c.t].n) : ''}<small class="mi-s">${CDI[x.c.int - 1] || ''} · ${x.c.min} min · ~${n0(x.c.kcal)} kcal</small></span><span class="sub">${fmtDate(x.c.d)}</span><button type="button" class="icon-btn" data-act="cd-del" data-id="${x.c.id}" aria-label="Apagar cardio">${I.trash}</button></div>`).join('')}</div></section>`;
   }
   return h + '</main>';
@@ -484,8 +484,8 @@ function lgSummary(w, s, ex, sets, dur, recs, prev, ach = []) {
   ${recs.length ? `<h4 style="margin:14px 0 6px">Recordes batidos</h4><div class="lgh">${recs.map(r => `<div class="row"><span class="prb on" aria-hidden="true">★</span><span class="grow">${esc(r.n)}</span><b class="num">${esc(r.t)}</b></div>`).join('')}</div>` : ''}
   ${ach.length ? `<h4 style="margin:14px 0 6px">Conquistas desbloqueadas</h4><div class="lgh">${ach.map(a => `<div class="row"><span class="prb on" aria-hidden="true">★</span><span class="grow">${esc(a.n)}</span></div>`).join('')}</div>` : ''}
   <div class="cdnote"><span>Vai fazer cardio?</span><button type="button" class="btn sm" data-act="cd-new">Registrar</button></div>
-  <div class="stack" style="margin-top:16px"><button type="button" class="btn pri block" data-close>Fechar</button></div>`;
-  showSheet();
+  <div class="stack" style="margin-top:16px"><button type="button" class="btn block" data-act="sh-sum">${shIc}Compartilhar</button><button type="button" class="btn pri block" data-close>Fechar</button></div>`;
+  showSheet(); shSpecs.sum = shSpecLog(D.log[D.log.length - 1]); shPrep(shSpecs.sum);
 }
 function lgFinish() { // monta o registro do treino e fecha a sessão; devolve dados do resumo
   const s = D.sess, w = wById(s.wid), ex = [], recs = []; let sets = 0;
@@ -502,7 +502,7 @@ function lgFinish() { // monta o registro do treino e fecha a sessão; devolve d
   });
   const prev = [...D.log].reverse().find(l => l.wid === w.id && l.ex);
   const dur = Math.round((Date.now() - s.start) / 60000);
-  D.log.push({ d: today(), wid: w.id, name: w.name, sets, dur, ex, prs: recs.length });
+  D.log.push({ d: today(), wid: w.id, name: w.name, sets, dur, ex, prs: recs.length, rc: recs });
   return { w, s, ex, sets, dur, recs, prev };
 }
 const sxDone = (s, w, i) => (s.sets[i] || []).slice(0, w.ex[i].s).filter(Boolean).length;
@@ -683,7 +683,7 @@ function openAddTo(x) {
   showSheet();
 }
 function showSheet() { $('sheet').hidden = false; document.body.style.overflow = 'hidden'; $('shIn').scrollTop = 0; }
-function closeSheet() { $('sheet').hidden = true; document.body.style.overflow = ''; }
+function closeSheet() { $('sheet').hidden = true; document.body.style.overflow = ''; shRevoke(); }
 $('sheet').addEventListener('click', e => { if (e.target.id === 'sheet' || e.target.closest('[data-close]')) closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); if (e.key === 'Enter' && e.target.matches('[role=button]')) e.target.click(); });
 
@@ -864,6 +864,114 @@ async function importBackup(file) {
   } catch (e) { toast('Arquivo de backup inválido.'); }
 }
 
+/* ---------- Compartilhar: cards em imagem (canvas, 1080×1920) feitos no aparelho ---------- */
+/* shSpec = { k: 't'|'a', ... }; D.log[].rc = recordes do treino [{n, t}] (só nos treinos novos) */
+const SH_W = 1080, SH_H = 1920, SH_FONT = '"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+const shIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+let shUrl = null, shImgs = {}, shSpecs = {}, shBusy = false, shPre = null;
+function shRevoke() { if (shUrl) { URL.revokeObjectURL(shUrl); shUrl = null; } }
+function shImg(src) { return shImgs[src] || (shImgs[src] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; })); }
+async function shReady() { try { await Promise.all([700, 800, 600].map(w => document.fonts.load(`${w} 40px Inter`))); await document.fonts.ready; } catch (e) { } }
+function shCut(c, t, w) { t = String(t ?? ''); if (c.measureText(t).width <= w) return t; while (t.length > 1 && c.measureText(t + '…').width > w) t = t.slice(0, -1); return t.trimEnd() + '…'; }
+function shWrap(c, t, w, max) { const out = []; let cur = ''; String(t).split(/\s+/).forEach(wd => { const n = cur ? cur + ' ' + wd : wd; if (cur && c.measureText(n).width > w) { out.push(cur); cur = wd; } else cur = n; }); if (cur) out.push(cur); if (out.length > max) { out.length = max; out[max - 1] = shCut(c, out[max - 1] + '…', w); } return out; }
+function shRR(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function shDate(iso) { const [y, m, d] = iso.split('-').map(Number); return `${d} de ${EV_MES[m - 1]} de ${y}`; }
+function shStar(c, cx, cy, R, r0) { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? r0 : R; c.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } c.closePath(); }
+function shStreakTxt() { const sk = evStreak(); return sk.cur > 0 ? `${sk.cur} semana${sk.cur > 1 ? 's' : ''} seguida${sk.cur > 1 ? 's' : ''} na meta` : `Meta da semana: ${sk.now}/${sk.goal} treinos`; }
+function shBest(s) { // melhor série: maior carga (desempate por reps); sem carga, mais reps
+  return s.reduce((b, p) => (p[0] > b[0] || (p[0] === b[0] && p[1] > b[1])) ? p : b, s[0]);
+}
+function shSpecLog(l) {
+  const ex = l.ex || [], rc = l.rc || [], rn = new Set(rc.map(r => r.n));
+  let lines = ex.map(e => { const b = shBest(e.s), n = exName(e.x); return { n, t: lgSet(b[0], b[1]), pr: rn.has(n) }; });
+  if (lines.length > 6) { const keep = lines.map((x, i) => [x, i]).sort((a, b) => (b[0].pr - a[0].pr) || (a[1] - b[1])).slice(0, 6).sort((a, b) => a[1] - b[1]); lines = keep.map(a => a[0]); }
+  return { k: 't', name: l.name, d: l.d, dur: l.dur || 0, sets: l.sets || 0, vol: lgVol(ex), nex: ex.length, lines, prs: l.prs || 0, streak: shStreakTxt() };
+}
+async function shDraw(sp) {
+  await shReady();
+  const cv = document.createElement('canvas'); cv.width = SH_W; cv.height = SH_H; const c = cv.getContext('2d');
+  const css = getComputedStyle(document.documentElement), V = (k, d) => css.getPropertyValue(k).trim() || d;
+  const A = V('--accent', '#1E8BFF'), A2 = V('--accent-2', '#22B8FF'), BG = V('--bg', '#050B12'), SF = V('--surface-2', '#0F1D2C'), LN = V('--line', '#16304A'), FG = V('--fg', '#F2F6FA'), MU = V('--muted', '#9AA8B8'), GOLD = V('--warn', '#F0A04B');
+  const [logo, photo] = await Promise.all([shImg('icons/brand-lockup.png'), P && P.photo ? shImg(P.photo) : null]);
+  const F = (w, s) => `${w} ${s}px ${SH_FONT}`, X = 90, W = SH_W - 2 * X;
+  c.fillStyle = BG; c.fillRect(0, 0, SH_W, SH_H);
+  let g = c.createRadialGradient(SH_W, 0, 0, SH_W, 0, 1250); g.addColorStop(0, A + '66'); g.addColorStop(1, A + '00'); c.fillStyle = g; c.fillRect(0, 0, SH_W, SH_H);
+  g = c.createRadialGradient(0, SH_H, 0, 0, SH_H, 900); g.addColorStop(0, A2 + '33'); g.addColorStop(1, A2 + '00'); c.fillStyle = g; c.fillRect(0, 0, SH_W, SH_H);
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  if (logo) c.drawImage(logo, X, 132, 440, 440 * logo.height / logo.width); else { c.fillStyle = FG; c.font = F(800, 52); c.fillText('FIT BUILDING', X, 180); }
+  // perfil (avatar redondo + nome), à direita do logo
+  const nm = P ? P.name : '', ar = 38, ay = 168;
+  if (P) {
+    c.font = F(600, 34); const nw = Math.min(250, c.measureText(nm).width), ax = SH_W - X - ar;
+    c.save(); c.beginPath(); c.arc(ax, ay, ar, 0, 7); c.closePath(); c.clip();
+    if (photo) { const s = Math.max(2 * ar / photo.width, 2 * ar / photo.height); c.drawImage(photo, ax - photo.width * s / 2, ay - photo.height * s / 2, photo.width * s, photo.height * s); }
+    else { c.fillStyle = A; c.fillRect(ax - ar, ay - ar, 2 * ar, 2 * ar); c.fillStyle = V('--accent-ink', '#fff'); c.font = F(800, 40); c.textAlign = 'center'; c.fillText((nm.trim()[0] || '?').toUpperCase(), ax, ay + 14); }
+    c.restore(); c.textAlign = 'right'; c.fillStyle = FG; c.font = F(600, 34); c.fillText(shCut(c, nm, nw), ax - ar - 16, ay + 12); c.textAlign = 'left';
+  }
+  if (sp.k === 'a') return shDrawAch(c, cv, sp, { A, A2, FG, MU, GOLD, LN, SF, F, X, W });
+  // título
+  let y = 330; c.fillStyle = A2; c.font = F(700, 34); c.fillText('TREINO CONCLUÍDO', X, y);
+  y += 100; c.fillStyle = FG; let fs = 82; c.font = F(800, fs); while (fs > 56 && c.measureText(sp.name).width > W) c.font = F(800, fs -= 4); c.fillText(shCut(c, sp.name, W), X, y);
+  y += 60; c.fillStyle = MU; c.font = F(500, 38); c.fillText(shDate(sp.d), X, y);
+  if (sp.prs > 0) { const t = `★ ${sp.prs} recorde${sp.prs > 1 ? 's' : ''} batido${sp.prs > 1 ? 's' : ''}`; c.font = F(700, 34); const tw = c.measureText(t).width + 56; shRR(c, X, y + 40, tw, 66, 33); c.fillStyle = GOLD + '2E'; c.fill(); c.strokeStyle = GOLD; c.lineWidth = 2; c.stroke(); c.fillStyle = GOLD; c.fillText(t, X + 28, y + 85); y += 106; }
+  // números (2×2)
+  const st = [['Duração', sp.dur ? sp.dur : '–', sp.dur ? 'min' : ''], ['Séries', sp.sets, ''], ['Volume total', sp.vol > 0 ? lgFmt(sp.vol, 0) : '–', sp.vol > 0 ? 'kg' : ''], ['Exercícios', sp.nex || '–', '']];
+  const big = !sp.lines.length, cw = (W - 24) / 2, ch = big ? 480 : 168; y += 50; if (big) for (let i = st.length - 1; i >= 0; i--) if (st[i][1] === '–' && st.length > 2) st.splice(i, 1);
+  st.forEach((s, i) => { const x = X + (i % 2) * (cw + 24), yy = y + Math.floor(i / 2) * (ch + 24); shRR(c, x, yy, cw, ch, 28); c.fillStyle = SF; c.fill(); c.strokeStyle = LN; c.lineWidth = 2; c.stroke();
+    const fz = big ? 150 : 66, by = yy + (big ? 330 : 126); c.fillStyle = MU; c.font = F(600, big ? 34 : 28); c.fillText(s[0].toUpperCase(), x + 32, yy + (big ? 100 : 52)); c.fillStyle = FG; c.font = F(800, fz); c.fillText(String(s[1]), x + 32, by);
+    if (s[2]) { const vw = c.measureText(String(s[1])).width; c.fillStyle = A2; c.font = F(700, 34); c.fillText(s[2], x + 32 + vw + 12, by); } });
+  y += Math.ceil(st.length / 2) * (ch + 24) + 46;
+  // exercícios
+  if (sp.lines.length) {
+    c.fillStyle = MU; c.font = F(700, 30); c.fillText('MELHORES SÉRIES', X, y); y += 22;
+    const rh = Math.min(124, Math.floor((1660 - y) / sp.lines.length));
+    sp.lines.forEach((l, i) => { const yy = y + i * rh; c.fillStyle = LN; c.fillRect(X, yy, W, 2); const by = yy + rh / 2 + 13;
+      if (l.pr) { shRR(c, X - 16, yy + 6, W + 32, rh - 12, 20); c.fillStyle = GOLD + '1F'; c.fill(); }
+      c.textAlign = 'right'; c.font = F(800, 42); c.fillStyle = l.pr ? GOLD : FG; const tw = c.measureText(l.t).width; c.fillText(l.t, X + W, by);
+      c.textAlign = 'left'; c.font = F(600, 40); c.fillStyle = FG; let nx = X; if (l.pr) { c.fillStyle = GOLD; c.font = F(800, 40); c.fillText('★', X, by); nx += 54; c.fillStyle = FG; c.font = F(600, 40); }
+      c.fillText(shCut(c, l.n, W - (nx - X) - tw - 30), nx, by); });
+    y += sp.lines.length * rh;
+  }
+  // sequência
+  const sy = Math.max(y + 50, 1700); shRR(c, X, sy, W, 100, 50); const gg = c.createLinearGradient(X, 0, X + W, 0); gg.addColorStop(0, A); gg.addColorStop(1, A2); c.fillStyle = gg; c.fill();
+  c.fillStyle = V('--accent-ink', '#fff'); c.font = F(800, 38); c.textAlign = 'center'; c.fillText(shCut(c, sp.streak, W - 80), SH_W / 2, sy + 65);
+  return cv;
+}
+function shDrawAch(c, cv, sp, o) {
+  const { A, A2, FG, MU, GOLD, F, X, W } = o, cx = SH_W / 2;
+  c.textAlign = 'center'; c.fillStyle = A2; c.font = F(700, 40); c.fillText('CONQUISTA DESBLOQUEADA', cx, 560);
+  const cy = 900, R = 250; let g = c.createRadialGradient(cx, cy, 20, cx, cy, 480); g.addColorStop(0, GOLD + '66'); g.addColorStop(1, GOLD + '00'); c.fillStyle = g; c.fillRect(0, 380, SH_W, 1040);
+  c.beginPath(); c.arc(cx, cy, R, 0, 7); g = c.createLinearGradient(cx, cy - R, cx, cy + R); g.addColorStop(0, A2); g.addColorStop(1, A); c.fillStyle = g; c.fill(); c.lineWidth = 12; c.strokeStyle = GOLD; c.stroke();
+  shStar(c, cx, cy - 6, 150, 62); c.fillStyle = GOLD; c.fill(); c.lineJoin = 'round'; c.lineWidth = 10; c.strokeStyle = GOLD; c.stroke();
+  c.fillStyle = FG; c.font = F(800, 88); const ls = shWrap(c, sp.title, W, 3); ls.forEach((t, i) => c.fillText(t, cx, 1290 + i * 104));
+  const y2 = 1290 + (ls.length - 1) * 104 + 90; c.fillStyle = MU; c.font = F(500, 40); c.fillText(shDate(sp.d), cx, y2);
+  if (sp.who) { c.fillStyle = FG; c.font = F(700, 44); c.fillText(shCut(c, sp.who, W), cx, y2 + 100); }
+  c.fillStyle = A2; c.font = F(700, 34); c.fillText(shCut(c, shStreakTxt(), W), cx, 1780);
+  c.textAlign = 'left'; return cv;
+}
+function shSpecAch(a) { return { k: 'a', title: a.n, d: D.ach[a.id] || today(), who: P ? P.name : '' }; }
+function shBlob(sp) { return shDraw(sp).then(cv => new Promise((ok, no) => cv.toBlob(b => b ? ok(b) : no(new Error('toBlob')), 'image/png'))); }
+function shPrep(sp) { shPre = { sp, p: shBlob(sp) }; shPre.p.catch(() => { }); return shPre.p; } // pré-renderiza (ao abrir a folha) para o toque ainda estar no gesto do usuário
+function shFallback(blob, sp) {
+  shRevoke(); shUrl = URL.createObjectURL(blob); const fn = sp.k === 'a' ? 'fit-building-conquista.png' : 'fit-building-treino.png';
+  $('shIn').innerHTML = `<div class="sh-h"><div class="grow"><span class="eyebrow">Compartilhar</span><h3>${sp.k === 'a' ? 'Card da conquista' : 'Card do treino'}</h3></div><button type="button" class="icon-btn" data-close aria-label="Fechar">${I.close}</button></div>
+  <div class="sh-prev"><img id="shPrev" src="${shUrl}" alt="Prévia do card para compartilhar" width="270" height="480"></div>
+  <p class="tiny" style="text-align:center">Segure a imagem para salvar (iPhone) ou baixe o arquivo.</p>
+  <div class="stack" style="margin-top:12px"><a class="btn pri block" id="shDl" href="${shUrl}" download="${fn}">Baixar imagem</a><button type="button" class="btn ghost" data-close>Fechar</button></div>`;
+  showSheet();
+}
+async function shGo(sp, b) {
+  if (shBusy) return; shBusy = true; if (b) b.disabled = true;
+  try {
+    const blob = await ((shPre && shPre.sp === sp) ? shPre.p : shBlob(sp)), file = new File([blob], sp.k === 'a' ? 'fit-building-conquista.png' : 'fit-building-treino.png', { type: 'image/png' });
+    const title = sp.k === 'a' ? `Conquista: ${sp.title}` : `${sp.name} · Fit Building`, text = sp.k === 'a' ? `Desbloqueei "${sp.title}" no Fit Building!` : `${sp.name} concluído no Fit Building`;
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+      try { await navigator.share({ files: [file], title, text }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    shFallback(blob, sp);
+  } catch (e) { toast('Não foi possível criar a imagem.'); } finally { shBusy = false; if (b && b.isConnected) b.disabled = false; }
+}
+
 /* ---------- Evolução: sequência semanal, calendário, gráficos e conquistas ---------- */
 /* D.meas = [{ id, d, kg?, cint?, braco?, peito?, abd?, quadril?, coxa? }] (números; cópia das medidas do Shape para entrar no backup)
    D.ach = { id: 'YYYY-MM-DD' } conquistas; D.log[].prs = recordes batidos no treino */
@@ -944,7 +1052,7 @@ function renderEvolucao() {
   h += `<h3>Treinos por semana</h3><div class="card">${evBars(wks.map(wk => ({ wk, v: sk.cnt[wk] || 0 })), sk.goal)}<p class="tiny" style="margin:0">Últimas 12 semanas. Verde: semana na meta de ${sk.goal} dias.</p></div>`;
   h += `<h3>Volume semanal</h3><div class="card">${evBars(wks.map(wk => ({ wk, v: vol[wk] || 0 })), 0, 't')}<p class="tiny" style="margin:0">Soma de carga × repetições dos treinos de cada semana (só treinos com cargas registradas).</p></div>`;
   h += `<h3>Conquistas <span class="sub" style="font:500 14px var(--body);text-transform:none">${done} de ${EV_ACH.length}</span></h3><div class="achs">${EV_ACH.map(a => { const on = D.ach[a.id], p = Math.min(a.g, pg[a.k]), fm = x => a.k === 'kg' ? lgFmt(x, 1) : x;
-    return `<div class="ach${on ? ' on' : ''}"><span class="ach-ic" aria-hidden="true">${on ? '★' : I.lock}</span><div class="grow"><b>${esc(a.n)}</b><small>${on ? 'Desbloqueada em ' + fmtDate(D.ach[a.id]) + '/' + D.ach[a.id].slice(2, 4) : `${fm(p)}/${a.g}${a.k === 'kg' ? ' kg' : ''}`}</small>${on ? '' : `<div class="bar"><span style="transform:scaleX(${a.g ? p / a.g : 0})"></span></div>`}</div></div>`; }).join('')}</div></main>`;
+    return `<div class="ach${on ? ' on' : ''}"><span class="ach-ic" aria-hidden="true">${on ? '★' : I.lock}</span><div class="grow"><b>${esc(a.n)}</b><small>${on ? 'Desbloqueada em ' + fmtDate(D.ach[a.id]) + '/' + D.ach[a.id].slice(2, 4) : `${fm(p)}/${a.g}${a.k === 'kg' ? ' kg' : ''}`}</small>${on ? '' : `<div class="bar"><span style="transform:scaleX(${a.g ? p / a.g : 0})"></span></div>`}</div>${on ? `<button type="button" class="icon-btn" data-act="sh-ach" data-id="${a.id}" aria-label="Compartilhar conquista ${esc(a.n)}">${shIc}</button>` : ''}</div>`; }).join('')}</div></main>`;
   return h;
 }
 
@@ -1157,6 +1265,9 @@ document.addEventListener('click', async ev => {
     case 'finish': { if (!armFinish) { armFinish = true; b.textContent = 'Toque de novo para confirmar'; setTimeout(() => { armFinish = false; const f = $('finish'); if (f) f.textContent = 'Concluir treino'; }, 4000); return; }
       armFinish = false; const R = lgFinish(), w = R.w; const idx = D.workouts.indexOf(w); D.seq = (idx + 1) % D.workouts.length; D.sess = null; saveD(); stopTimer(); pipClose(); const na = evCheck(); go('hoje'); lgSummary(w, R.s, R.ex, R.sets, R.dur, R.recs, R.prev, na); break; }
     case 'cancel-sess': if (!confirmSoft(b, 'Toque de novo para cancelar (nada é salvo)')) return; D.sess = null; saveD(); stopTimer(); pipClose(); render(); break;
+    case 'sh-sum': if (shSpecs.sum) shGo(shSpecs.sum, b); break;
+    case 'sh-log': { const l = D.log[+ds.i]; if (l) shGo(shSpecs.log = shSpecLog(l), b); break; }
+    case 'sh-ach': { const a = EV_ACH.find(x => x.id === ds.id); if (a && D.ach[a.id]) shGo(shSpecs.ach = shSpecAch(a), b); break; }
     case 'cd-new': cdr = { t: 'esteira', int: 2 }; cdSheet(); break;
     case 'cd-t': case 'cd-i': { if (a === 'cd-t') cdr.t = ds.v; else cdr.int = +ds.v; b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cdPrev(); break; }
     case 'cd-save': cdSave(); break;
