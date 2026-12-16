@@ -535,3 +535,34 @@ button.pprog{color:var(--fg)}
 .menu .grow{min-width:0}
 .cdseg button{font-size:13px}
 .cdnote{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--sunken);border:1px solid var(--line);font-size:14px}
+
+/* Evolução */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-w{text-align:center;font-size:11px;color:var(--faint);font-weight:600;padding-bottom:2px}
+.cal-d{display:grid;justify-items:center;align-content:start;gap:3px;min-height:44px;padding:5px 0 4px;border-radius:10px;border:1px solid transparent;background:var(--sunken)}
+.cal-d b{font-size:13px;font-weight:600;color:var(--muted);line-height:1.1}
+.cal-d.tr{background:var(--accent-soft)}
+.cal-d.tr b{color:var(--fg)}
+.cal-d.today{border-color:var(--accent-2)}
+.dots{display:flex;gap:3px;height:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.dots i.c{background:var(--ok)}
+.dots i.n{background:var(--warn)}
+.legend i.o{background:var(--warn)}
+.cal-h{margin-bottom:10px}
+.cal-h b{text-align:center;font-size:16px}
+.cal-h .icon-btn[disabled]{opacity:.35}
+.evchips{gap:8px}
+.evchips .chip{height:38px;padding:0 14px;font-size:14px}
+button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mgrid .inp{height:42px}
+.achs{display:grid;gap:8px}
+.ach{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:var(--r2);border:1px solid var(--line);background:var(--surface);opacity:.62}
+.ach.on{opacity:1;border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
+.ach-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--sunken);color:var(--faint);font-size:18px;flex:none}
+.ach-ic svg{width:18px;height:18px}
+.ach.on .ach-ic{background:var(--warn-soft);color:var(--warn)}
+.ach b{display:block;font-size:15px;font-weight:600}
+.ach small{color:var(--muted);font-size:12.5px}
+.ach .bar{margin-top:6px;height:6px}
