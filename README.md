@@ -8,6 +8,8 @@ Publique esta pasta em qualquer hospedagem com HTTPS (GitHub Pages, Netlify, Ver
 
 Registro de treino por série: carga e repetições de cada série (com sugestão da última vez), recordes (maior carga e 1RM estimado), histórico por exercício com gráfico e resumo ao concluir. Fica em `D.log[].ex` (`[{x, s:[[kg, reps]]}]`) e entra no backup.
 
+Bi-set de verdade: `bs: 1` num exercício do treino liga ele ao próximo (editor com chave "Bi-set com o próximo"). Na sessão o grupo vira um cartão com séries alternadas por rodada (A1, B1, A2, B2) e o descanso só começa depois do último exercício da rodada. Cardio (esteira, bicicleta ergométrica, elíptico) em `D.cardio` com kcal estimada por MET (2024 Compendium) × peso × horas.
+
 Os dados ficam no aparelho (localStorage e IndexedDB). Para trocar de celular, use Perfil > Exportar backup.
 
 Biblioteca: gerada por `python3 tools/build_library.py exercises.json`, a partir do
