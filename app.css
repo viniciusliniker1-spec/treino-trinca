@@ -568,3 +568,9 @@ button.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--acc
 .ach .bar{margin-top:6px;height:6px}
 .sh-prev{display:flex;justify-content:center;margin:4px 0 10px}
 .sh-prev img{width:min(56vw,270px);height:auto;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--line-strong);background:var(--sunken);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+
+.sessbar{position:sticky;top:calc(61px + env(safe-area-inset-top,0px));z-index:20;background:var(--bg);padding:8px 0;margin:4px 0}
+.pillt.rst{background:var(--accent-soft);border-color:var(--accent);color:var(--fg);font-weight:600}
+.pillt.rst b{margin-left:6px}
+.pillt.rst[hidden]{display:none}
+.toast.top{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 12px)}
