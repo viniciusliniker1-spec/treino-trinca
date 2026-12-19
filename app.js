@@ -219,7 +219,7 @@ window.addEventListener('popstate', () => { readHash(); closeSheet(); render(); 
 
 /* ---------- Utilidades de interface ---------- */
 let toastT = null;
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
+function toast(msg, top) { const t = $('toast'); t.textContent = msg; t.classList.toggle('top', !!top); t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); }
 const LOGO = '<img class="logo" src="icons/brand-lockup.png" alt="Fit Building" width="179" height="28">';
 function topbar(back = null) {
   return `<header class="top" id="top"><div class="wrap top-in">${back ? `<button type="button" class="back" data-act="back" data-to="${back}" aria-label="Voltar">${I.back}</button>` : ''}${LOGO}<span class="sp"></span>${P ? `<button type="button" class="av${avCls(P)}" style="${avStyle(P)}" data-go="perfil" aria-label="Perfil de ${esc(P.name)}">${avTxt(P)}</button>` : ''}</div></header>`;
@@ -536,7 +536,7 @@ function bsAfterSet(w, grp, i, k) { // depois de marcar uma série de um bi-set:
 function renderSession() {
   const s = D.sess, w = wById(s.wid), sn = splitName(w);
   const total = w.ex.reduce((a, e) => a + e.s, 0), done = w.ex.reduce((a, e, i) => a + (s.sets[i] || []).slice(0, e.s).filter(Boolean).length, 0);
-  let h = topbar() + `<main class="wrap view"><div class="ph"><span class="eyebrow" style="color:var(--fg);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px">Treino em andamento</span><h1 class="wt" style="font-size:26px">${esc(sn.t)}</h1><p class="ws" style="font-size:17px;font-weight:600">${esc(sn.s)}</p></div><div class="prog"><div class="bar"><span style="transform:scaleX(${total ? done / total : 0})"></span></div><b class="num" id="cnt">${done}/${total}</b><span class="pillt num" id="clock">${fmtT(Math.floor((Date.now() - s.start) / 1000))}</span></div>
+  let h = topbar() + `<main class="wrap view"><div class="ph"><span class="eyebrow" style="color:var(--fg);letter-spacing:0;text-transform:none;font-weight:500;font-size:13px">Treino em andamento</span><h1 class="wt" style="font-size:26px">${esc(sn.t)}</h1><p class="ws" style="font-size:17px;font-weight:600">${esc(sn.s)}</p></div><div class="prog sessbar"><div class="bar"><span style="transform:scaleX(${total ? done / total : 0})"></span></div><b class="num" id="cnt">${done}/${total}</b><span class="pillt rst" id="rstp" hidden>Descanso <b class="num" id="rstT"></b></span><span class="pillt num" id="clock">${fmtT(Math.floor((Date.now() - s.start) / 1000))}</span></div>
   <p class="tiny">Anote carga e repetições e toque no número da série quando terminar: o descanso começa sozinho. Se não mudar nada, o toque repete a série anterior. Toque na foto para ver a execução.</p>`;
   h += bsGroups(w).map(g => g.length === 1 ? sxSingle(w, g[0]) : sxGroup(w, g)).join('');
   h += `<div class="stack" style="margin-top:18px"><button type="button" class="btn pri block" data-act="finish" id="finish">Concluir treino</button><button type="button" class="btn ghost danger block" data-act="cancel-sess">Cancelar treino</button></div>
@@ -1194,8 +1194,9 @@ function pipToggle() {
     else if (document.pictureInPictureEnabled) pipVid.addEventListener('loadedmetadata', go, { once: true });
   } catch (e) { }
 }
+function rstBar(left) { const p = $('rstp'); if (!p) return; if (left == null || !tInt) { p.hidden = true; return; } p.hidden = false; $('rstT').textContent = left > 0 ? fmtT(left) : 'Bora'; }
 function tick() {
-  const now = Date.now(), left = Math.ceil((tEnd - now) / 1000); $('tTime').textContent = fmtT(Math.max(0, left)); $('tProg').style.transform = `scaleX(${Math.max(0, Math.min(1, left / tDur))})`;
+  const now = Date.now(), left = Math.ceil((tEnd - now) / 1000); $('tTime').textContent = fmtT(Math.max(0, left)); rstBar(left); $('tProg').style.transform = `scaleX(${Math.max(0, Math.min(1, left / tDur))})`;
   if (left <= 0) {
     if (now - tEnd > 30000) { stopTimer(); return; } // acabou há muito tempo enquanto estava fora: sem beep atrasado
     clearInterval(tInt); tInt = null; $('tTime').textContent = 'Bora'; $('timer').classList.add('end'); pipDraw(); beep(); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { } restNotifyEnd(); setTimeout(() => stopTimer(true), 4000); return;
@@ -1207,7 +1208,7 @@ async function startTimer(sec, label) {
   tDur = sec; tEnd = Date.now() + sec * 1000; tLabel = label; $('tWhat').textContent = label; const t = $('timer'); t.hidden = false; t.classList.remove('end'); clearInterval(tInt); tInt = setInterval(tick, 250); tick(); restSave(); pipPrep();
   try { if ('wakeLock' in navigator && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) { }
 }
-function stopTimer(keepEnd) { clearInterval(tInt); tInt = null; $('timer').hidden = true; $('timer').classList.remove('end'); try { wl && wl.release(); } catch (e) { } wl = null; restDrop(); if (!(keepEnd === true && document.hidden)) restClearNotifs(); pipDraw(); }
+function stopTimer(keepEnd) { clearInterval(tInt); tInt = null; rstBar(); $('timer').hidden = true; $('timer').classList.remove('end'); try { wl && wl.release(); } catch (e) { } wl = null; restDrop(); if (!(keepEnd === true && document.hidden)) restClearNotifs(); pipDraw(); }
 function restPlus() { if (!tInt) return; tEnd += 15000; tDur += 15; restSave(); tick(); restNotify(true); }
 function restSkip() { stopTimer(); }
 /* Restaura o descanso depois de recarregar ou reabrir o app */
@@ -1248,19 +1249,26 @@ document.addEventListener('click', async ev => {
     case 'start': if (D.sess && D.sess.wid !== ds.id) { if (!confirmSoft(b, 'Já tem um treino em andamento. Toque de novo para trocar.')) return; } startSession(ds.id); break;
     case 'pick-other': $('shIn').innerHTML = `<div class="sh-h"><div class="grow"><span class="eyebrow">Hoje</span><h3>Qual treino?</h3></div><button type="button" class="icon-btn" data-close aria-label="Fechar">${I.close}</button></div><div class="stack">${D.workouts.map((w, i) => `<button type="button" class="xr" data-act="seq" data-i="${i}"><span class="badge">${i + 1}</span><div class="tx"><b>${esc(w.name)}</b><small>${w.ex.length} exercícios · ~${estMin(w)} min</small></div></button>`).join('')}</div>`; showSheet(); break;
     case 'seq': D.seq = +ds.i; saveD(); closeSheet(); render(); break;
-    case 'set': { const s = D.sess, w = wById(s.wid), i = +ds.i, k = +ds.k, e = w.ex[i]; s.sets[i] = s.sets[i] || []; s.sets[i][k] = !s.sets[i][k];
-      s.lg = s.lg || {}; s.lg[i] = s.lg[i] || {}; const o = s.lg[i][k] = s.lg[i][k] || { kg: '', r: '' }; const on = s.sets[i][k]; let rec = false;
-      if (on) { const p = lgPh(i, k); ['kg', 'r'].forEach(f => { if (!o[f] && p[f]) { o[f] = p[f]; const inp = $(`lg${i}-${k}-${f}`); if (inp) inp.value = p[f]; } });
-        rec = lgIsRec(i, k); if (rec) o.pr = 1; else delete o.pr; } else delete o.pr;
-      saveD(); const row = $(`sr${i}-${k}`); if (row) { row.classList.toggle('pr', !!o.pr); const pb = row.querySelector('.prb'); pb.setAttribute('aria-label', o.pr ? 'Recorde' : ''); if (o.pr) pb.removeAttribute('aria-hidden'); else pb.setAttribute('aria-hidden', 'true'); }
-      if (rec) toast(`Novo recorde! ${exName(e.x)}: ${lgSet(lgNum(o.kg) || 0, o.r)}`);
-      b.setAttribute('aria-pressed', on); const c = s.sets[i].slice(0, e.s).filter(Boolean).length; $('sx' + i).classList.toggle('done', c >= e.s);
-      const grp = bsGroups(w).find(g => g.includes(i)); document.querySelectorAll('.sr.nxt').forEach(r => r.classList.remove('nxt'));
-      if (grp.length > 1) { const art = $('sxg' + grp[0]); if (art) art.classList.toggle('done', grp.every(j => sxDone(s, w, j) >= w.ex[j].s)); }
-      const total = w.ex.reduce((x, y) => x + y.s, 0), done = w.ex.reduce((x, y, j) => x + (s.sets[j] || []).slice(0, y.s).filter(Boolean).length, 0);
-      $('cnt').textContent = done + '/' + total; document.querySelector('.bar span').style.transform = `scaleX(${done / total})`;
-      if (on && grp.length > 1) bsAfterSet(w, grp, i, k);
-      else if (on) { const rest = e.d; if (!rest) stopTimer(); else if (c < e.s) startTimer(rest, `${exName(e.x)} · série ${c + 1} de ${e.s}`); else if (i < w.ex.length - 1) { startTimer(rest, `Próximo: ${exName(w.ex[i + 1].x)}`); } else stopTimer(); if (c >= e.s && i < w.ex.length - 1) setTimeout(() => $('sx' + (i + 1))?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); }
+    case 'set': { const s = D.sess, w = wById(s.wid), i = +ds.i, k = +ds.k, e = w.ex[i]; s.sets[i] = s.sets[i] || []; s.sets[i][k] = !s.sets[i][k]; const on = s.sets[i][k];
+      try { const ae = document.activeElement; if (ae && ae.matches && ae.matches('.lgi')) ae.blur(); } catch (x) { } // fecha o teclado: o descanso fica visível
+      s.lg = s.lg || {}; s.lg[i] = s.lg[i] || {}; const o = s.lg[i][k] = s.lg[i][k] || { kg: '', r: '' }; saveD(); b.setAttribute('aria-pressed', on);
+      const c = s.sets[i].slice(0, e.s).filter(Boolean).length, grp = bsGroups(w).find(g => g.includes(i)) || [i];
+      /* 1º o descanso: nada depois daqui pode impedir a contagem de começar */
+      try {
+        if (on && grp.length > 1) bsAfterSet(w, grp, i, k);
+        else if (on) { const rest = e.d; if (!rest) stopTimer(); else if (c < e.s) startTimer(rest, `${exName(e.x)} · série ${c + 1} de ${e.s}`); else if (i < w.ex.length - 1) { startTimer(rest, `Próximo: ${exName(w.ex[i + 1].x)}`); } else stopTimer(); if (c >= e.s && i < w.ex.length - 1) setTimeout(() => $('sx' + (i + 1))?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300); }
+      } catch (x) { toast('Erro no descanso: ' + (x && x.message)); }
+      try {
+        let rec = false;
+        if (on) { const p = lgPh(i, k); ['kg', 'r'].forEach(f => { if (!o[f] && p[f]) { o[f] = p[f]; const inp = $(`lg${i}-${k}-${f}`); if (inp) inp.value = p[f]; } });
+          rec = lgIsRec(i, k); if (rec) o.pr = 1; else delete o.pr; } else delete o.pr;
+        saveD(); const row = $(`sr${i}-${k}`); if (row) { row.classList.toggle('pr', !!o.pr); const pb = row.querySelector('.prb'); pb.setAttribute('aria-label', o.pr ? 'Recorde' : ''); if (o.pr) pb.removeAttribute('aria-hidden'); else pb.setAttribute('aria-hidden', 'true'); }
+        if (rec) toast(`Novo recorde! ${exName(e.x)}: ${lgSet(lgNum(o.kg) || 0, o.r)}`, true);
+        $('sx' + i).classList.toggle('done', c >= e.s); document.querySelectorAll('.sr.nxt').forEach(r => r.classList.remove('nxt'));
+        if (grp.length > 1) { const art = $('sxg' + grp[0]); if (art) art.classList.toggle('done', grp.every(j => sxDone(s, w, j) >= w.ex[j].s)); }
+        const total = w.ex.reduce((x, y) => x + y.s, 0), done = w.ex.reduce((x, y, j) => x + (s.sets[j] || []).slice(0, y.s).filter(Boolean).length, 0);
+        $('cnt').textContent = done + '/' + total; document.querySelector('.bar span').style.transform = `scaleX(${done / total})`;
+      } catch (x) { toast('Erro ao salvar a série: ' + (x && x.message)); }
       break; }
     case 'finish': { if (!armFinish) { armFinish = true; b.textContent = 'Toque de novo para confirmar'; setTimeout(() => { armFinish = false; const f = $('finish'); if (f) f.textContent = 'Concluir treino'; }, 4000); return; }
       armFinish = false; const R = lgFinish(), w = R.w; const idx = D.workouts.indexOf(w); D.seq = (idx + 1) % D.workouts.length; D.sess = null; saveD(); stopTimer(); pipClose(); const na = evCheck(); go('hoje'); lgSummary(w, R.s, R.ex, R.sets, R.dur, R.recs, R.prev, na); break; }
